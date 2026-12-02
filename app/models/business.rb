@@ -12,8 +12,9 @@ class Business < ApplicationRecord
             numericality: { only_integer: true, greater_than_or_equal_to: 0 }
   validate :only_one_business, on: :create
 
+  # Uma query por pedido ou job (fica em Current, que o Rails limpa no fim de cada um).
   def self.current
-    first || raise(ActiveRecord::RecordNotFound, "Empresa não configurada. Corra bin/rails db:seed")
+    Current.business ||= first || raise(ActiveRecord::RecordNotFound, "Empresa não configurada. Corra bin/rails db:seed")
   end
 
   def zone = ActiveSupport::TimeZone[time_zone]

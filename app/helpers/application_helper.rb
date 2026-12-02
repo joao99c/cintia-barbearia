@@ -25,6 +25,7 @@ module ApplicationHelper
   end
 
   # "Cíntia Silva Barbearia" -> "CÍNTIA SILVA"
+  # Usado no site, no login e na gestão.
   def business_wordmark = business.name.sub(/\s*barbearia\s*/i, " ").strip.upcase
 
   # Fotografia responsiva: "website/navalha" (ou "website/navalha.jpg") usa as versões

@@ -9,7 +9,7 @@ module Website
       <header class="sticky top-0 z-30 border-b border-line bg-paper/95 backdrop-blur" data-controller="menu">
         <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-8 gap-y-2 px-[max(5vw,18px)] py-3">
           <a href="#inicio" class="mr-auto grid leading-none no-underline">
-            <span class="text-xl font-extrabold tracking-[0.16em] [font-stretch:125%] sm:text-2xl"><%= wordmark %></span>
+            <span class="text-xl font-extrabold tracking-[0.16em] [font-stretch:125%] sm:text-2xl"><%= helpers.business_wordmark %></span>
             <span class="mt-1 text-[11px] tracking-[0.42em] text-mute"><%= t(".subtitle") %></span>
           </a>
           <nav class="hidden gap-6 lg:flex" aria-label="<%= t(".sections") %>">
@@ -32,10 +32,5 @@ module Website
     def initialize(business:)
       @business = business
     end
-
-    private
-
-    # "Cíntia Silva Barbearia" -> "CÍNTIA SILVA"
-    def wordmark = @business.name.sub(/\s*barbearia\s*/i, " ").strip.upcase
   end
 end
