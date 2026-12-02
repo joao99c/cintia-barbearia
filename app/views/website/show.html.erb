@@ -1,15 +1,24 @@
 <%# Página pública. Cada secção é um ViewComponent em app/components/website/:
-    para mudar o design, edite o componente (estrutura) ou o theme.css (cores e tipo). %>
+    para mudar o design, edite o componente (estrutura) ou o theme.css (cores e tipo).
+    As secções com dados da base de dados ficam em cache (chaves em WebsiteHelper). %>
 <%= render Website::NavComponent.new(business: business) %>
 <main>
   <%= render Website::HeroComponent.new(business: business) %>
   <%= render Website::ExperienceComponent.new %>
-  <%= render Website::ServicesComponent.new(categories: @categories) %>
-  <%= render Website::TeamComponent.new(members: @team) %>
+  <% cache website_cache_key(:services) do %>
+    <%= render Website::ServicesComponent.new(categories: categories) %>
+  <% end %>
+  <% cache website_cache_key(:team) do %>
+    <%= render Website::TeamComponent.new(members: team) %>
+  <% end %>
   <%= render Website::HowToBookComponent.new(cancellation_hours: business.cancellation_notice_hours) %>
-  <%= render Website::VisitComponent.new(business: business, opening_hours: @opening_hours) %>
+  <% cache website_cache_key(:hours) do %>
+    <%= render Website::VisitComponent.new(business: business, opening_hours: opening_hours) %>
+  <% end %>
   <%= render Website::FaqComponent.new(business: business) %>
   <%= render Website::PrivacyComponent.new(business: business) %>
 </main>
-<%= render Website::FooterComponent.new(business: business, opening_hours: @opening_hours) %>
+<% cache [ website_cache_key(:hours), :footer ] do %>
+  <%= render Website::FooterComponent.new(business: business, opening_hours: opening_hours) %>
+<% end %>
 <%= render Website::MobileBookBarComponent.new %>

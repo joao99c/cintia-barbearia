@@ -6,8 +6,11 @@ Rails.application.configure do
   config.consider_all_requests_local = true
   config.server_timing = true
 
+  # A cache (rate_limit, Google Calendar) funciona sempre. A cache de fragmentos das
+  # páginas fica desligada para as mudanças de design aparecerem logo; liga-se e
+  # desliga-se com `bin/rails dev:cache`.
   config.cache_store = :memory_store
-  config.action_controller.perform_caching = true
+  config.action_controller.perform_caching = Rails.root.join("tmp/caching-dev.txt").exist?
 
   # Os emails ficam guardados em tmp/mails (não são enviados).
   config.action_mailer.delivery_method = :file
