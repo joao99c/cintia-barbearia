@@ -1,0 +1,15 @@
+<%# Página pública. Cada secção é um ViewComponent em app/components/website/:
+    para mudar o design, edite o componente (estrutura) ou o theme.css (cores e tipo). %>
+<%= render Website::NavComponent.new(business: business) %>
+<main>
+  <%= render Website::HeroComponent.new(business: business) %>
+  <%= render Website::ExperienceComponent.new %>
+  <%= render Website::ServicesComponent.new(categories: @categories) %>
+  <%= render Website::TeamComponent.new(members: @team) %>
+  <%= render Website::HowToBookComponent.new(cancellation_hours: business.cancellation_notice_hours) %>
+  <%= render Website::VisitComponent.new(business: business, opening_hours: @opening_hours) %>
+  <%= render Website::FaqComponent.new(business: business) %>
+  <%= render Website::PrivacyComponent.new(business: business) %>
+</main>
+<%= render Website::FooterComponent.new(business: business, opening_hours: @opening_hours) %>
+<%= render Website::MobileBookBarComponent.new %>

@@ -1,0 +1,8 @@
+<% content_for :title, "Agenda" %>
+<%= render Ui::PageHeaderComponent.new(title: "Agenda") do |header| %>
+  <% header.with_actions do %>
+    <%= render Ui::ButtonComponent.new(href: new_admin_booking_path(date: @date.iso8601)) do %><%= render Ui::IconComponent.new(:plus, size: 18) %> Marcar<% end %>
+  <% end %>
+<% end %>
+<%= render Admin::DateNavComponent.new(date: @date, url_for: ->(date) { admin_agenda_path(date: date&.iso8601) }) %>
+<%= render Admin::AgendaComponent.new(staff: @staff, bookings_by_user: @bookings_by_user, time_offs_by_user: @time_offs) %>

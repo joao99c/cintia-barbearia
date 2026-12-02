@@ -1,0 +1,10 @@
+<% content_for :title, "Definir palavra-passe" %>
+<h1 class="mb-5 text-2xl font-extrabold">Definir palavra-passe</h1>
+<%= form_with url: password_path(params[:token]), method: :put, class: "space-y-4" do |f| %>
+  <% if @user.errors.any? %>
+    <p class="rounded-control bg-danger-soft px-4 py-3 text-sm text-danger"><%= @user.errors.full_messages.to_sentence %></p>
+  <% end %>
+  <%= f.password_field :password, label: "Nova palavra-passe", required: true, autocomplete: "new-password", hint: "Mínimo 8 caracteres." %>
+  <%= f.password_field :password_confirmation, label: "Repetir palavra-passe", required: true, autocomplete: "new-password" %>
+  <%= f.submit "Guardar", full: true %>
+<% end %>

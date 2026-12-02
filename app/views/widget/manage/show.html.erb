@@ -1,0 +1,20 @@
+<% title = @booking.confirmed? ? (@just_booked ? "Está marcado!" : "A tua marcação") : @booking.status_label %>
+<%= render Widget::FrameComponent.new(title: title, flash: flash,
+      subtitle: (@just_booked ? "Enviámos a confirmação para o teu telemóvel." : nil)) do %>
+  <%= render Widget::SummaryComponent.new(service: @booking.service, user: @booking.user, starts_at: @booking.starts_at, price_cents: @booking.price_cents) %>
+
+  <% if @booking.confirmed? %>
+    <div class="grid gap-2 sm:grid-cols-2">
+      <%= render(Ui::ButtonComponent.new(href: booking_ics_path(@booking.token), variant: :secondary, full: true, data: { turbo: false })) { "Adicionar ao calendário" } %>
+      <% if @booking.cancellable_by_client?(business) %>
+        <%= render(Ui::ButtonComponent.new(href: manage_booking_path(@booking.token), method: :delete, variant: :danger, full: true,
+              confirm: "Cancelar esta marcação?")) { "Cancelar marcação" } %>
+      <% end %>
+    </div>
+    <% unless @booking.cancellable_by_client?(business) %>
+      <p class="text-sm text-mute">Faltam menos de <%= business.cancellation_notice_hours %> horas: para desmarcar, contacta a barbearia<%= " pelo #{business.phone}" if business.phone.present? %>.</p>
+    <% end %>
+  <% elsif @booking.cancelled? || @booking.expired? %>
+    <%= render(Ui::ButtonComponent.new(href: widget_start_path, full: true)) { "Fazer nova marcação" } %>
+  <% end %>
+<% end %>

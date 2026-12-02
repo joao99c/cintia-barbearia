@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Arranque do contentor de desenvolvimento.
+set -e
+
+bundle check || bundle install
+
+# Cria a base de dados, corre migrações e, na primeira vez, os seeds.
+bin/rails db:prepare
+
+# CSS inicial (o serviço "css" do docker-compose fica a vigiar alterações).
+bin/rails tailwindcss:build
+
+rm -f tmp/pids/server.pid
+exec bin/rails server -b 0.0.0.0 -p 3000

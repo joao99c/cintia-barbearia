@@ -1,0 +1,8 @@
+# Tarefas recorrentes para quando o Solid Queue for ativado em produção (ver README).
+production:
+  lembretes_da_vespera:
+    class: BookingReminderJob
+    schedule: every day at 6pm
+  expirar_reservas_pendentes:
+    command: "Booking.expire_stale_holds!"
+    schedule: every 5 minutes

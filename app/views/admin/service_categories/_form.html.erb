@@ -1,0 +1,10 @@
+<%= form_with model: [ :admin, category ], class: "space-y-4" do |f| %>
+  <%= f.text_field :name, required: true %>
+  <%= f.number_field :position, hint: "Ordem no site." %>
+  <div class="flex flex-wrap gap-3">
+    <%= f.submit "Guardar" %>
+    <% if category.persisted? %>
+      <%= render(Ui::ButtonComponent.new(href: admin_service_category_path(category), method: :delete, variant: :danger, confirm: "Apagar esta categoria?")) { "Apagar" } %>
+    <% end %>
+  </div>
+<% end %>

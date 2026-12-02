@@ -1,0 +1,31 @@
+<% content_for :title, "Marcação" %>
+<%= render Ui::PageHeaderComponent.new(title: @booking.client.name, subtitle: "#{@booking.service.name} · #{day_label(@booking.starts_at.in_time_zone(business.zone).to_date)}, #{time_label(@booking.starts_at)}",
+      back: { label: "Marcações", href: admin_bookings_path }) %>
+
+<div class="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
+  <%= render Ui::CardComponent.new(title: "Detalhes") do %>
+    <dl class="grid gap-4 sm:grid-cols-2">
+      <div><dt class="text-sm text-mute">Estado</dt><dd class="mt-1"><%= render(Ui::BadgeComponent.new(tone: booking_status_tone(@booking.status))) { @booking.status_label } %></dd></div>
+      <div><dt class="text-sm text-mute">Colaborador</dt><dd class="font-semibold"><%= @booking.user.name %></dd></div>
+      <div><dt class="text-sm text-mute">Serviço</dt><dd class="font-semibold"><%= @booking.service.name %> · <%= format_duration(@booking.duration_minutes) %></dd></div>
+      <div><dt class="text-sm text-mute">Preço</dt><dd class="font-semibold"><%= format_price(@booking.price_cents) %></dd></div>
+      <div><dt class="text-sm text-mute">Cliente</dt><dd class="font-semibold"><%= link_to @booking.client.name, admin_client_path(@booking.client) %></dd></div>
+      <div><dt class="text-sm text-mute">Telemóvel</dt><dd class="font-semibold"><%= link_to @booking.client.phone_display, "tel:#{@booking.client.phone}" %></dd></div>
+      <div><dt class="text-sm text-mute">Origem</dt><dd><%= @booking.from_online? ? "Website" : "Barbearia" %></dd></div>
+      <div><dt class="text-sm text-mute">Google Calendar</dt><dd><%= @booking.calendar_event_id.present? ? "Sincronizado" : "—" %></dd></div>
+    </dl>
+    <% if @booking.notes.present? %><p class="mt-5 rounded-control bg-stone p-3 text-sm"><%= @booking.notes %></p><% end %>
+    <p class="mt-5"><%= link_to "Editar notas", edit_admin_booking_path(@booking), class: "text-sm font-semibold" %></p>
+  <% end %>
+
+  <%= render Ui::CardComponent.new(title: "Ações") do %>
+    <div class="grid gap-2">
+      <% { "confirmed" => [ "Confirmar", :primary ], "completed" => [ "Marcar como concluída", :primary ], "no_show" => [ "O cliente faltou", :secondary ], "cancelled" => [ "Cancelar marcação", :danger ] }.each do |status, (label, variant)| %>
+        <% next unless @booking.can_transition_to?(status) %>
+        <%= render(Ui::ButtonComponent.new(href: transition_admin_booking_path(@booking, to: status), method: :patch, variant: variant, full: true,
+              confirm: (status == "cancelled" ? "Cancelar esta marcação? O cliente será avisado." : nil))) { label } %>
+      <% end %>
+      <% if @booking.allowed_transitions.empty? %><p class="text-sm text-mute">Esta marcação já está fechada.</p><% end %>
+    </div>
+  <% end %>
+</div>

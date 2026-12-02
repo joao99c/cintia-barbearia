@@ -1,0 +1,10 @@
+/* Entrada única do Tailwind para toda a aplicação (website, widget e backoffice). */
+@import "tailwindcss";
+@import "./theme.css";
+
+/* Onde o Tailwind procura classes. */
+@source "../../components";
+@source "../../views";
+@source "../../helpers";
+@source "../../form_builders";
+@source "../../javascript";

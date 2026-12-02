@@ -1,0 +1,18 @@
+<% content_for :title, "Google Calendar" %>
+<%= render Ui::PageHeaderComponent.new(title: "Google Calendar", subtitle: "Ligue o seu calendário pessoal à agenda da barbearia.") %>
+
+<%= render Ui::CardComponent.new(class: "max-w-2xl") do %>
+  <ul class="mb-5 space-y-2 text-mute">
+    <li><strong class="text-ink">As marcações aparecem no seu Google Calendar</strong>, com o serviço e o primeiro nome do cliente.</li>
+    <li><strong class="text-ink">Os seus compromissos pessoais bloqueiam o site:</strong> se marcar “dentista às 11h” no telemóvel, essa hora deixa de estar disponível. A app só vê que está ocupado, não os detalhes.</li>
+  </ul>
+
+  <% if !@configured %>
+    <p class="rounded-control bg-warning-soft px-4 py-3 text-sm text-warning">A ligação ao Google ainda não está configurada no servidor (GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET). Ver README.</p>
+  <% elsif @connection %>
+    <p class="mb-4 rounded-control bg-success-soft px-4 py-3 text-sm text-success">Ligado<%= " a #{@connection.account_email}" if @connection.account_email.present? %>.</p>
+    <%= render(Ui::ButtonComponent.new(href: admin_google_calendar_path, method: :delete, variant: :danger, confirm: "Desligar o Google Calendar?")) { "Desligar" } %>
+  <% else %>
+    <%= render(Ui::ButtonComponent.new(href: connect_admin_google_calendar_path, data: { turbo: false })) { "Ligar ao Google Calendar" } %>
+  <% end %>
+<% end %>

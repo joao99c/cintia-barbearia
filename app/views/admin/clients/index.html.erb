@@ -1,0 +1,28 @@
+<% content_for :title, "Clientes" %>
+<%= render Ui::PageHeaderComponent.new(title: "Clientes") %>
+
+<%= form_with url: admin_clients_path, method: :get, class: "mb-5" do %>
+  <input type="search" name="q" value="<%= @query %>" placeholder="Procurar por nome, telemóvel ou email" aria-label="Procurar clientes"
+         class="<%= Ui::FieldComponent::INPUT %> max-w-md">
+<% end %>
+
+<%= render Ui::CardComponent.new(padded: false) do %>
+  <% if @clients.any? %>
+    <ul class="divide-y divide-line">
+      <% @clients.each do |client| %>
+        <li>
+          <%= link_to admin_client_path(client), class: "flex flex-wrap items-center gap-3 px-5 py-3 no-underline hover:bg-stone" do %>
+            <span class="min-w-0 flex-1">
+              <span class="block font-semibold"><%= client.name %></span>
+              <span class="block text-sm text-mute"><%= client.phone_display %><%= " · #{client.email}" if client.email.present? %></span>
+            </span>
+            <% if client.blocked? %><%= render(Ui::BadgeComponent.new(tone: :danger)) { "Bloqueado" } %><% end %>
+            <% if client.phone_verified_at %><%= render(Ui::BadgeComponent.new(tone: :success)) { "Verificado" } %><% end %>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <div class="p-5"><%= render Ui::EmptyStateComponent.new(title: "Sem clientes", body: "Os clientes são criados automaticamente quando fazem uma marcação.") %></div>
+  <% end %>
+<% end %>

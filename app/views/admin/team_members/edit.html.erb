@@ -1,0 +1,3 @@
+<% content_for :title, @member.name %>
+<%= render Ui::PageHeaderComponent.new(title: @member.name, back: { label: "Equipa", href: admin_team_members_path }) %>
+<%= render Ui::CardComponent.new(class: "max-w-3xl") do %><%= render "form", member: @member %><% end %>

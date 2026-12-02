@@ -1,0 +1,27 @@
+<% content_for :title, "Ausências de #{@member.first_name}" %>
+<%= render Ui::PageHeaderComponent.new(title: "Férias e ausências", subtitle: @member.name, back: { label: "Equipa", href: admin_team_members_path }) do |header| %>
+  <% header.with_actions do %>
+    <%= render Ui::ButtonComponent.new(href: new_admin_team_member_time_off_path(@member)) do %><%= render Ui::IconComponent.new(:plus, size: 18) %> Registar ausência<% end %>
+  <% end %>
+<% end %>
+
+<%= render Ui::CardComponent.new(padded: false, class: "max-w-3xl") do %>
+  <% if @time_offs.any? %>
+    <ul class="divide-y divide-line">
+      <% @time_offs.each do |time_off| %>
+        <li class="flex flex-wrap items-center gap-3 px-5 py-3">
+          <div class="min-w-0 flex-1">
+            <p class="font-semibold">
+              <%= t("enums.time_off_kind.#{time_off.kind}") %>
+              <% if time_off.whole_business? %><%= render(Ui::BadgeComponent.new(tone: :warning)) { "Toda a barbearia" } %><% end %>
+            </p>
+            <p class="text-sm text-mute"><%= l(time_off.starts_at.in_time_zone(business.zone), format: :short) %> → <%= l(time_off.ends_at.in_time_zone(business.zone), format: :short) %><%= " · #{time_off.note}" if time_off.note.present? %></p>
+          </div>
+          <%= render(Ui::ButtonComponent.new(href: admin_team_member_time_off_path(@member, time_off), method: :delete, variant: :ghost, size: :sm, confirm: "Remover esta ausência?")) { "Remover" } %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <div class="p-5"><%= render Ui::EmptyStateComponent.new(title: "Sem ausências marcadas", body: "Registe férias, folgas ou dias de doença: esses horários deixam de aparecer no site.") %></div>
+  <% end %>
+<% end %>

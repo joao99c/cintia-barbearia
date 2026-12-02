@@ -1,0 +1,31 @@
+<% content_for :title, "Horário de #{@member.first_name}" %>
+<%= render Ui::PageHeaderComponent.new(title: "Horário de #{@member.first_name}", subtitle: "Horário semanal. Para férias ou folgas pontuais, use “Férias e ausências”.",
+      back: { label: "Equipa", href: admin_team_members_path }) %>
+
+<%= render Ui::CardComponent.new(class: "max-w-3xl") do %>
+  <% if @week.errors.any? %>
+    <p class="mb-4 rounded-control bg-danger-soft px-4 py-3 text-sm text-danger"><%= @week.errors.full_messages.to_sentence %></p>
+  <% end %>
+  <%= form_with url: admin_team_member_schedule_path(@member), method: :patch, class: "space-y-1" do %>
+    <% @week.days.each do |day| %>
+      <div class="grid items-center gap-3 border-b border-line py-3 sm:grid-cols-[150px_minmax(0,1fr)]" data-controller="schedule-day">
+        <label class="flex items-center gap-3 font-semibold">
+          <%= hidden_field_tag "schedule[#{day.wday}][open]", "0", id: nil %>
+          <%= check_box_tag "schedule[#{day.wday}][open]", "1", day.open, class: "size-5 accent-ink", data: { action: "schedule-day#toggle", schedule_day_target: "toggle" } %>
+          <%= weekday_name(day.wday) %>
+        </label>
+        <div class="flex flex-wrap items-center gap-2" data-schedule-day-target="fields">
+          <% day.shifts.each_with_index do |shift, index| %>
+            <span class="flex items-center gap-1.5">
+              <%= time_field_tag "schedule[#{day.wday}][shifts][#{index}][starts]", shift.starts, step: 900, class: "rounded-control border border-line px-2 py-2 text-base", aria: { label: "Início #{index + 1}" } %>
+              <span class="text-mute">–</span>
+              <%= time_field_tag "schedule[#{day.wday}][shifts][#{index}][ends]", shift.ends, step: 900, class: "rounded-control border border-line px-2 py-2 text-base", aria: { label: "Fim #{index + 1}" } %>
+            </span>
+            <% if index.zero? %><span class="text-sm text-mute">e (opcional)</span><% end %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+    <div class="pt-4"><%= render(Ui::ButtonComponent.new(type: "submit")) { "Guardar horário" } %></div>
+  <% end %>
+<% end %>

@@ -1,0 +1,7 @@
+#!/bin/bash -e
+# Entrada do contentor de produção: prepara a base de dados antes de arrancar o servidor.
+if [ "${@: -2:1}" == "./bin/rails" ] && [ "${@: -1:1}" == "server" ]; then
+  ./bin/rails db:prepare
+fi
+
+exec "${@}"

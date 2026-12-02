@@ -1,0 +1,18 @@
+<% content_for :title, "Registar ausência" %>
+<%= render Ui::PageHeaderComponent.new(title: "Registar ausência", subtitle: @member.name, back: { label: "Ausências", href: admin_team_member_time_offs_path(@member) }) %>
+
+<%= render Ui::CardComponent.new(class: "max-w-2xl") do %>
+  <%= form_with model: @time_off, url: admin_team_member_time_offs_path(@member), class: "space-y-4" do |f| %>
+    <%= f.select :kind, (TimeOff::KINDS - [ "closure" ]).map { |k| [ t("enums.time_off_kind.#{k}"), k ] } %>
+    <div class="grid gap-4 sm:grid-cols-2">
+      <%= f.datetime_local_field :starts_at, required: true %>
+      <%= f.datetime_local_field :ends_at, required: true %>
+    </div>
+    <%= f.text_field :note, hint: "Opcional. Só a equipa vê." %>
+    <% if current_user.owner? %>
+      <%= f.check_box :whole_business, label: "Encerrar toda a barbearia", hint: "Feriados, obras, férias coletivas." %>
+    <% end %>
+    <p class="text-sm text-mute">As marcações já existentes nesse período não são canceladas automaticamente: verifique a agenda.</p>
+    <%= f.submit "Registar" %>
+  <% end %>
+<% end %>

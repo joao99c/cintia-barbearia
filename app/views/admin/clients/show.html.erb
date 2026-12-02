@@ -1,0 +1,38 @@
+<% content_for :title, @client.name %>
+<%= render Ui::PageHeaderComponent.new(title: @client.name, subtitle: @client.phone_display, back: { label: "Clientes", href: admin_clients_path }) do |header| %>
+  <% header.with_actions do %>
+    <%= render Ui::ButtonComponent.new(href: "tel:#{@client.phone}", variant: :secondary) do %><%= render Ui::IconComponent.new(:phone, size: 18) %> Ligar<% end %>
+    <% if @client.blocked? %>
+      <%= render(Ui::ButtonComponent.new(href: admin_client_path(@client, block: 0), method: :patch, variant: :secondary)) { "Desbloquear" } %>
+    <% else %>
+      <%= render(Ui::ButtonComponent.new(href: admin_client_path(@client, block: 1), method: :patch, variant: :danger,
+            confirm: "Bloquear este número? Deixa de conseguir marcar online.")) { "Bloquear" } %>
+    <% end %>
+  <% end %>
+<% end %>
+
+<div class="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+  <%= render Ui::StatComponent.new(label: "Marcações", value: @client.bookings.count) %>
+  <%= render Ui::StatComponent.new(label: "Concluídas", value: @client.bookings.completed.count) %>
+  <%= render Ui::StatComponent.new(label: "Faltas", value: @client.no_show_count) %>
+  <%= render Ui::StatComponent.new(label: "Telemóvel", value: (@client.phone_verified_at ? "Verificado" : "Por verificar")) %>
+</div>
+
+<div class="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
+  <%= render Ui::CardComponent.new(title: "Histórico", padded: false) do %>
+    <% if @bookings.any? %>
+      <ul class="divide-y divide-line">
+        <% @bookings.each do |booking| %><%= render Admin::BookingRowComponent.new(booking: booking, show_date: true) %><% end %>
+      </ul>
+    <% else %>
+      <div class="p-5"><%= render Ui::EmptyStateComponent.new(title: "Sem marcações") %></div>
+    <% end %>
+  <% end %>
+
+  <%= render Ui::CardComponent.new(title: "Notas internas") do %>
+    <%= form_with model: [ :admin, @client ], class: "space-y-3" do |f| %>
+      <%= f.text_area :notes, label: false, rows: 5, placeholder: "Ex.: prefere degradê baixo; alérgico a…" %>
+      <%= f.submit "Guardar notas", variant: :secondary, size: :sm %>
+    <% end %>
+  <% end %>
+</div>

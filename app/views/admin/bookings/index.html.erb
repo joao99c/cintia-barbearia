@@ -1,0 +1,27 @@
+<% content_for :title, "Marcações" %>
+<%= render Ui::PageHeaderComponent.new(title: "Marcações") do |header| %>
+  <% header.with_actions do %>
+    <%= render Ui::ButtonComponent.new(href: new_admin_booking_path) do %><%= render Ui::IconComponent.new(:plus, size: 18) %> Nova marcação<% end %>
+  <% end %>
+<% end %>
+
+<%= form_with url: admin_bookings_path, method: :get, data: { controller: "auto-submit" }, class: "mb-5 flex flex-wrap gap-3" do %>
+  <input type="date" name="from" value="<%= @from.iso8601 %>" data-action="change->auto-submit#submit" aria-label="A partir de"
+         class="rounded-control border border-line bg-paper px-3 py-2 text-base">
+  <select name="status" data-action="change->auto-submit#submit" aria-label="Estado" class="rounded-control border border-line bg-paper px-3 py-2 text-base">
+    <option value="">Todos os estados</option>
+    <%= options_for_select(Booking::STATUSES.map { |s| [ t("enums.booking_status.#{s}"), s ] }, @status) %>
+  </select>
+<% end %>
+
+<%= render Ui::CardComponent.new(padded: false) do %>
+  <% if @bookings.any? %>
+    <ul class="divide-y divide-line">
+      <% @bookings.each do |booking| %>
+        <%= render Admin::BookingRowComponent.new(booking: booking, show_date: true, show_staff: current_user.owner?) %>
+      <% end %>
+    </ul>
+  <% else %>
+    <div class="p-5"><%= render Ui::EmptyStateComponent.new(title: "Sem marcações", body: "Não há marcações com estes filtros.") %></div>
+  <% end %>
+<% end %>

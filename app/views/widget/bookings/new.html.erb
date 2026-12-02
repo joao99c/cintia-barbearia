@@ -1,0 +1,3 @@
+<%= render Widget::FrameComponent.new(title: "Que serviço queres marcar?", step: 1, flash: flash) do %>
+  <%= render Widget::ServiceListComponent.new(categories: @categories) %>
+<% end %>

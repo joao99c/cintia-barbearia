@@ -1,0 +1,6 @@
+<p style="margin:0 0 12px">Olá <%= @booking.client.first_name %>,</p>
+<p style="margin:0 0 16px">A tua marcação está confirmada:</p>
+<p style="margin:0 0 4px"><strong><%= @booking.service.name %></strong> com <%= @booking.user.first_name %></p>
+<p style="margin:0 0 20px"><%= l(@starts_at, format: :long) %></p>
+<p style="margin:0 0 20px"><a href="<%= manage_booking_url(@booking.token) %>" style="background:#0a0a0a;color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:700">Ver ou cancelar marcação</a></p>
+<% if @business.address.present? %><p style="color:#5f5f5f;margin:0"><%= @business.address %></p><% end %>

@@ -1,0 +1,69 @@
+<div class="min-h-dvh lg:grid lg:grid-cols-[260px_minmax(0,1fr)]" data-controller="menu">
+  <%# Barra lateral (computador) %>
+  <aside class="sticky top-0 hidden h-dvh flex-col border-r border-line bg-paper p-4 lg:flex">
+    <%= link_to admin_root_path, class: "mb-6 block px-3 pt-2 no-underline" do %>
+      <span class="block text-lg font-extrabold tracking-[0.14em] [font-stretch:125%]"><%= @business.name.upcase.split.first(2).join(" ") %></span>
+      <span class="text-[11px] font-semibold tracking-[0.4em] text-mute">GESTÃO</span>
+    <% end %>
+    <nav class="flex flex-1 flex-col gap-1" aria-label="Menu principal">
+      <% items.each do |item| %>
+        <%= link_to item.path, class: link_classes(item), aria: { current: (active?(item) ? "page" : nil) } do %>
+          <%= render Ui::IconComponent.new(item.icon) %><span><%= item.label %></span>
+        <% end %>
+      <% end %>
+    </nav>
+    <div class="flex items-center gap-3 border-t border-line px-1 pt-4">
+      <%= render Ui::AvatarComponent.new(name: @user.name, color: @user.color, size: :sm) %>
+      <div class="min-w-0 flex-1">
+        <p class="truncate text-sm font-semibold"><%= @user.name %></p>
+        <p class="text-xs text-mute"><%= t("enums.user_role.#{@user.role}") %></p>
+      </div>
+      <%= button_to session_path, method: :delete, class: "rounded-full p-2 text-mute hover:bg-stone hover:text-ink", title: "Sair" do %>
+        <%= render Ui::IconComponent.new(:logout, size: 18) %>
+      <% end %>
+    </div>
+  </aside>
+
+  <%# Barra superior (telemóvel e tablet) %>
+  <header class="sticky top-0 z-30 flex items-center justify-between border-b border-line bg-paper/95 px-4 py-3 backdrop-blur lg:hidden">
+    <%= link_to admin_root_path, class: "no-underline" do %>
+      <span class="font-extrabold tracking-[0.14em] [font-stretch:125%]"><%= @business.name.upcase.split.first(2).join(" ") %></span>
+    <% end %>
+    <%= render Ui::AvatarComponent.new(name: @user.name, color: @user.color, size: :sm) %>
+  </header>
+
+  <main class="min-w-0 px-4 pt-6 pb-28 sm:px-6 lg:px-10 lg:pt-10 lg:pb-12">
+    <div class="mx-auto max-w-6xl"><%= content %></div>
+  </main>
+
+  <%# Separadores em baixo (telemóvel) %>
+  <nav class="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-line bg-paper/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden" aria-label="Menu">
+    <% primary_items.each do |item| %>
+      <%= link_to item.path, class: link_classes(item, compact: true) do %>
+        <%= render Ui::IconComponent.new(item.icon, size: 22) %><span><%= item.label %></span>
+      <% end %>
+    <% end %>
+    <button type="button" data-action="menu#toggle" aria-expanded="false" data-menu-target="button"
+            class="flex flex-col items-center gap-1 px-2 py-2 text-[11px] font-semibold text-mute">
+      <%= render Ui::IconComponent.new(:menu, size: 22) %><span>Mais</span>
+    </button>
+  </nav>
+
+  <%# Folha "Mais" (telemóvel) %>
+  <div data-menu-target="panel" hidden class="fixed inset-0 z-40 lg:hidden">
+    <div class="absolute inset-0 bg-ink/40" data-action="click->menu#close"></div>
+    <div class="absolute inset-x-0 bottom-0 rounded-t-card bg-paper p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-float">
+      <div class="mx-auto mb-3 h-1 w-10 rounded-full bg-line"></div>
+      <nav class="grid gap-1">
+        <% secondary_items.each do |item| %>
+          <%= link_to item.path, class: link_classes(item) do %>
+            <%= render Ui::IconComponent.new(item.icon) %><span><%= item.label %></span>
+          <% end %>
+        <% end %>
+        <%= button_to session_path, method: :delete, class: "flex w-full items-center gap-3 rounded-control px-3 py-2.5 text-[15px] font-medium text-danger hover:bg-danger-soft" do %>
+          <%= render Ui::IconComponent.new(:logout) %><span>Sair</span>
+        <% end %>
+      </nav>
+    </div>
+  </div>
+</div>

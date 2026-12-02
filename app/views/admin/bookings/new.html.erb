@@ -1,0 +1,57 @@
+<% content_for :title, "Nova marcação" %>
+<%= render Ui::PageHeaderComponent.new(title: "Nova marcação", subtitle: "Para marcações feitas ao balcão ou por telefone. Ficam logo confirmadas.",
+      back: { label: "Marcações", href: admin_bookings_path }) %>
+
+<div class="grid gap-5 lg:grid-cols-2">
+  <%= render Ui::CardComponent.new(title: "1. Serviço, colaborador e dia") do %>
+    <%= form_with url: new_admin_booking_path, method: :get, data: { controller: "auto-submit" }, class: "space-y-4" do %>
+      <div class="space-y-1.5">
+        <%= label_tag :service_id, "Serviço", class: "block text-sm font-semibold" %>
+        <%= select_tag :service_id, grouped_options_for_select(@services.group_by { |s| s.service_category.name }.transform_values { |list| list.map { |s| [ "#{s.name} · #{format_price(s.price_cents)}", s.id ] } }, @service&.id),
+              class: Ui::FieldComponent::INPUT, data: { action: "change->auto-submit#submit" } %>
+      </div>
+      <div class="space-y-1.5">
+        <%= label_tag :user_id, "Colaborador", class: "block text-sm font-semibold" %>
+        <%= select_tag :user_id, options_from_collection_for_select(@staff, :id, :name, @user&.id), class: Ui::FieldComponent::INPUT, data: { action: "change->auto-submit#submit" } %>
+      </div>
+      <div class="space-y-1.5">
+        <%= label_tag :date, "Dia", class: "block text-sm font-semibold" %>
+        <%= date_field_tag :date, @date, class: Ui::FieldComponent::INPUT, data: { action: "change->auto-submit#submit" } %>
+      </div>
+    <% end %>
+  <% end %>
+
+  <%= render Ui::CardComponent.new(title: "2. Hora e cliente") do %>
+    <% if @slots.any? %>
+      <%= form_with url: admin_bookings_path, class: "space-y-4" do %>
+        <%= hidden_field_tag :service_id, @service.id %>
+        <%= hidden_field_tag :user_id, @user.id %>
+        <%= hidden_field_tag :date, @date.iso8601 %>
+        <fieldset>
+          <legend class="mb-2 text-sm font-semibold">Hora</legend>
+          <div class="grid grid-cols-4 gap-2">
+            <% @slots.each_with_index do |slot, index| %>
+              <label class="cursor-pointer">
+                <%= radio_button_tag :starts_at, slot.starts_at.iso8601, index.zero?, class: "peer sr-only" %>
+                <span class="block rounded-control border border-line py-2 text-center font-semibold [font-variant-numeric:tabular-nums] peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper"><%= time_label(slot.starts_at) %></span>
+              </label>
+            <% end %>
+          </div>
+        </fieldset>
+        <% [ [ :name, "Nome do cliente", "text", true ], [ :phone, "Telemóvel", "tel", true ], [ :email, "Email (opcional)", "email", false ] ].each do |field, label, type, required| %>
+          <div class="space-y-1.5">
+            <%= label_tag field, label, class: "block text-sm font-semibold" %>
+            <%= text_field_tag field, nil, type: type, required: required, class: Ui::FieldComponent::INPUT %>
+          </div>
+        <% end %>
+        <div class="space-y-1.5">
+          <%= label_tag :notes, "Notas (opcional)", class: "block text-sm font-semibold" %>
+          <%= text_area_tag :notes, nil, rows: 2, class: Ui::FieldComponent::INPUT %>
+        </div>
+        <%= render(Ui::ButtonComponent.new(type: "submit", full: true)) { "Criar marcação" } %>
+      <% end %>
+    <% else %>
+      <%= render Ui::EmptyStateComponent.new(title: "Sem horas livres", body: "Escolha outro dia ou outro colaborador.") %>
+    <% end %>
+  <% end %>
+</div>

@@ -1,0 +1,28 @@
+<%= render Widget::FrameComponent.new(title: "Os teus dados", subtitle: "Para confirmarmos a marcação.", step: 3, flash: flash) do |frame| %>
+  <% frame.with_back do %>
+    <%= link_to "‹ Mudar de hora", widget_slots_path(service_id: @service.id, staff_id: @staff&.id, date: @starts_at&.to_date&.iso8601), class: "text-sm text-mute no-underline hover:text-ink" %>
+  <% end %>
+
+  <%= render Widget::SummaryComponent.new(service: @service, user: @staff, starts_at: @starts_at) %>
+
+  <%= form_with model: @client, scope: :client, url: widget_reservations_path, class: "space-y-4" do |f| %>
+    <%= hidden_field_tag :service_id, @service.id %>
+    <%= hidden_field_tag :staff_id, @staff.id %>
+    <%= hidden_field_tag :starts_at, @starts_at.iso8601 %>
+
+    <%= f.text_field :name, label: "Nome", autocomplete: "name", required: true %>
+    <%= f.telephone_field :phone, label: "Telemóvel", autocomplete: "tel", inputmode: "tel", required: true,
+          placeholder: "912 345 678", hint: (business.verify_by_email? ? nil : "Vais receber um código por SMS para confirmar.") %>
+    <%= f.email_field :email, label: "Email (opcional)", autocomplete: "email",
+          hint: (business.verify_by_sms? ? "Para receberes a confirmação também por email." : "Vais receber um código por email para confirmar.") %>
+    <div class="space-y-1.5">
+      <%= label_tag :notes, "Algum pedido? (opcional)", class: "block text-sm font-semibold" %>
+      <%= text_area_tag :notes, params[:notes], rows: 2, class: Ui::FieldComponent::INPUT, placeholder: "Ex.: trago uma foto do corte que quero" %>
+    </div>
+    <label class="flex items-start gap-3 text-sm">
+      <%= check_box_tag :consent, "1", params[:consent] == "1", class: "mt-0.5 size-5 accent-ink", required: true %>
+      <span>Aceito que a barbearia use estes dados para gerir a marcação (<%= link_to "política de privacidade", root_path(anchor: "privacidade"), target: "_top" %>).</span>
+    </label>
+    <%= f.submit "Continuar", full: true, size: :lg %>
+  <% end %>
+<% end %>

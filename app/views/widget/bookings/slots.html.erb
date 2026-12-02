@@ -1,0 +1,4 @@
+<%= render Widget::FrameComponent.new(title: "Escolhe o dia e a hora", subtitle: "#{@service.name} · #{format_duration(@service.duration_minutes)} · #{format_price(@service.price_cents)}", step: 2, flash: flash) do |frame| %>
+  <% frame.with_back do %><%= link_to "‹ Mudar de serviço", widget_start_path, class: "text-sm text-mute no-underline hover:text-ink" %><% end %>
+  <%= render Widget::SlotPickerComponent.new(service: @service, staff_options: @staff_options, staff: @staff, days: @days, date: @date, slots: @slots) %>
+<% end %>

@@ -1,0 +1,3 @@
+<% content_for :title, "Nova categoria" %>
+<%= render Ui::PageHeaderComponent.new(title: "Nova categoria", back: { label: "Serviços", href: admin_services_path }) %>
+<%= render Ui::CardComponent.new(class: "max-w-xl") do %><%= render "form", category: @category %><% end %>

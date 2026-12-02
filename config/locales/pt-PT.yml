@@ -1,0 +1,147 @@
+pt-PT:
+  support:
+    array:
+      words_connector: ", "
+      two_words_connector: " e "
+      last_word_connector: " e "
+  date:
+    formats:
+      default: "%d/%m/%Y"
+      short: "%d %b"
+      long: "%-d de %B de %Y"
+    day_names: [domingo, segunda-feira, terça-feira, quarta-feira, quinta-feira, sexta-feira, sábado]
+    abbr_day_names: [dom, seg, ter, qua, qui, sex, sáb]
+    month_names: [~, janeiro, fevereiro, março, abril, maio, junho, julho, agosto, setembro, outubro, novembro, dezembro]
+    abbr_month_names: [~, jan, fev, mar, abr, mai, jun, jul, ago, set, out, nov, dez]
+    order: [day, month, year]
+  time:
+    formats:
+      default: "%d/%m/%Y %H:%M"
+      short: "%d %b %H:%M"
+      long: "%-d de %B de %Y, %H:%M"
+      hour: "%H:%M"
+    am: am
+    pm: pm
+
+  number:
+    currency:
+      format:
+        unit: "€"
+        format: "%n %u"
+        separator: ","
+        delimiter: "."
+        precision: 2
+        strip_insignificant_zeros: true
+
+  errors:
+    format: "%{attribute} %{message}"
+    messages:
+      blank: "não pode ficar em branco"
+      taken: "já está a ser usado"
+      invalid: "não é válido"
+      inclusion: "não é uma opção válida"
+      confirmation: "não coincide"
+      too_short: "é demasiado curto (mínimo %{count} caracteres)"
+      too_long: "é demasiado longo (máximo %{count} caracteres)"
+      not_a_number: "não é um número"
+      greater_than: "tem de ser maior que %{count}"
+      greater_than_or_equal_to: "tem de ser maior ou igual a %{count}"
+      less_than_or_equal_to: "tem de ser menor ou igual a %{count}"
+      required: "é obrigatório"
+      accepted: "tem de ser aceite"
+      restrict_dependent_destroy:
+        has_many: "não pode ser apagado porque existem %{record} associados"
+
+  activerecord:
+    models:
+      user: Colaborador
+      service: Serviço
+      service_category: Categoria
+      booking: Marcação
+      client: Cliente
+      time_off: Ausência
+    attributes:
+      user:
+        name: Nome
+        email_address: Email
+        password: Palavra-passe
+        role: Função
+        phone: Telemóvel
+        bio: Apresentação
+        color: Cor na agenda
+        bookable: Aceita marcações online
+        active: Ativo
+      service:
+        name: Nome
+        description: Descrição
+        duration_minutes: Duração (minutos)
+        price: Preço (€)
+        price_cents: Preço
+        service_category: Categoria
+        service_category_id: Categoria
+        active: Visível no site
+        position: Ordem
+      service_category:
+        name: Nome
+        position: Ordem
+      booking:
+        starts_at: Data e hora
+        service: Serviço
+        user: Colaborador
+        client: Cliente
+        notes: Observações
+      client:
+        name: Nome
+        phone: Telemóvel
+        email: Email
+        notes: Notas internas
+      time_off:
+        starts_at: Início
+        ends_at: Fim
+        kind: Tipo
+        note: Nota
+      business:
+        name: Nome da barbearia
+        tagline: Frase de apresentação
+        phone: Telefone
+        email: Email
+        address: Morada
+        instagram: Instagram
+        slot_interval_minutes: Intervalo entre horários (min)
+        min_notice_minutes: Antecedência mínima (min)
+        max_days_ahead: Marcações até (dias)
+        cancellation_notice_hours: Cancelamento até (horas antes)
+        hold_minutes: Reserva temporária (min)
+        buffer_minutes: Pausa entre clientes (min)
+        verification_channel: Verificação do cliente
+        require_verification: Exigir código de confirmação
+
+  enums:
+    booking_status:
+      pending: Por confirmar
+      confirmed: Confirmada
+      completed: Concluída
+      no_show: Faltou
+      cancelled: Cancelada
+      expired: Expirada
+    user_role:
+      owner: Gestão
+      barber: Barbeiro(a)
+    time_off_kind:
+      vacation: Férias
+      sick: Doença
+      personal: Pessoal
+      closure: Encerramento
+    verification_channel:
+      sms: Código por SMS
+      email: Código por email
+      sms_and_email: SMS e email
+  opening_hours:
+    title: "Horário"
+    day_names: [domingo, segunda, terça, quarta, quinta, sexta, sábado]
+    day_range: "%{from} a %{to}"
+    hours: "%{opens} às %{closes}"
+    closed: "Fechado"
+    time:
+      hours: "%{hours}h"
+      hours_minutes: "%{hours}h%{minutes}"

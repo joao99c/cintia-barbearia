@@ -1,1 +1,185 @@
-# cintia-barbearia
+# Cíntia Silva Barbearia — protótipo v0.1
+
+Aplicação Ruby on Rails feita à medida para **uma única barbearia**:
+
+- **Website público** (`/`) com serviços e preços lidos da base de dados.
+- **Widget de marcação** em Stimulus, sem login. Abre numa janela no próprio site, ou em `/marcar`. O cliente confirma a marcação com um código por SMS e/ou email.
+- **Backoffice** (`/admin`) para a equipa: agenda, marcações, clientes, serviços, colaboradores, horários, férias e definições.
+- **Google Calendar** por colaborador:
+  - as marcações aparecem no calendário pessoal;
+  - os compromissos pessoais bloqueiam horas no site.
+
+> **Estado:** protótipo escrito sem acesso a Rails no ambiente onde foi criado.
+> - Toda a sintaxe Ruby e ERB foi verificada.
+> - O cálculo de disponibilidade e a normalização de telemóveis têm testes que passam.
+> - A app em si ainda não arrancou. Espere pequenos ajustes no primeiro `docker compose up`.
+
+---
+
+## Arrancar (Docker)
+
+```bash
+docker compose up --build
+```
+
+| O quê | Onde |
+|---|---|
+| Website | http://localhost:3000 |
+| Marcação direta | http://localhost:3000/marcar |
+| Backoffice | http://localhost:3000/admin |
+| Login (seeds) | `cintia@example.com` / `barbearia2026` (gestão) · `colaborador@example.com` / `barbearia2026` |
+
+Em desenvolvimento:
+- **SMS:** não são enviados. O texto (com o código) aparece no log do contentor `web`.
+- **Emails:** ficam em `tmp/mails/`.
+
+Comandos úteis:
+
+```bash
+docker compose exec web bin/rails db:seed      # repor dados iniciais (idempotente)
+docker compose exec web bin/rails console
+docker compose exec web bin/rails test
+docker compose exec web ruby -Itest test/services/availability/calculator_test.rb   # sem base de dados
+```
+
+O primeiro `bundle install` gera o `Gemfile.lock`. Faça commit dele.
+
+---
+
+## Arquitetura
+
+```
+app/
+  assets/tailwind/
+    theme.css            ← DESIGN TOKENS partilhados (site + widget + backoffice)
+    application.css      ← entrada única do Tailwind 4
+  components/            ← TODA a interface é ViewComponent
+    ui/                  ← peças genéricas: Button, Card, Badge, Field, Icon, Flash…
+    website/             ← secções do site: Hero, Services, Team, Visit, FAQ, Footer…
+    widget/              ← passos da marcação: Frame, ServiceList, SlotPicker, Summary, Modal
+    admin/               ← Shell (menus), Agenda, BookingRow, DateNav
+  controllers/
+    website_controller.rb
+    widget/              ← fluxo público de marcação (turbo-frame "booking")
+    admin/               ← backoffice
+  services/              ← lógica de negócio, separada dos controladores
+    availability/        ← cálculo de horários livres
+    bookings/            ← Reserve, Transition
+    verification/        ← Issue, Check (códigos SMS/email)
+    messaging/           ← Notifier + fornecedores de SMS
+    calendars/           ← Google Calendar
+    subscribers/         ← reações a eventos das marcações
+  form_builders/         ← TailwindFormBuilder: todos os formulários com o mesmo aspeto
+  javascript/controllers ← Stimulus: booking-modal, otp, menu, dismiss, auto-submit…
+```
+
+### Padrões de desenho (Gang of Four) e onde estão
+
+| Padrão | Onde | Para quê |
+|---|---|---|
+| **Command** | `ApplicationCommand`, `Bookings::Reserve`, `Bookings::Transition`, `Verification::Issue/Check` | Cada caso de uso numa classe com `.call` e um `Result` |
+| **State** | `Booking::TRANSITIONS` + `transition_to!` | Ciclo de vida da marcação sem `if`s espalhados |
+| **Observer** | `BookingEvents` + `Subscribers::*` | Confirmar/cancelar avisa o cliente e o Google sem acoplar código |
+| **Strategy + Factory Method** | `Messaging::SmsProviders.build` | Trocar de fornecedor de SMS pela variável `SMS_PROVIDER` |
+| **Adapter** | `Calendars::GoogleGateway`, `SmsProviders::Twilio` | APIs externas atrás de uma interface simples |
+| **Null Object** | `Calendars::NullGateway` | Colaborador sem Google ligado (o código nunca pergunta "está ligado?") |
+| **Composite** | `Availability::BusySources::Composite` | Marcações, férias e Google somados como uma só fonte de "ocupado" |
+| **Template Method** | `SmsProviders::Base#deliver` → `#transmit` | Validação e registo comuns, envio específico de cada fornecedor |
+| **Facade** | `Messaging::Notifier` | Um único sítio para "avisar o cliente" (SMS e email) |
+| **Singleton** | `Business.current` | Empresa única (preparado para multi-empresa no futuro) |
+
+Outras decisões:
+
+- **Marcações sobrepostas são impossíveis na base de dados.** Uma restrição de exclusão PostgreSQL (`bookings_no_overlap`) impede que o mesmo colaborador tenha duas marcações ativas sobrepostas, mesmo com pedidos simultâneos.
+- **Reserva temporária:** a hora fica guardada durante `hold_minutes` enquanto o cliente confirma o código. Se não confirmar, expira.
+- **Códigos:**
+  - guardados só como HMAC;
+  - validade de 10 minutos e máximo de 5 tentativas;
+  - máximo de 5 códigos por número por hora;
+  - `rate_limit` nos controladores.
+- **Núcleo de disponibilidade em Ruby puro** (`Availability::Calculator`): testável sem Rails nem base de dados.
+
+---
+
+## Mudar o design
+
+Ainda não existe aprovação do design. Para o mudar, há três níveis, do mais simples ao mais profundo:
+
+1. **Cores, letra, cantos e sombras:** `app/assets/tailwind/theme.css`. Muda o site, o widget e o backoffice ao mesmo tempo.
+2. **Botões, campos, cartões e avisos:** `app/components/ui/*` e `app/form_builders/tailwind_form_builder.rb`. As variantes estão em constantes no topo de cada componente.
+3. **Estrutura do site:** cada secção é um componente em `app/components/website/`. A ordem está em `app/views/website/show.html.erb`.
+
+---
+
+## Funcionalidades incluídas (v0.1)
+
+**Website e widget**
+- Serviços e preços da base de dados. Tocar num serviço abre a marcação já com esse serviço.
+- Passos da marcação: serviço → colaborador (ou "qualquer pessoa") → dia → hora → dados → código → confirmação.
+- "Qualquer pessoa" distribui as marcações pelo colaborador com menos trabalho nesse dia.
+- Página da marcação para o cliente: ver, adicionar ao calendário (.ics) e cancelar até X horas antes.
+- Código por SMS, email ou ambos. Preenchimento automático no iPhone e no Android (`one-time-code`).
+
+**Backoffice** (responsivo: separadores em baixo no telemóvel, barra lateral no computador)
+- Início com o dia de hoje, receita prevista e próxima marcação.
+- Agenda diária por colaborador.
+- Marcações:
+  - lista com filtros;
+  - criação manual (ao balcão ou por telefone);
+  - confirmar, concluir, marcar falta e cancelar.
+- Clientes: histórico, faltas, notas internas e **bloquear número**.
+- Serviços e categorias: CRUD, quem faz cada serviço, esconder sem apagar.
+- Equipa:
+  - adicionar colaboradores (recebem convite por email);
+  - funções (gestão / barbeiro), cor na agenda, desativar;
+  - horário semanal com pausas;
+  - férias, doença, folgas e encerramento de toda a barbearia.
+- Definições:
+  - dados da barbearia;
+  - intervalo entre horários, antecedência mínima, dias de antecedência máxima, prazo de cancelamento e pausa entre clientes;
+  - canal de verificação.
+- Google Calendar por colaborador.
+
+**Permissões**
+- **Gestão:** tudo.
+- **Barbeiro:** as suas marcações, o seu horário e as suas ausências.
+
+---
+
+## Configuração
+
+| Variável | Para quê |
+|---|---|
+| `DATABASE_URL` | PostgreSQL |
+| `SECRET_KEY_BASE` | Produção |
+| `AR_ENCRYPTION_PRIMARY_KEY`, `AR_ENCRYPTION_DETERMINISTIC_KEY`, `AR_ENCRYPTION_KEY_DERIVATION_SALT` | Cifra dos tokens do Google (gerar com `bin/rails db:encryption:init`) |
+| `SMS_PROVIDER` | `log` (desenvolvimento) ou `twilio` |
+| `SMS_SENDER_NAME` | Nome do remetente (máx. 11 caracteres) |
+| `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM` | Se `SMS_PROVIDER=twilio` |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google Calendar |
+| `MAIL_FROM`, `SMTP_*`, `APP_HOST` | Email em produção |
+
+### Google Calendar
+
+1. Na Google Cloud Console, crie um projeto e ative a **Google Calendar API**.
+2. Configure o ecrã de consentimento OAuth com os âmbitos `calendar.events`, `calendar.freebusy`, `openid` e `email`.
+3. Crie credenciais **OAuth client ID** (tipo "Web application"), com o redirect URI `http://localhost:3000/admin/google-calendar/callback` (e o de produção).
+4. Ponha o ID e o segredo no `docker-compose.yml` e reinicie.
+5. Cada colaborador entra no backoffice → **Google Calendar** → **Ligar**.
+
+### Outro fornecedor de SMS (ex.: Intel Telecom)
+
+Crie uma classe em `app/services/messaging/sms_providers.rb` que herde de `Base` e implemente `transmit(to:, body:)`. Depois registe-a em `PROVIDERS` e use `SMS_PROVIDER=intel_tele`.
+
+---
+
+## Próximos passos sugeridos
+
+1. Arrancar com Docker, corrigir o que falhar e fazer commit do `Gemfile.lock`.
+2. Testes de integração (Reserve, Check, widget de ponta a ponta) e fixtures.
+3. **Solid Queue** em produção (lembretes da véspera e expiração de reservas: ver `config/recurring.yml`).
+4. Reagendar uma marcação (cliente e equipa) e lista de espera.
+5. Fotografias da equipa e da galeria com Active Storage, em vez de `photo_path`.
+6. Captcha invisível (Cloudflare Turnstile) no passo dos dados.
+7. Confirmar durações e descrições dos serviços (os preços são os da BUK; as durações são estimativas).
+8. Sinal ou pré-pagamento opcional (MB WAY) para serviços longos.

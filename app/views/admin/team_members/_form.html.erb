@@ -1,0 +1,27 @@
+<%= form_with model: member, url: (member.persisted? ? admin_team_member_path(member) : admin_team_members_path), scope: :user, class: "space-y-5" do |f| %>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <%= f.text_field :name, required: true %>
+    <%= f.email_field :email_address, required: true, hint: (member.new_record? ? "Recebe aqui o convite para definir a palavra-passe." : nil) %>
+    <%= f.telephone_field :phone %>
+    <% if current_user.owner? %>
+      <%= f.select :role, User::ROLES.map { |r| [ t("enums.user_role.#{r}"), r ] }, hint: "A gestão pode alterar serviços, equipa e definições." %>
+    <% end %>
+  </div>
+  <%= f.text_area :bio, rows: 3, hint: "Aparece no site, na secção da equipa." %>
+  <fieldset>
+    <legend class="mb-2 text-sm font-semibold">Cor na agenda</legend>
+    <div class="flex flex-wrap gap-2">
+      <% User::COLORS.each do |color| %>
+        <label class="cursor-pointer">
+          <%= f.radio_button :color, color, class: "peer sr-only" %>
+          <span class="block size-9 rounded-full ring-offset-2 peer-checked:ring-2 peer-checked:ring-ink" style="background-color: <%= color %>"></span>
+        </label>
+      <% end %>
+    </div>
+  </fieldset>
+  <%= f.check_box :bookable, hint: "Aparece no site e pode receber marcações." %>
+  <% if current_user.owner? && member.persisted? %>
+    <%= f.check_box :active, hint: "Desmarque quando a pessoa deixar a barbearia (o histórico mantém-se)." %>
+  <% end %>
+  <%= f.submit(member.new_record? ? "Adicionar e enviar convite" : "Guardar") %>
+<% end %>

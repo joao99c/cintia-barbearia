@@ -1,0 +1,61 @@
+/*
+ * DESIGN TOKENS PARTILHADOS — website público + backoffice + widget de marcação.
+ *
+ * Este é o único sítio onde se define o aspeto da marca. Para mudar o design
+ * (cores, tipo de letra, cantos, sombras), altere apenas os valores abaixo:
+ * todos os ViewComponents usam estes nomes (bg-ink, text-mute, rounded-card...).
+ *
+ * Tailwind 4: cada variável --color-*, --font-*, --radius-* passa a ser uma
+ * classe utilitária (ex.: --color-accent -> bg-accent, text-accent, ring-accent).
+ */
+@theme {
+  /* Tipografia */
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+
+  /* Cores da marca (preto e branco com um vinho para ação) */
+  --color-ink: #0a0a0a;          /* texto principal, botões primários */
+  --color-paper: #ffffff;        /* fundo principal */
+  --color-stone: #f1f1ef;        /* faixas e fundos secundários */
+  --color-mute: #5f5f5f;         /* texto secundário */
+  --color-line: #e2e2e0;         /* linhas e contornos */
+  --color-accent: #7a1c26;       /* destaques e foco */
+  --color-accent-soft: #f6e9eb;
+
+  /* Estados */
+  --color-success: #1f7a4d;
+  --color-success-soft: #e6f4ec;
+  --color-warning: #9a6700;
+  --color-warning-soft: #fdf3dc;
+  --color-danger: #b42318;
+  --color-danger-soft: #fdecea;
+  --color-info: #1d4f91;
+  --color-info-soft: #e8eff9;
+
+  /* Forma */
+  --radius-card: 18px;
+  --radius-control: 12px;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -12px rgb(0 0 0 / 0.12);
+  --shadow-float: 0 18px 40px -16px rgb(0 0 0 / 0.45);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+  }
+  h1, h2, h3 {
+    font-stretch: 112%;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+}

@@ -1,0 +1,51 @@
+# Desenvolvimento:  docker compose up
+# App:              http://localhost:3000        (website)
+# Backoffice:       http://localhost:3000/admin  (login dos seeds no README)
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    command: bin/docker-dev
+    ports:
+      - "3000:3000"
+    environment: &env
+      DATABASE_URL: postgres://postgres:postgres@db:5432
+      RAILS_ENV: development
+      # SMS: "log" (só escreve no log) ou "twilio"
+      SMS_PROVIDER: log
+      # Google Calendar (opcional) — ver README
+      GOOGLE_CLIENT_ID: ""
+      GOOGLE_CLIENT_SECRET: ""
+    volumes: &volumes
+      - .:/app
+      - bundle:/bundle
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Recompila o Tailwind sempre que um componente, vista ou o tema muda.
+  css:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    command: bin/rails tailwindcss:watch[always]
+    environment: *env
+    volumes: *volumes
+    tty: true
+
+volumes:
+  pgdata:
+  bundle:

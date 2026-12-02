@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+  <head>
+    <title><%= content_for(:title) || "Entrar · #{business.name}" %></title>
+    <meta name="robots" content="noindex">
+    <%= render "layouts/head" %>
+  </head>
+  <body class="grid min-h-dvh place-items-center bg-stone px-4 py-10">
+    <%= render Ui::FlashComponent.new(flash: flash) %>
+    <main class="w-full max-w-sm">
+      <p class="mb-6 text-center text-xl font-extrabold tracking-[0.16em] [font-stretch:125%]">CÍNTIA SILVA<span class="block text-[11px] font-semibold tracking-[0.42em] text-mute">GESTÃO</span></p>
+      <div class="rounded-card bg-paper p-6 shadow-card"><%= yield %></div>
+    </main>
+  </body>
+</html>

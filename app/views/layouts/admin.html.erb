@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+  <head>
+    <title><%= [ content_for(:title), "Gestão", business.name ].compact.join(" · ") %></title>
+    <meta name="robots" content="noindex">
+    <%= render "layouts/head" %>
+  </head>
+  <body class="bg-stone">
+    <%= render Ui::FlashComponent.new(flash: flash) %>
+    <%= render Admin::ShellComponent.new(user: current_user, business: business, current_path: request.path) do %>
+      <%= yield %>
+    <% end %>
+  </body>
+</html>
