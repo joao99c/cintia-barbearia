@@ -24,9 +24,9 @@ docker compose up --build
 
 | O quê | Onde |
 |---|---|
-| Website | http://localhost:3000 |
-| Marcação direta | http://localhost:3000/marcar |
-| Backoffice | http://localhost:3000/admin |
+| Website | http://localhost:6001 |
+| Marcação direta | http://localhost:6001/marcar |
+| Backoffice | http://localhost:6001/admin |
 | Login (seeds) | `cintia@example.com` / `barbearia2026` (gestão) · `colaborador@example.com` / `barbearia2026` |
 
 Em desenvolvimento:
@@ -43,6 +43,19 @@ docker compose exec web ruby -Itest test/services/availability/calculator_test.r
 ```
 
 O primeiro `bundle install` gera o `Gemfile.lock`. Faça commit dele.
+
+### Mostrar a app pelo túnel Cloudflare
+
+1. Crie um ficheiro `.env` na raiz (não vai para o git):
+   ```
+   APP_PORT=6001
+   APP_URL=https://barbearia.o-seu-dominio.pt
+   ```
+2. No Cloudflare Zero Trust, aponte o hostname público do túnel para `http://localhost:6001`.
+3. Proteja o hostname com uma regra do **Cloudflare Access** (por exemplo, código por email só para os emails autorizados). A app de desenvolvimento usa as palavras-passe dos seeds e mostra erros detalhados, por isso não deve ficar aberta a qualquer pessoa.
+4. `docker compose up` (ou `arrancar.command`).
+
+A porta 6000 não serve: o Chrome e o Firefox bloqueiam-na (`ERR_UNSAFE_PORT`).
 
 ---
 
@@ -184,7 +197,7 @@ Ainda não existe aprovação do design. Para o mudar, há três níveis, do mai
 
 1. Na Google Cloud Console, crie um projeto e ative a **Google Calendar API**.
 2. Configure o ecrã de consentimento OAuth com os âmbitos `calendar.events`, `calendar.freebusy`, `openid` e `email`.
-3. Crie credenciais **OAuth client ID** (tipo "Web application"), com o redirect URI `http://localhost:3000/admin/google-calendar/callback` (e o de produção).
+3. Crie credenciais **OAuth client ID** (tipo "Web application"), com o redirect URI `http://localhost:6001/admin/google-calendar/callback` (e o do túnel e o de produção).
 4. Ponha o ID e o segredo no `docker-compose.yml` e reinicie.
 5. Cada colaborador entra no backoffice → **Google Calendar** → **Ligar**.
 

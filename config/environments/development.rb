@@ -12,14 +12,16 @@ Rails.application.configure do
   # Os emails ficam guardados em tmp/mails (não são enviados).
   config.action_mailer.delivery_method = :file
   config.action_mailer.raise_delivery_errors = false
-  config.action_mailer.default_url_options = { host: "localhost", port: 3000 }
+  # Links nos SMS e emails. Com o túnel Cloudflare: APP_URL=https://barbearia.o-seu-dominio.pt
+  app_url = URI(ENV["APP_URL"].presence || "http://localhost:#{ENV.fetch('APP_PORT', 6001)}")
+  config.action_mailer.default_url_options = { host: app_url.host, port: app_url.port, protocol: app_url.scheme }
 
   config.active_support.deprecation = :log
   config.active_record.migration_error = :page_load
   config.active_record.verbose_query_logs = true
   config.action_view.annotate_rendered_view_with_filenames = true
 
-  # Docker: aceitar qualquer host em desenvolvimento.
+  # Docker e túnel Cloudflare: aceitar qualquer host em desenvolvimento.
   config.hosts.clear
 
   # Falha logo se faltar uma tradução (em vez de mostrar "translation missing").

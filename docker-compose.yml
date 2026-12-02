@@ -1,6 +1,10 @@
 # Desenvolvimento:  docker compose up
-# App:              http://localhost:3000        (website)
-# Backoffice:       http://localhost:3000/admin  (login dos seeds no README)
+# App:              http://localhost:6001        (website)
+# Backoffice:       http://localhost:6001/admin  (login dos seeds no README)
+#
+# Porta e endereço público configuráveis num ficheiro .env (não vai para o git):
+#   APP_PORT=6001
+#   APP_URL=https://barbearia.o-seu-dominio.pt   # túnel Cloudflare: links dos SMS e emails
 services:
   db:
     image: postgres:17-alpine
@@ -20,10 +24,12 @@ services:
       dockerfile: Dockerfile.dev
     command: bin/docker-dev
     ports:
-      - "3000:3000"
+      - "${APP_PORT:-6001}:3000"
     environment: &env
       DATABASE_URL: postgres://postgres:postgres@db:5432
       RAILS_ENV: development
+      APP_PORT: ${APP_PORT:-6001}
+      APP_URL: ${APP_URL:-}
       # SMS: "log" (só escreve no log) ou "twilio"
       SMS_PROVIDER: log
       # Google Calendar (opcional) — ver README
