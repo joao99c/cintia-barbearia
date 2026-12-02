@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="pt-PT">
+<html lang="<%= I18n.locale %>">
   <head>
-    <title><%= [ content_for(:title), "Gestão", business.name ].compact.join(" · ") %></title>
+    <title><%= [ content_for(:title), t("layouts.admin.title"), business.name ].compact.join(" · ") %></title>
     <meta name="robots" content="noindex">
     <%= render "layouts/head" %>
   </head>

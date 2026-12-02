@@ -1,39 +1,39 @@
-<% content_for :title, "Definições" %>
-<%= render Ui::PageHeaderComponent.new(title: "Definições") %>
+<% content_for :title, t(".title") %>
+<%= render Ui::PageHeaderComponent.new(title: t(".title")) %>
 
 <%= form_with model: business, url: admin_settings_path, method: :patch, class: "grid max-w-4xl gap-5" do |f| %>
   <% if business.errors.any? %>
     <p class="rounded-control bg-danger-soft px-4 py-3 text-sm text-danger"><%= business.errors.full_messages.to_sentence %></p>
   <% end %>
 
-  <%= render Ui::CardComponent.new(title: "A barbearia", subtitle: "Aparece no site e nas mensagens aos clientes.") do %>
+  <%= render Ui::CardComponent.new(title: t(".business.title"), subtitle: t(".business.subtitle")) do %>
     <div class="grid gap-4 sm:grid-cols-2">
       <%= f.text_field :name, required: true %>
-      <%= f.text_field :tagline, hint: "Título principal do site." %>
+      <%= f.text_field :tagline, hint: t(".business.tagline_hint") %>
       <%= f.text_field :address, wrapper_class: "sm:col-span-2" %>
       <%= f.telephone_field :phone %>
       <%= f.email_field :email %>
-      <%= f.text_field :instagram, hint: "Só o nome, sem @." %>
+      <%= f.text_field :instagram, hint: t(".business.instagram_hint") %>
     </div>
   <% end %>
 
-  <%= render Ui::CardComponent.new(title: "Regras de marcação") do %>
+  <%= render Ui::CardComponent.new(title: t(".rules.title")) do %>
     <div class="grid gap-4 sm:grid-cols-3">
-      <%= f.select :slot_interval_minutes, Business::SLOT_INTERVALS.map { |m| [ "#{m} min", m ] } %>
-      <%= f.number_field :min_notice_minutes, min: 0, step: 15, hint: "Ex.: 60 = não aceita marcações para daqui a menos de 1 hora." %>
+      <%= f.select :slot_interval_minutes, Business::SLOT_INTERVALS.map { |m| [ t("duration.minutes", count: m), m ] } %>
+      <%= f.number_field :min_notice_minutes, min: 0, step: 15, hint: t(".rules.min_notice_hint") %>
       <%= f.number_field :max_days_ahead, min: 1 %>
       <%= f.number_field :cancellation_notice_hours, min: 0 %>
       <%= f.number_field :buffer_minutes, min: 0, step: 5 %>
-      <%= f.number_field :hold_minutes, min: 2, hint: "Tempo para o cliente confirmar o código." %>
+      <%= f.number_field :hold_minutes, min: 2, hint: t(".rules.hold_hint") %>
     </div>
   <% end %>
 
-  <%= render Ui::CardComponent.new(title: "Confirmação dos clientes", subtitle: "Evita marcações falsas: a marcação só fica feita depois de o cliente introduzir o código.") do %>
+  <%= render Ui::CardComponent.new(title: t(".verification.title"), subtitle: t(".verification.subtitle")) do %>
     <div class="grid gap-4 sm:grid-cols-2">
       <%= f.check_box :require_verification %>
       <%= f.select :verification_channel, Business::VERIFICATION_CHANNELS.map { |c| [ t("enums.verification_channel.#{c}"), c ] } %>
     </div>
   <% end %>
 
-  <div><%= f.submit "Guardar definições" %></div>
+  <div><%= f.submit t(".submit") %></div>
 <% end %>

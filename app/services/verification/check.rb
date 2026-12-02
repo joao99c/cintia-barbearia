@@ -7,16 +7,16 @@ module Verification
     end
 
     def call
-      return failure("Esta reserva expirou. Escolha a hora novamente, por favor.") if @booking.hold_expired? || @booking.expired?
+      return failure(I18n.t("commands.verification.check.expired_hold")) if @booking.hold_expired? || @booking.expired?
       return success(@booking) if @booking.confirmed?
 
       codes = @booking.verification_codes.usable.to_a
-      return failure("O código expirou ou excedeu as tentativas. Peça um novo código.") if codes.empty?
+      return failure(I18n.t("commands.verification.check.no_codes")) if codes.empty?
 
       match = codes.find { |candidate| candidate.matches?(@code) }
       unless match
         codes.each(&:register_attempt!)
-        return failure("Código incorreto. Verifique e tente novamente.")
+        return failure(I18n.t("commands.verification.check.wrong_code"))
       end
 
       match.consume!

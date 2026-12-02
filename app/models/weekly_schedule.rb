@@ -52,11 +52,11 @@ class WeeklySchedule
     days.select(&:open).each do |day|
       day_name = I18n.t("date.day_names")[day.wday]
       valid = day.shifts.select(&:present?)
-      errors.add(:base, "#{day_name.capitalize}: indique pelo menos um horário.") if valid.empty?
+      errors.add(:base, :day_without_hours, day: day_name.upcase_first) if valid.empty?
       valid.each do |shift|
         next if WorkingHour.minutes_from(shift.ends) > WorkingHour.minutes_from(shift.starts)
 
-        errors.add(:base, "#{day_name.capitalize}: a hora de fim tem de ser depois da de início.")
+        errors.add(:base, :day_end_before_start, day: day_name.upcase_first)
       end
     end
   end

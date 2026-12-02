@@ -32,6 +32,6 @@ class WorkingHour < ApplicationRecord
   def ends_after_start
     return if starts_minute.blank? || ends_minute.blank?
 
-    errors.add(:ends_minute, "tem de ser depois da hora de início") if ends_minute <= starts_minute
+    errors.add(:ends_minute, :after_start) if ends_minute <= starts_minute
   end
 end

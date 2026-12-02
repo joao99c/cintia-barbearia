@@ -1,7 +1,7 @@
 # Uma marcação numa lista: hora, cliente, serviço, colaborador, estado e ações rápidas.
 module Admin
   class BookingRowComponent < ApplicationComponent
-    QUICK_ACTIONS = { "confirmed" => "Confirmar", "completed" => "Concluída", "no_show" => "Faltou" }.freeze
+    QUICK_ACTIONS = %w[confirmed completed no_show].freeze
 
     erb_template <<~'ERB'
       <li class="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 sm:flex-nowrap">
@@ -12,14 +12,13 @@ module Admin
         <%= link_to admin_booking_path(@booking), class: "min-w-0 flex-1 no-underline" do %>
           <p class="truncate font-semibold"><%= @booking.client.name %></p>
           <p class="truncate text-sm text-mute">
-            <%= @booking.service.name %> · <%= helpers.format_duration(@booking.duration_minutes) %>
-            <% if @show_staff %> · <%= @booking.user.first_name %><% end %>
+            <%= [ @booking.service.name, helpers.format_duration(@booking.duration_minutes), (@booking.user.first_name if @show_staff) ].compact.join(" · ") %>
           </p>
         <% end %>
         <div class="flex items-center gap-2">
           <%= render(Ui::BadgeComponent.new(tone: helpers.booking_status_tone(@booking.status))) { @booking.status_label } %>
-          <% quick_actions.each do |status, label| %>
-            <%= button_to label, transition_admin_booking_path(@booking, to: status), method: :patch,
+          <% quick_actions.each do |status| %>
+            <%= button_to t(".actions.#{status}"), transition_admin_booking_path(@booking, to: status), method: :patch,
                   class: "rounded-full border border-line px-3 py-1 text-xs font-semibold hover:border-ink" %>
           <% end %>
         </div>
@@ -35,7 +34,7 @@ module Admin
     private
 
     def quick_actions
-      QUICK_ACTIONS.select { |status, _| @booking.can_transition_to?(status) }
+      QUICK_ACTIONS.select { |status| @booking.can_transition_to?(status) }
     end
   end
 end

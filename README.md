@@ -101,6 +101,27 @@ Outras decisões:
 
 ---
 
+## Textos e traduções (i18n)
+
+Nenhum texto visível está escrito no código: está tudo em `config/locales/`.
+
+| Ficheiro | O quê |
+|---|---|
+| `pt-PT.yml` | Base: formatos de data e moeda, modelos, estados, horário, mensagens de validação próprias |
+| `website.pt-PT.yml` | Secções do site (`website.hero_component.*`, …) |
+| `widget.pt-PT.yml` | Passos da marcação online |
+| `admin.pt-PT.yml` | Backoffice e componentes de UI |
+| `messages.pt-PT.yml` | SMS, emails, erros dos casos de uso, login e avisos |
+
+- Os textos genéricos do Rails (validações, números, "há 3 dias") vêm da gem **rails-i18n**. A app usa `pt-PT` com fallback para o `pt` da gem: o que quisermos diferente sobrepõe-se no nosso ficheiro.
+- Nas views usa-se *lazy lookup* (`t(".title")` em `admin/services/index` → `admin.services.index.title`).
+- Nos componentes, `t(".title")` procura no âmbito do componente (`Website::HeroComponent` → `website.hero_component.title`).
+- Em desenvolvimento e nos testes, uma tradução em falta dá erro (`raise_on_missing_translations`).
+- `docker compose exec web bundle exec i18n-tasks health` lista chaves em falta ou sem uso.
+- Para acrescentar inglês: copiar os ficheiros para `*.en.yml`, traduzir e juntar `:en` a `available_locales`.
+
+---
+
 ## Mudar o design
 
 Ainda não existe aprovação do design. Para o mudar, há três níveis, do mais simples ao mais profundo:

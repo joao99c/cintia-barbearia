@@ -20,9 +20,10 @@ module Barbearia
 
     # Uma única empresa, em Portugal.
     config.time_zone = "Lisbon"
+    # Português de Portugal. O que não estiver nos nossos ficheiros vem do "pt" da gem rails-i18n.
+    config.i18n.available_locales = [ :"pt-PT", :pt ]
     config.i18n.default_locale = :"pt-PT"
-    config.i18n.available_locales = [ :"pt-PT", :en ]
-    config.i18n.fallbacks = [ :en ]
+    config.i18n.fallbacks = { "pt-PT": :pt }
 
     # Tarefas em segundo plano: em produção trocar por Solid Queue (ver README).
     config.active_job.queue_adapter = :async

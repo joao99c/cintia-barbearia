@@ -6,7 +6,7 @@ module Admin
 
     def update
       if business.update(settings_params)
-        redirect_to edit_admin_settings_path, notice: "Definições guardadas."
+        redirect_to edit_admin_settings_path, notice: t(".updated")
       else
         render :edit, status: :unprocessable_entity
       end

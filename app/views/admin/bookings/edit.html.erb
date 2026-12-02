@@ -1,8 +1,8 @@
-<% content_for :title, "Editar marcação" %>
-<%= render Ui::PageHeaderComponent.new(title: "Notas da marcação", back: { label: "Marcação", href: admin_booking_path(@booking) }) %>
+<% content_for :title, t(".title") %>
+<%= render Ui::PageHeaderComponent.new(title: t(".heading"), back: { label: t("admin.bookings.show.title"), href: admin_booking_path(@booking) }) %>
 <%= render Ui::CardComponent.new(class: "max-w-2xl") do %>
   <%= form_with model: [ :admin, @booking ], class: "space-y-4" do |f| %>
-    <%= f.text_area :notes, hint: "Visível só para a equipa." %>
-    <%= f.submit "Guardar" %>
+    <%= f.text_area :notes, hint: t(".notes_hint") %>
+    <%= f.submit t("admin.shared.save") %>
   <% end %>
 <% end %>

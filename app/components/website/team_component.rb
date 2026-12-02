@@ -4,19 +4,19 @@ module Website
     erb_template <<~'ERB'
       <section id="equipa" class="bg-stone px-[max(5vw,18px)] py-16 sm:py-24">
         <div class="mx-auto max-w-6xl">
-          <h2 class="mb-10 text-[clamp(32px,4.2vw,50px)] leading-[1.05] font-extrabold tracking-tight">A equipa</h2>
+          <h2 class="mb-10 text-[clamp(32px,4.2vw,50px)] leading-[1.05] font-extrabold tracking-tight"><%= t(".title") %></h2>
           <div class="grid gap-6 sm:grid-cols-2">
             <% @members.each do |member| %>
               <article class="overflow-hidden rounded-card bg-paper shadow-card">
                 <% if member.photo_path.present? %>
-                  <%= image_tag member.photo_path, alt: "Retrato de #{member.name}", loading: "lazy", class: "aspect-[4/3] w-full object-cover object-[center_35%] grayscale" %>
+                  <%= image_tag member.photo_path, alt: t(".photo_alt", name: member.name), loading: "lazy", class: "aspect-[4/3] w-full object-cover object-[center_35%] grayscale" %>
                 <% else %>
                   <div class="grid aspect-[4/3] place-items-center bg-ink/5"><%= render Ui::AvatarComponent.new(name: member.name, color: member.color, size: :lg) %></div>
                 <% end %>
                 <div class="space-y-3 p-6">
                   <h3 class="text-2xl font-extrabold"><%= member.name %></h3>
                   <% if member.bio.present? %><p class="text-mute"><%= member.bio %></p><% end %>
-                  <%= render Website::BookButtonComponent.new(label: "Marcar com #{member.first_name}", variant: :secondary, size: :sm) %>
+                  <%= render Website::BookButtonComponent.new(label: t(".book_with", name: member.first_name), variant: :secondary, size: :sm) %>
                 </div>
               </article>
             <% end %>

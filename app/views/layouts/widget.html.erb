@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="pt-PT">
+<html lang="<%= I18n.locale %>">
   <head>
-    <title><%= content_for(:title) || "Marcar · #{business.name}" %></title>
+    <title><%= [ content_for(:title) || t("layouts.widget.title"), business.name ].join(" · ") %></title>
     <%= render "layouts/head" %>
   </head>
   <body class="min-h-dvh bg-stone">
     <header class="mx-auto flex max-w-xl items-center justify-between px-4 pt-6 pb-4">
       <%= link_to business.name, root_path, class: "font-extrabold tracking-wide no-underline [font-stretch:125%]" %>
-      <%= link_to "Fechar", root_path, class: "text-sm text-mute no-underline hover:text-ink" %>
+      <%= link_to t("layouts.widget.close"), root_path, class: "text-sm text-mute no-underline hover:text-ink" %>
     </header>
     <main class="mx-auto max-w-xl px-4 pb-16">
       <div class="rounded-card bg-paper p-5 shadow-card sm:p-7">

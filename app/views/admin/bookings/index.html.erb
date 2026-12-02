@@ -1,15 +1,15 @@
-<% content_for :title, "Marcações" %>
-<%= render Ui::PageHeaderComponent.new(title: "Marcações") do |header| %>
+<% content_for :title, t(".title") %>
+<%= render Ui::PageHeaderComponent.new(title: t(".title")) do |header| %>
   <% header.with_actions do %>
-    <%= render Ui::ButtonComponent.new(href: new_admin_booking_path) do %><%= render Ui::IconComponent.new(:plus, size: 18) %> Nova marcação<% end %>
+    <%= render Ui::ButtonComponent.new(href: new_admin_booking_path) do %><%= render Ui::IconComponent.new(:plus, size: 18) %> <%= t(".new_booking") %><% end %>
   <% end %>
 <% end %>
 
 <%= form_with url: admin_bookings_path, method: :get, data: { controller: "auto-submit" }, class: "mb-5 flex flex-wrap gap-3" do %>
-  <input type="date" name="from" value="<%= @from.iso8601 %>" data-action="change->auto-submit#submit" aria-label="A partir de"
+  <input type="date" name="from" value="<%= @from.iso8601 %>" data-action="change->auto-submit#submit" aria-label="<%= t(".from") %>"
          class="rounded-control border border-line bg-paper px-3 py-2 text-base">
-  <select name="status" data-action="change->auto-submit#submit" aria-label="Estado" class="rounded-control border border-line bg-paper px-3 py-2 text-base">
-    <option value="">Todos os estados</option>
+  <select name="status" data-action="change->auto-submit#submit" aria-label="<%= t(".status") %>" class="rounded-control border border-line bg-paper px-3 py-2 text-base">
+    <option value=""><%= t(".all_statuses") %></option>
     <%= options_for_select(Booking::STATUSES.map { |s| [ t("enums.booking_status.#{s}"), s ] }, @status) %>
   </select>
 <% end %>
@@ -22,6 +22,6 @@
       <% end %>
     </ul>
   <% else %>
-    <div class="p-5"><%= render Ui::EmptyStateComponent.new(title: "Sem marcações", body: "Não há marcações com estes filtros.") %></div>
+    <div class="p-5"><%= render Ui::EmptyStateComponent.new(title: t(".empty.title"), body: t(".empty.body")) %></div>
   <% end %>
 <% end %>

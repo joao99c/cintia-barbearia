@@ -6,7 +6,7 @@ module Ui
       <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div class="min-w-0">
           <% if @back %>
-            <%= link_to "‹ " + @back[:label], @back[:href], class: "mb-2 inline-block text-sm text-mute no-underline hover:text-ink" %>
+            <%= link_to t(".back", label: @back[:label]), @back[:href], class: "mb-2 inline-block text-sm text-mute no-underline hover:text-ink" %>
           <% end %>
           <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl"><%= @title %></h1>
           <% if @subtitle %><p class="mt-1 text-mute"><%= @subtitle %></p><% end %>

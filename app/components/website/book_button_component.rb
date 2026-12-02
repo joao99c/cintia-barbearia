@@ -2,7 +2,7 @@
 # Sem JavaScript, funciona como link normal para /marcar.
 module Website
   class BookButtonComponent < ApplicationComponent
-    def initialize(label: "Marcar o meu corte", service: nil, variant: :primary, size: :md, full: false, class: nil)
+    def initialize(label: nil, service: nil, variant: :primary, size: :md, full: false, class: nil)
       @label = label
       @service = service
       @variant = variant
@@ -15,7 +15,7 @@ module Website
       render(Ui::ButtonComponent.new(
         href: widget_start_path(service_id: @service&.id), variant: @variant, size: @size, full: @full, class: @class,
         data: { action: "booking-modal#open", booking_modal_service_id_param: @service&.id }
-      )) { @label }
+      )) { @label || t(".label") }
     end
   end
 end

@@ -16,19 +16,19 @@ module Admin
     def callback
       expected = session.delete(:google_oauth_state)
       unless expected.present? && ActiveSupport::SecurityUtils.secure_compare(expected, params[:state].to_s) && params[:code].present?
-        return redirect_to(admin_google_calendar_path, alert: "A ligação ao Google foi cancelada ou expirou.")
+        return redirect_to(admin_google_calendar_path, alert: t(".cancelled"))
       end
 
       Calendars::GoogleOAuth.connect!(user: current_user, code: params[:code], redirect_uri: callback_admin_google_calendar_url)
-      redirect_to admin_google_calendar_path, notice: "Google Calendar ligado."
+      redirect_to admin_google_calendar_path, notice: t(".connected")
     rescue Signet::AuthorizationError => error
       Rails.logger.warn("[GoogleCalendar] OAuth falhou: #{error.message}")
-      redirect_to admin_google_calendar_path, alert: "Não foi possível ligar ao Google. Tente novamente."
+      redirect_to admin_google_calendar_path, alert: t(".failed")
     end
 
     def destroy
       current_user.calendar_connection&.destroy
-      redirect_to admin_google_calendar_path, notice: "Google Calendar desligado."
+      redirect_to admin_google_calendar_path, notice: t(".disconnected")
     end
   end
 end

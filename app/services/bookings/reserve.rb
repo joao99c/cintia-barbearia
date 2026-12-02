@@ -23,10 +23,10 @@ module Bookings
 
       client = find_or_build_client
       return failure(client.errors.full_messages.to_sentence) unless client.valid?
-      return failure("Não foi possível concluir a marcação. Contacte a barbearia.") if client.blocked?
+      return failure(I18n.t("commands.bookings.reserve.blocked")) if client.blocked?
 
       slot = resolve_slot
-      return failure("Esta hora já não está disponível. Escolha outra, por favor.") unless slot
+      return failure(I18n.t("commands.bookings.reserve.unavailable")) unless slot
 
       booking = nil
       ActiveRecord::Base.transaction do
@@ -43,7 +43,7 @@ module Bookings
 
       after_reserve(booking)
     rescue ActiveRecord::ExclusionViolation
-      failure("Esta hora acabou de ser ocupada. Escolha outra, por favor.")
+      failure(I18n.t("commands.bookings.reserve.just_taken"))
     rescue ActiveRecord::RecordInvalid => error
       failure(error.record.errors.full_messages.to_sentence)
     end

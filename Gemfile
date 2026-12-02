@@ -17,6 +17,7 @@ gem "stimulus-rails"
 gem "tailwindcss-rails", "~> 4.0"
 
 # Componentes de interface
+gem "rails-i18n", "~> 8.0" # traduções do Rails (erros, datas, números) para pt
 gem "view_component", "~> 4.0"
 
 # Autenticação (has_secure_password)
@@ -31,5 +32,6 @@ group :development, :test do
 end
 
 group :development do
+  gem "i18n-tasks", "~> 1.0", require: false # bundle exec i18n-tasks health
   gem "web-console"
 end

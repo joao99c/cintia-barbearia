@@ -11,6 +11,11 @@ import { Controller } from "@hotwired/stimulus"
 export default class extends Controller {
   static targets = ["dialog", "frame"]
 
+  connect() {
+    // Conteúdo inicial do frame ("A carregar…", traduzido no servidor) para repor ao fechar.
+    if (this.hasFrameTarget) this.placeholder = this.frameTarget.innerHTML
+  }
+
   open(event) {
     if (!this.hasDialogTarget || typeof this.dialogTarget.showModal !== "function") return
     event.preventDefault()
@@ -37,6 +42,6 @@ export default class extends Controller {
   reset() {
     document.documentElement.classList.remove("overflow-hidden")
     this.frameTarget.removeAttribute("src")
-    this.frameTarget.innerHTML = '<p class="py-16 text-center text-mute">A carregar…</p>'
+    this.frameTarget.innerHTML = this.placeholder
   }
 }

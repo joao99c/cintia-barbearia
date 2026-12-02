@@ -1,6 +1,6 @@
-<% content_for :title, "Horário de #{@member.first_name}" %>
-<%= render Ui::PageHeaderComponent.new(title: "Horário de #{@member.first_name}", subtitle: "Horário semanal. Para férias ou folgas pontuais, use “Férias e ausências”.",
-      back: { label: "Equipa", href: admin_team_members_path }) %>
+<% content_for :title, t(".title", name: @member.first_name) %>
+<%= render Ui::PageHeaderComponent.new(title: t(".title", name: @member.first_name), subtitle: t(".subtitle"),
+      back: { label: t("admin.team_members.index.title"), href: admin_team_members_path }) %>
 
 <%= render Ui::CardComponent.new(class: "max-w-3xl") do %>
   <% if @week.errors.any? %>
@@ -17,15 +17,15 @@
         <div class="flex flex-wrap items-center gap-2" data-schedule-day-target="fields">
           <% day.shifts.each_with_index do |shift, index| %>
             <span class="flex items-center gap-1.5">
-              <%= time_field_tag "schedule[#{day.wday}][shifts][#{index}][starts]", shift.starts, step: 900, class: "rounded-control border border-line px-2 py-2 text-base", aria: { label: "Início #{index + 1}" } %>
+              <%= time_field_tag "schedule[#{day.wday}][shifts][#{index}][starts]", shift.starts, step: 900, class: "rounded-control border border-line px-2 py-2 text-base", aria: { label: t(".shift_start", number: index + 1) } %>
               <span class="text-mute">–</span>
-              <%= time_field_tag "schedule[#{day.wday}][shifts][#{index}][ends]", shift.ends, step: 900, class: "rounded-control border border-line px-2 py-2 text-base", aria: { label: "Fim #{index + 1}" } %>
+              <%= time_field_tag "schedule[#{day.wday}][shifts][#{index}][ends]", shift.ends, step: 900, class: "rounded-control border border-line px-2 py-2 text-base", aria: { label: t(".shift_end", number: index + 1) } %>
             </span>
-            <% if index.zero? %><span class="text-sm text-mute">e (opcional)</span><% end %>
+            <% if index.zero? %><span class="text-sm text-mute"><%= t(".second_shift") %></span><% end %>
           <% end %>
         </div>
       </div>
     <% end %>
-    <div class="pt-4"><%= render(Ui::ButtonComponent.new(type: "submit")) { "Guardar horário" } %></div>
+    <div class="pt-4"><%= render(Ui::ButtonComponent.new(type: "submit")) { t(".submit") } %></div>
   <% end %>
 <% end %>

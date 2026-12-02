@@ -29,6 +29,6 @@ class Business < ApplicationRecord
   private
 
   def only_one_business
-    errors.add(:base, "Já existe uma empresa configurada") if Business.exists?
+    errors.add(:base, :already_configured) if Business.exists?
   end
 end

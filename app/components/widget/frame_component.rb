@@ -1,16 +1,14 @@
 # Moldura de cada passo do widget: turbo-frame, indicador de passos, título e avisos.
 module Widget
   class FrameComponent < ApplicationComponent
-    STEPS = [ "Serviço", "Dia e hora", "Os seus dados", "Confirmar" ].freeze
-
     renders_one :back
 
     erb_template <<~'ERB'
       <%= helpers.turbo_frame_tag "booking" do %>
         <div class="space-y-5">
           <% if @step %>
-            <ol class="grid grid-cols-4 gap-1.5" aria-label="Passos">
-              <% STEPS.each_with_index do |label, index| %>
+            <ol class="grid grid-cols-4 gap-1.5" aria-label="<%= t(".steps_label") %>">
+              <% t(".steps").each_with_index do |label, index| %>
                 <li class="space-y-1.5">
                   <span class="<%= cx("block h-1 rounded-full", index < @step ? "bg-ink" : "bg-line") %>"></span>
                   <span class="<%= cx("hidden text-[11px] sm:block", index + 1 == @step ? "font-semibold" : "text-mute") %>"><%= label %></span>

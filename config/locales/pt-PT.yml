@@ -1,27 +1,24 @@
+# Base da aplicação. Os textos genéricos do Rails (mensagens de validação, números,
+# "há 3 dias"...) vêm da gem rails-i18n (locale "pt", usado como fallback de "pt-PT").
+# Aqui ficam só os nossos e o que queremos diferente da gem.
 pt-PT:
-  support:
-    array:
-      words_connector: ", "
-      two_words_connector: " e "
-      last_word_connector: " e "
   date:
     formats:
       default: "%d/%m/%Y"
-      short: "%d %b"
+      short: "%-d %b"
       long: "%-d de %B de %Y"
+      weekday_day_month: "%A, %-d de %B"
+    # Nomes em minúscula, como manda a norma do português europeu.
     day_names: [domingo, segunda-feira, terça-feira, quarta-feira, quinta-feira, sexta-feira, sábado]
     abbr_day_names: [dom, seg, ter, qua, qui, sex, sáb]
     month_names: [~, janeiro, fevereiro, março, abril, maio, junho, julho, agosto, setembro, outubro, novembro, dezembro]
     abbr_month_names: [~, jan, fev, mar, abr, mai, jun, jul, ago, set, out, nov, dez]
-    order: [day, month, year]
   time:
     formats:
       default: "%d/%m/%Y %H:%M"
-      short: "%d %b %H:%M"
+      short: "%-d %b, %H:%M"
       long: "%-d de %B de %Y, %H:%M"
       hour: "%H:%M"
-    am: am
-    pm: pm
 
   number:
     currency:
@@ -33,24 +30,29 @@ pt-PT:
         precision: 2
         strip_insignificant_zeros: true
 
+  relative_days:
+    today: "Hoje"
+    tomorrow: "Amanhã"
+
+  duration:
+    hours:
+      one: "%{count} h"
+      other: "%{count} h"
+    minutes:
+      one: "%{count} min"
+      other: "%{count} min"
+
+  # Mensagens de validação próprias (as genéricas vêm da rails-i18n).
   errors:
-    format: "%{attribute} %{message}"
     messages:
-      blank: "não pode ficar em branco"
-      taken: "já está a ser usado"
-      invalid: "não é válido"
-      inclusion: "não é uma opção válida"
-      confirmation: "não coincide"
-      too_short: "é demasiado curto (mínimo %{count} caracteres)"
-      too_long: "é demasiado longo (máximo %{count} caracteres)"
-      not_a_number: "não é um número"
-      greater_than: "tem de ser maior que %{count}"
-      greater_than_or_equal_to: "tem de ser maior ou igual a %{count}"
-      less_than_or_equal_to: "tem de ser menor ou igual a %{count}"
-      required: "é obrigatório"
-      accepted: "tem de ser aceite"
-      restrict_dependent_destroy:
-        has_many: "não pode ser apagado porque existem %{record} associados"
+      after_start: "tem de ser depois do início"
+      already_configured: "Já existe uma empresa configurada"
+      day_without_hours: "%{day}: indique pelo menos um horário."
+      day_end_before_start: "%{day}: a hora de fim tem de ser depois da de início."
+
+  helpers:
+    label:
+      form: {}
 
   activerecord:
     models:

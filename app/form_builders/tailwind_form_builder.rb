@@ -61,6 +61,8 @@ class TailwindFormBuilder < ActionView::Helpers::FormBuilder
   end
 
   def label_for(attribute)
-    object.class.respond_to?(:human_attribute_name) ? object.class.human_attribute_name(attribute) : attribute.to_s.humanize
+    return object.class.human_attribute_name(attribute) if object.class.respond_to?(:human_attribute_name)
+
+    I18n.t("helpers.label.#{object_name.presence || 'form'}.#{attribute}", default: attribute.to_s.humanize)
   end
 end

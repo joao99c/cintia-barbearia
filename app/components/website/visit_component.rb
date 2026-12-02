@@ -16,7 +16,7 @@ module Website
             </ul>
           </div>
           <div>
-            <h2 class="text-[clamp(32px,4.2vw,50px)] leading-[1.05] font-extrabold tracking-tight">Onde estamos</h2>
+            <h2 class="text-[clamp(32px,4.2vw,50px)] leading-[1.05] font-extrabold tracking-tight"><%= t(".title") %></h2>
             <dl class="mt-6 grid gap-5 sm:grid-cols-2">
               <% contacts.each do |label, value, href| %>
                 <div>
@@ -26,7 +26,7 @@ module Website
               <% end %>
             </dl>
             <% if @business.address.present? %>
-              <%= render(Ui::ButtonComponent.new(href: "https://www.google.com/maps/search/?api=1&query=#{ERB::Util.url_encode(@business.address)}", variant: :secondary, class: "mt-8", target: "_blank", rel: "noopener")) { "Abrir no Google Maps" } %>
+              <%= render(Ui::ButtonComponent.new(href: "https://www.google.com/maps/search/?api=1&query=#{ERB::Util.url_encode(@business.address)}", variant: :secondary, class: "mt-8", target: "_blank", rel: "noopener")) { t(".open_maps") } %>
             <% end %>
           </div>
         </div>
@@ -42,11 +42,13 @@ module Website
     private
 
     def contacts
+      missing = t(".missing")
+      handle = @business.instagram.to_s.delete("@")
       [
-        [ "Morada", @business.address.presence || "A preencher nas definições", nil ],
-        [ "Telefone", @business.phone.presence || "A preencher", (@business.phone.present? ? "tel:#{@business.phone.delete(' ')}" : nil) ],
-        [ "Email", @business.email.presence || "A preencher", (@business.email.present? ? "mailto:#{@business.email}" : nil) ],
-        [ "Instagram", @business.instagram.present? ? "@#{@business.instagram.delete('@')}" : "A preencher", (@business.instagram.present? ? "https://www.instagram.com/#{@business.instagram.delete('@')}/" : nil) ]
+        [ t(".address"), @business.address.presence || missing, nil ],
+        [ t(".phone"), @business.phone.presence || missing, (@business.phone.present? ? "tel:#{@business.phone.delete(' ')}" : nil) ],
+        [ t(".email"), @business.email.presence || missing, (@business.email.present? ? "mailto:#{@business.email}" : nil) ],
+        [ t(".instagram"), handle.present? ? "@#{handle}" : missing, (handle.present? ? "https://www.instagram.com/#{handle}/" : nil) ]
       ]
     end
   end

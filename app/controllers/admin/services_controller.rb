@@ -14,7 +14,7 @@ module Admin
     def create
       @service = Service.new(service_params)
       if @service.save
-        redirect_to admin_services_path, notice: "Serviço criado."
+        redirect_to admin_services_path, notice: t(".created")
       else
         render :new, status: :unprocessable_entity
       end
@@ -24,7 +24,7 @@ module Admin
 
     def update
       if @service.update(service_params)
-        redirect_to admin_services_path, notice: "Serviço atualizado."
+        redirect_to admin_services_path, notice: t(".updated")
       else
         render :edit, status: :unprocessable_entity
       end
@@ -34,10 +34,10 @@ module Admin
     def destroy
       if @service.bookings.exists?
         @service.update!(active: false)
-        redirect_to admin_services_path, notice: "O serviço tem marcações no histórico: foi escondido do site."
+        redirect_to admin_services_path, notice: t(".hidden")
       else
         @service.destroy!
-        redirect_to admin_services_path, notice: "Serviço apagado."
+        redirect_to admin_services_path, notice: t(".destroyed")
       end
     end
 

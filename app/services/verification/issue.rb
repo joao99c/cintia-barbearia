@@ -11,8 +11,8 @@ module Verification
 
     def call
       destinations = channels.filter_map { |channel| [ channel, destination_for(channel) ] if destination_for(channel).present? }
-      return failure("Indique um contacto válido para receber o código.") if destinations.empty?
-      return failure("Pediu demasiados códigos. Tente de novo dentro de uma hora.") if too_many_requests?(destinations)
+      return failure(I18n.t("commands.verification.issue.no_destination")) if destinations.empty?
+      return failure(I18n.t("commands.verification.issue.too_many")) if too_many_requests?(destinations)
 
       code = VerificationCode.generate_code
       destinations.each do |channel, destination|
@@ -25,7 +25,7 @@ module Verification
       success(destinations.map(&:first))
     rescue Messaging::SmsProviders::DeliveryError => error
       Rails.logger.error("[Verification] envio falhou: #{error.message}")
-      failure("Não foi possível enviar o código. Confirme o número ou tente mais tarde.")
+      failure(I18n.t("commands.verification.issue.delivery_failed"))
     end
 
     private

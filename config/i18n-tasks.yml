@@ -1,0 +1,17 @@
+# bundle exec i18n-tasks health   → chaves em falta, não usadas e ficheiros desarrumados
+base_locale: pt-PT
+locales: [pt-PT]
+data:
+  read:
+    - config/locales/%{locale}.yml
+    - config/locales/*.%{locale}.yml
+search:
+  paths: [app/views, app/components, app/controllers, app/helpers, app/mailers, app/models, app/services, app/form_builders]
+  relative_roots: [app/views, app/components, app/controllers, app/helpers, app/mailers]
+  relative_exclude_method_name_paths: [app/components]
+ignore_unused:
+  - "activerecord.*"
+  - "enums.*"
+  - "date.*"
+  - "time.*"
+  - "number.*"

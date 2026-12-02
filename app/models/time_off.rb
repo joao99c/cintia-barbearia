@@ -20,6 +20,6 @@ class TimeOff < ApplicationRecord
   def ends_after_start
     return if starts_at.blank? || ends_at.blank?
 
-    errors.add(:ends_at, "tem de ser depois do início") if ends_at <= starts_at
+    errors.add(:ends_at, :after_start) if ends_at <= starts_at
   end
 end

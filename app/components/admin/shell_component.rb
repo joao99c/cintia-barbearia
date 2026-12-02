@@ -2,7 +2,9 @@
 # em baixo no telemóvel (alcance do polegar) e menu "Mais" para o resto.
 module Admin
   class ShellComponent < ApplicationComponent
-    Item = Data.define(:label, :path, :icon, :owner_only, :primary)
+    Item = Data.define(:key, :path, :icon, :owner_only, :primary) do
+      def label = I18n.t("admin.shell_component.items.#{key}")
+    end
 
     def initialize(user:, business:, current_path:)
       @user = user
@@ -12,14 +14,14 @@ module Admin
 
     def items
       [
-        Item.new("Início", admin_root_path, :home, false, true),
-        Item.new("Agenda", admin_agenda_path, :calendar, false, true),
-        Item.new("Marcações", admin_bookings_path, :list, false, true),
-        Item.new("Clientes", admin_clients_path, :user, false, true),
-        Item.new("Serviços", admin_services_path, :scissors, false, false),
-        Item.new("Equipa", admin_team_members_path, :users, false, false),
-        Item.new("Google Calendar", admin_google_calendar_path, :link, false, false),
-        Item.new("Definições", edit_admin_settings_path, :settings, true, false)
+        Item.new(:dashboard, admin_root_path, :home, false, true),
+        Item.new(:agenda, admin_agenda_path, :calendar, false, true),
+        Item.new(:bookings, admin_bookings_path, :list, false, true),
+        Item.new(:clients, admin_clients_path, :user, false, true),
+        Item.new(:services, admin_services_path, :scissors, false, false),
+        Item.new(:team, admin_team_members_path, :users, false, false),
+        Item.new(:google_calendar, admin_google_calendar_path, :link, false, false),
+        Item.new(:settings, edit_admin_settings_path, :settings, true, false)
       ].reject { |item| item.owner_only && !@user.owner? }
     end
 

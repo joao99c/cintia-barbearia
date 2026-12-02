@@ -1,20 +1,20 @@
-<% content_for :title, "Início" %>
-<%= render Ui::PageHeaderComponent.new(title: "Olá, #{current_user.first_name}", subtitle: day_label(@today)) do |header| %>
+<% content_for :title, t(".title") %>
+<%= render Ui::PageHeaderComponent.new(title: t(".greeting", name: current_user.first_name), subtitle: day_label(@today)) do |header| %>
   <% header.with_actions do %>
-    <%= render Ui::ButtonComponent.new(href: new_admin_booking_path) do %><%= render Ui::IconComponent.new(:plus, size: 18) %> Nova marcação<% end %>
+    <%= render Ui::ButtonComponent.new(href: new_admin_booking_path) do %><%= render Ui::IconComponent.new(:plus, size: 18) %> <%= t(".new_booking") %><% end %>
   <% end %>
 <% end %>
 
 <div class="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
-  <%= render Ui::StatComponent.new(label: "Hoje", value: @todays_bookings.size, hint: "marcações") %>
-  <%= render Ui::StatComponent.new(label: "Previsto hoje", value: format_price(@expected_revenue)) %>
-  <%= render Ui::StatComponent.new(label: "Próximos 7 dias", value: @week_count, hint: "confirmadas") %>
-  <%= render Ui::StatComponent.new(label: "Próxima", value: (@next_booking ? time_label(@next_booking.starts_at) : "—"),
-        hint: @next_booking&.then { |b| "#{b.client.first_name} · #{b.service.name}" }) %>
+  <%= render Ui::StatComponent.new(label: t(".stats.today"), value: @todays_bookings.size, hint: t(".stats.today_hint", count: @todays_bookings.size)) %>
+  <%= render Ui::StatComponent.new(label: t(".stats.expected"), value: format_price(@expected_revenue)) %>
+  <%= render Ui::StatComponent.new(label: t(".stats.week"), value: @week_count, hint: t(".stats.week_hint", count: @week_count)) %>
+  <%= render Ui::StatComponent.new(label: t(".stats.next"), value: (@next_booking ? time_label(@next_booking.starts_at) : t(".stats.none")),
+        hint: @next_booking&.then { |b| t(".stats.next_hint", client: b.client.first_name, service: b.service.name) }) %>
 </div>
 
-<%= render Ui::CardComponent.new(title: "Hoje", padded: false) do |card| %>
-  <% card.with_actions do %><%= link_to "Ver agenda", admin_agenda_path, class: "text-sm font-semibold" %><% end %>
+<%= render Ui::CardComponent.new(title: t(".today"), padded: false) do |card| %>
+  <% card.with_actions do %><%= link_to t(".see_agenda"), admin_agenda_path, class: "text-sm font-semibold" %><% end %>
   <% if @todays_bookings.any? %>
     <ul class="divide-y divide-line">
       <% @todays_bookings.each do |booking| %>
@@ -22,6 +22,6 @@
       <% end %>
     </ul>
   <% else %>
-    <div class="p-5"><%= render Ui::EmptyStateComponent.new(title: "Sem marcações para hoje", body: "As marcações feitas no site aparecem aqui automaticamente.") %></div>
+    <div class="p-5"><%= render Ui::EmptyStateComponent.new(title: t(".empty.title"), body: t(".empty.body")) %></div>
   <% end %>
 <% end %>

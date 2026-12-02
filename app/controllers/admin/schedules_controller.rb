@@ -11,7 +11,7 @@ module Admin
     def update
       @week = WeeklySchedule.from_params(params.fetch(:schedule, {}))
       if @week.valid? && @week.save_for(@member)
-        redirect_to admin_team_members_path, notice: "Horário de #{@member.first_name} guardado."
+        redirect_to admin_team_members_path, notice: t(".updated", name: @member.first_name)
       else
         render :edit, status: :unprocessable_entity
       end

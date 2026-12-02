@@ -1,4 +1,4 @@
-<p style="margin:0 0 12px">Olá <%= @booking.client.first_name %>,</p>
-<p style="margin:0 0 16px">O teu código para confirmar a marcação de <strong><%= @booking.service.name %></strong> é:</p>
+<p style="margin:0 0 12px"><%= t("mailers.greeting", name: @booking.client.first_name) %></p>
+<p style="margin:0 0 16px"><%= t(".intro_html", service: @booking.service.name) %></p>
 <p style="font-size:34px;font-weight:800;letter-spacing:8px;margin:0 0 16px"><%= @code %></p>
-<p style="color:#5f5f5f;margin:0">Válido durante 10 minutos. Se não foste tu, ignora este email.</p>
+<p style="color:#5f5f5f;margin:0"><%= t(".footer", count: VerificationCode::TTL.in_minutes.to_i) %></p>

@@ -13,9 +13,9 @@ class CalendarInvite
       "DTSTAMP:#{utc(Time.current)}",
       "DTSTART:#{utc(@booking.starts_at)}",
       "DTEND:#{utc(@booking.ends_at)}",
-      "SUMMARY:#{escape("#{@booking.service.name} · #{@business.name}")}",
+      "SUMMARY:#{escape(I18n.t("calendars.invite.summary", service: @booking.service.name, business: @business.name))}",
       "LOCATION:#{escape(@business.address.to_s)}",
-      "DESCRIPTION:#{escape("Com #{@booking.user.first_name}")}",
+      "DESCRIPTION:#{escape(I18n.t("calendars.invite.description", name: @booking.user.first_name))}",
       "END:VEVENT", "END:VCALENDAR"
     ].join("\r\n")
   end

@@ -5,9 +5,9 @@ module Widget
       <div class="space-y-5">
         <% if @staff_options.size > 1 %>
           <div>
-            <p class="mb-2 text-sm font-semibold">Com quem?</p>
+            <p class="mb-2 text-sm font-semibold"><%= t(".who") %></p>
             <div class="flex flex-wrap gap-2">
-              <%= link_to "Qualquer pessoa", url(staff_id: nil), class: chip_class(@staff.nil?) %>
+              <%= link_to t(".anyone"), url(staff_id: nil), class: chip_class(@staff.nil?) %>
               <% @staff_options.each do |member| %>
                 <%= link_to member.first_name, url(staff_id: member.id), class: chip_class(@staff == member) %>
               <% end %>
@@ -16,7 +16,7 @@ module Widget
         <% end %>
 
         <div>
-          <p class="mb-2 text-sm font-semibold">Dia</p>
+          <p class="mb-2 text-sm font-semibold"><%= t(".day") %></p>
           <div class="-mx-1 flex snap-x gap-2 overflow-x-auto px-1 pb-2" data-controller="day-strip">
             <% @days.each do |day| %>
               <% selected = day.date == @date %>
@@ -30,7 +30,7 @@ module Widget
                 <span class="<%= day_class(false, false) %>" aria-disabled="true">
                   <span class="text-[11px] uppercase"><%= t("date.abbr_day_names")[day.date.wday] %></span>
                   <span class="text-xl font-bold"><%= day.date.day %></span>
-                  <span class="text-[11px]">fechado</span>
+                  <span class="text-[11px]"><%= t(".closed") %></span>
                 </span>
               <% end %>
             <% end %>
@@ -48,7 +48,7 @@ module Widget
               <% end %>
             </div>
           <% else %>
-            <p class="rounded-control bg-stone px-4 py-6 text-center text-sm text-mute">Não há horas livres neste dia. Experimente outro dia<%= " ou outra pessoa" if @staff %>.</p>
+            <p class="rounded-control bg-stone px-4 py-6 text-center text-sm text-mute"><%= t(@staff ? ".no_slots_staff" : ".no_slots") %></p>
           <% end %>
         </div>
       </div>

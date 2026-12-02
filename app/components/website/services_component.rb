@@ -7,10 +7,10 @@ module Website
         <div class="mx-auto max-w-6xl">
           <div class="mb-10 flex flex-wrap items-end justify-between gap-6">
             <div>
-              <h2 class="text-[clamp(32px,4.2vw,50px)] leading-[1.05] font-extrabold tracking-tight">Serviços e preços</h2>
-              <p class="mt-3 max-w-[56ch] text-lg text-mute">Preços claros, sem surpresas no fim. Toca num serviço para marcar.</p>
+              <h2 class="text-[clamp(32px,4.2vw,50px)] leading-[1.05] font-extrabold tracking-tight"><%= t(".title") %></h2>
+              <p class="mt-3 max-w-[56ch] text-lg text-mute"><%= t(".lead") %></p>
             </div>
-            <%= render Website::BookButtonComponent.new(label: "Escolher serviço") %>
+            <%= render Website::BookButtonComponent.new(label: t(".choose")) %>
           </div>
           <div class="grid gap-x-16 md:grid-cols-2">
             <% columns.each do |column| %>

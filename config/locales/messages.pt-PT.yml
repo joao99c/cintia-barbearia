@@ -1,0 +1,127 @@
+pt-PT:
+  # ---------- Erros devolvidos pelos casos de uso (app/services) ----------
+  commands:
+    bookings:
+      reserve:
+        blocked: "Não foi possível concluir a marcação. Contacta a barbearia."
+        unavailable: "Esta hora já não está disponível. Escolhe outra, por favor."
+        just_taken: "Esta hora acabou de ser ocupada. Escolhe outra, por favor."
+      transition:
+        not_allowed: "Não é possível passar de “%{status}” para este estado."
+        too_late: "Já não é possível cancelar online. Contacta a barbearia."
+    verification:
+      issue:
+        no_destination: "Indica um contacto válido para receber o código."
+        too_many: "Pediste demasiados códigos. Tenta de novo dentro de uma hora."
+        delivery_failed: "Não foi possível enviar o código. Confirma o número ou tenta mais tarde."
+      check:
+        expired_hold: "Esta reserva expirou. Escolhe a hora novamente, por favor."
+        no_codes: "O código expirou ou excedeu as tentativas. Pede um novo código."
+        wrong_code: "Código incorreto. Verifica e tenta novamente."
+
+  # ---------- SMS (até 160 caracteres para caber numa só mensagem) ----------
+  messaging:
+    sms:
+      verification_code: "%{business}: o teu código é %{code}. Válido durante %{minutes} minutos."
+      confirmed: "%{business}: marcação confirmada para %{when} (%{service}). Gerir: %{url}"
+      cancelled: "%{business}: a tua marcação de %{when} foi cancelada."
+      reminder: "%{business}: lembrete da tua marcação amanhã às %{time}. Gerir: %{url}"
+
+  # ---------- Eventos de calendário ----------
+  calendars:
+    event:
+      summary: "%{service} · %{client}"
+      description: "Marcação %{token} — %{phone}"
+    invite:
+      summary: "%{service} · %{business}"
+      description: "Com %{name}"
+
+  # ---------- Emails ----------
+  mailers:
+    greeting: "Olá %{name},"
+  booking_mailer:
+    verification_code:
+      subject: "%{business}: o teu código é %{code}"
+      intro_html: "O teu código para confirmar a marcação de <strong>%{service}</strong> é:"
+      footer:
+        one: "Válido durante 1 minuto. Se não foste tu, ignora este email."
+        other: "Válido durante %{count} minutos. Se não foste tu, ignora este email."
+    confirmed:
+      subject: "%{business}: marcação confirmada"
+      intro: "A tua marcação está confirmada:"
+      service_with_html: "<strong>%{service}</strong> com %{name}"
+      manage: "Ver ou cancelar marcação"
+    cancelled:
+      subject: "%{business}: marcação cancelada"
+      body_html: "A tua marcação de <strong>%{service}</strong> para %{when} foi cancelada."
+      new_booking: "Fazer nova marcação"
+  passwords_mailer:
+    reset:
+      subject: "Definir palavra-passe"
+      body: "Para definir uma nova palavra-passe, usa o link abaixo (válido durante 48 horas)."
+      cta: "Definir palavra-passe"
+      footer: "Se não pediste esta alteração, ignora este email."
+    invite:
+      subject: "Convite para a equipa da %{business}"
+      body_html: "Foste adicionado(a) à equipa da <strong>%{business}</strong>. Define a tua palavra-passe para entrares na agenda (link válido durante 48 horas)."
+      cta: "Definir palavra-passe"
+
+  # ---------- Avisos (flash) das partes públicas ----------
+  widget:
+    rate_limited: "Demasiados pedidos. Tenta dentro de alguns minutos."
+    too_many_attempts: "Demasiadas tentativas. Tenta mais tarde."
+    bookings:
+      create:
+        consent_required: "Para continuar, aceita a política de privacidade."
+    verifications:
+      resend:
+        sent: "Enviámos um novo código."
+    manage:
+      destroy:
+        cancelled: "Marcação cancelada."
+      ics:
+        filename: "marcacao"
+
+  sessions:
+    rate_limited: "Demasiadas tentativas. Aguarde uns minutos."
+    new:
+      title: "Entrar"
+      email: "Email"
+      password: "Palavra-passe"
+      submit: "Entrar"
+      forgot: "Esqueci-me da palavra-passe"
+    create:
+      welcome: "Olá, %{name}!"
+      invalid: "Email ou palavra-passe incorretos."
+    destroy:
+      signed_out: "Sessão terminada."
+
+  passwords:
+    rate_limited: "Tente mais tarde."
+    expired: "O link expirou. Peça um novo."
+    new:
+      title: "Recuperar palavra-passe"
+      lead: "Enviamos um link para definir uma nova palavra-passe."
+      email: "Email"
+      submit: "Enviar link"
+      back: "Voltar"
+    create:
+      sent: "Se o email existir, enviámos instruções para definir a palavra-passe."
+    edit:
+      title: "Definir palavra-passe"
+      password: "Nova palavra-passe"
+      password_hint: "Mínimo 8 caracteres."
+      password_confirmation: "Repetir palavra-passe"
+      submit: "Guardar"
+    update:
+      updated: "Palavra-passe definida. Já pode entrar."
+
+  layouts:
+    admin:
+      title: "Gestão"
+    auth:
+      title: "Entrar"
+      subtitle: "GESTÃO"
+    widget:
+      title: "Marcar"
+      close: "Fechar"

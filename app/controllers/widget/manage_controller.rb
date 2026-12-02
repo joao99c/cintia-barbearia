@@ -9,13 +9,13 @@ module Widget
 
     def destroy
       result = Bookings::Transition.call(booking: @booking, to: "cancelled", by: :client)
-      flash[result.success? ? :notice : :alert] = result.success? ? "Marcação cancelada." : result.error
+      flash[result.success? ? :notice : :alert] = result.success? ? t(".cancelled") : result.error
       redirect_to manage_booking_path(@booking.token)
     end
 
     def ics
       send_data CalendarInvite.new(@booking, business).to_ics,
-                filename: "marcacao-#{@booking.starts_at.strftime('%Y%m%d-%H%M')}.ics",
+                filename: "#{t(".filename")}-#{@booking.starts_at.strftime('%Y%m%d-%H%M')}.ics",
                 type: "text/calendar", disposition: "attachment"
     end
   end

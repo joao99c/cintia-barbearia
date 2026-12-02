@@ -20,7 +20,7 @@ module Admin
       @time_off.kind = "closure" if whole_business
 
       if @time_off.save
-        redirect_to admin_team_member_time_offs_path(@member), notice: "Ausência registada. Esses horários deixam de aparecer no site."
+        redirect_to admin_team_member_time_offs_path(@member), notice: t(".created")
       else
         render :new, status: :unprocessable_entity
       end
@@ -30,7 +30,7 @@ module Admin
       scope = current_user.owner? ? TimeOff.where(user_id: [ @member.id, nil ]) : @member.time_offs
       time_off = scope.find(params[:id])
       time_off.destroy!
-      redirect_to admin_team_member_time_offs_path(@member), notice: "Ausência removida."
+      redirect_to admin_team_member_time_offs_path(@member), notice: t(".destroyed")
     end
 
     private

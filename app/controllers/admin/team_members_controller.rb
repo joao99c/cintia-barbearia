@@ -18,7 +18,7 @@ module Admin
       if @member.save
         @member.services = Service.active
         PasswordsMailer.invite(@member).deliver_later
-        redirect_to edit_admin_team_member_schedule_path(@member), notice: "#{@member.first_name} foi adicionado(a) e recebeu um convite por email. Defina agora o horário."
+        redirect_to edit_admin_team_member_schedule_path(@member), notice: t(".created", name: @member.first_name)
       else
         render :new, status: :unprocessable_entity
       end
@@ -28,7 +28,7 @@ module Admin
 
     def update
       if @member.update(member_params)
-        redirect_to admin_team_members_path, notice: "Dados guardados."
+        redirect_to admin_team_members_path, notice: t(".updated")
       else
         render :edit, status: :unprocessable_entity
       end
@@ -37,11 +37,11 @@ module Admin
     # Desativar em vez de apagar: o histórico de marcações mantém-se.
     def destroy
       if @member == current_user
-        redirect_to admin_team_members_path, alert: "Não pode desativar a sua própria conta."
+        redirect_to admin_team_members_path, alert: t(".cannot_deactivate_self")
       else
         @member.update!(active: false, bookable: false)
         @member.sessions.destroy_all
-        redirect_to admin_team_members_path, notice: "#{@member.first_name} foi desativado(a)."
+        redirect_to admin_team_members_path, notice: t(".deactivated", name: @member.first_name)
       end
     end
 

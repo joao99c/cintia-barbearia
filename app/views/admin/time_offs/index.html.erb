@@ -1,7 +1,7 @@
-<% content_for :title, "Ausências de #{@member.first_name}" %>
-<%= render Ui::PageHeaderComponent.new(title: "Férias e ausências", subtitle: @member.name, back: { label: "Equipa", href: admin_team_members_path }) do |header| %>
+<% content_for :title, t(".title", name: @member.first_name) %>
+<%= render Ui::PageHeaderComponent.new(title: t(".heading"), subtitle: @member.name, back: { label: t("admin.team_members.index.title"), href: admin_team_members_path }) do |header| %>
   <% header.with_actions do %>
-    <%= render Ui::ButtonComponent.new(href: new_admin_team_member_time_off_path(@member)) do %><%= render Ui::IconComponent.new(:plus, size: 18) %> Registar ausência<% end %>
+    <%= render Ui::ButtonComponent.new(href: new_admin_team_member_time_off_path(@member)) do %><%= render Ui::IconComponent.new(:plus, size: 18) %> <%= t(".add") %><% end %>
   <% end %>
 <% end %>
 
@@ -13,15 +13,17 @@
           <div class="min-w-0 flex-1">
             <p class="font-semibold">
               <%= t("enums.time_off_kind.#{time_off.kind}") %>
-              <% if time_off.whole_business? %><%= render(Ui::BadgeComponent.new(tone: :warning)) { "Toda a barbearia" } %><% end %>
+              <% if time_off.whole_business? %><%= render(Ui::BadgeComponent.new(tone: :warning)) { t(".whole_business") } %><% end %>
             </p>
-            <p class="text-sm text-mute"><%= l(time_off.starts_at.in_time_zone(business.zone), format: :short) %> → <%= l(time_off.ends_at.in_time_zone(business.zone), format: :short) %><%= " · #{time_off.note}" if time_off.note.present? %></p>
+            <p class="text-sm text-mute">
+              <%= t(".period", from: l(time_off.starts_at.in_time_zone(business.zone), format: :short), to: l(time_off.ends_at.in_time_zone(business.zone), format: :short)) %><%= " · #{time_off.note}" if time_off.note.present? %>
+            </p>
           </div>
-          <%= render(Ui::ButtonComponent.new(href: admin_team_member_time_off_path(@member, time_off), method: :delete, variant: :ghost, size: :sm, confirm: "Remover esta ausência?")) { "Remover" } %>
+          <%= render(Ui::ButtonComponent.new(href: admin_team_member_time_off_path(@member, time_off), method: :delete, variant: :ghost, size: :sm, confirm: t(".remove_confirm"))) { t(".remove") } %>
         </li>
       <% end %>
     </ul>
   <% else %>
-    <div class="p-5"><%= render Ui::EmptyStateComponent.new(title: "Sem ausências marcadas", body: "Registe férias, folgas ou dias de doença: esses horários deixam de aparecer no site.") %></div>
+    <div class="p-5"><%= render Ui::EmptyStateComponent.new(title: t(".empty.title"), body: t(".empty.body")) %></div>
   <% end %>
 <% end %>

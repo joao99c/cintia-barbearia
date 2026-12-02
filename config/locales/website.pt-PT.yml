@@ -1,0 +1,117 @@
+pt-PT:
+  website:
+    show:
+      meta_title: "%{name} · Cortes, riscos e barba"
+      meta_description: "Barbearia em que cada corte começa com uma conversa. Vê as horas livres e marca online em menos de um minuto."
+
+    nav_component:
+      subtitle: "BARBEARIA"
+      sections: "Secções"
+      book: "Marcar"
+      open_menu: "Abrir menu"
+      links:
+        experience: "A experiência"
+        services: "Serviços"
+        team: "Equipa"
+        visit: "Onde estamos"
+
+    book_button_component:
+      label: "Marcar o meu corte"
+
+    mobile_book_bar_component: {}
+
+    hero_component:
+      title: "Sai daqui exatamente como imaginaste."
+      lead: "Cortes, riscos, barba e tratamento facial, feitos com calma por quem ouve antes de cortar. Traz uma foto, ou deixa-te aconselhar."
+      see_services: "Ver serviços e preços"
+      image_alt: "Cíntia Silva com uma navalha de barbeiro"
+      facts:
+        - title: "Consulta"
+          text: "incluída em todos os cortes"
+        - title: "Sem pressa"
+          text: "o tempo que o teu corte pede"
+        - title: "24 horas"
+          text: "para marcares online"
+
+    experience_component:
+      title: "Um bom corte começa antes da tesoura."
+      lead: "A maior parte dos cortes que correm mal correm mal nos primeiros dois minutos, quando ninguém pergunta nada. Aqui, essa conversa é a parte mais importante."
+      image_alt: "Cliente de perfil com degradê baixo"
+      values:
+        - title: "Primeiro, ouvimos-te"
+          text: "Formato do rosto, tipo de cabelo, remoinhos, o teu dia a dia. Decidimos juntos antes de começar."
+        - title: "Depois, cortamos com calma"
+          text: "Tesoura, máquina e navalha, com todo o cuidado nos acabamentos."
+        - title: "No fim, ensinamos-te a pentear"
+          text: "Um corte tem de ficar bem no teu espelho, não só no nosso."
+        - title: "Conversa ou silêncio, tu escolhes"
+          text: "Há dias para pôr a conversa em dia e dias para fechar os olhos."
+
+    services_component:
+      title: "Serviços e preços"
+      lead: "Preços claros, sem surpresas no fim. Toca num serviço para marcar."
+      choose: "Escolher serviço"
+
+    team_component:
+      title: "A equipa"
+      photo_alt: "Retrato de %{name}"
+      book_with: "Marcar com %{name}"
+
+    how_to_book_component:
+      title: "Marcar demora menos de um minuto."
+      lead: "Vês as horas livres em tempo real, escolhes a que te dá jeito e está feito."
+      steps:
+        - title: "Escolhe o serviço"
+          text: "Com o preço e a duração à vista."
+        - title: "Escolhe o dia e a hora"
+          text: "Só aparecem as horas que estão mesmo livres."
+        - title: "Confirma no telemóvel"
+          text: "Recebes a confirmação e, na véspera, um lembrete."
+      cancel_title: "Não vais conseguir vir?"
+      cancel_text:
+        one: "Desmarca pelo link da confirmação até 1 hora antes. Assim a tua hora fica livre para outra pessoa."
+        other: "Desmarca pelo link da confirmação até %{count} horas antes. Assim a tua hora fica livre para outra pessoa."
+
+    visit_component:
+      title: "Onde estamos"
+      address: "Morada"
+      phone: "Telefone"
+      email: "Email"
+      instagram: "Instagram"
+      missing: "A preencher nas definições"
+      open_maps: "Abrir no Google Maps"
+
+    faq_component:
+      title: "Perguntas frequentes"
+      questions:
+        - question: "Posso aparecer sem marcação?"
+          answer: "Se houver uma cadeira livre, sim. Para garantires a tua hora, marca online."
+        - question: "Não sei que corte quero. E agora?"
+          answer: "É para isso que serve a conversa no início de cada corte. Traz uma fotografia ou deixa-te aconselhar."
+        - question: "Porque recebo um código no telemóvel?"
+          answer: "Para confirmar que a marcação é tua. Assim cada hora marcada é de alguém que vem mesmo."
+        - question: "Como desmarco?"
+          answer: "Pelo link que recebes na confirmação, até %{hours} horas antes."
+        - question: "Como posso pagar?"
+          answer: "Pagas na barbearia, no fim do serviço."
+
+    privacy_component:
+      title: "Política de privacidade"
+      controller: "%{name} é responsável pelos dados recolhidos neste site e no sistema de marcações."
+      sections:
+        - title: "Que dados recolhemos:"
+          text: "nome, número de telemóvel e, se o indicares, email."
+        - title: "Para quê:"
+          text: "gerir a tua marcação, confirmar o teu número com um código e enviar lembretes."
+        - title: "Quem os trata por nós:"
+          text: "o fornecedor de envio de SMS e, se a barbearia o usar, o Google Calendar, apenas para estes fins."
+        - title: "Os teus direitos:"
+          text: "acesso, correção e eliminação dos teus dados, pedindo à barbearia. Podes também apresentar queixa à CNPD."
+
+    footer_component:
+      about: "Cortes, riscos, barba e tratamento facial. Uma pessoa de cada vez."
+      navigate: "Navegar"
+      copyright: "© %{year} %{name}"
+      privacy: "Política de privacidade"
+      complaints_book: "Livro de Reclamações"
+      staff_area: "Área reservada"

@@ -1,30 +1,30 @@
-<% content_for :title, "Serviços" %>
-<%= render Ui::PageHeaderComponent.new(title: "Serviços", subtitle: "O que aparece no site e no widget de marcação.") do |header| %>
+<% content_for :title, t(".title") %>
+<%= render Ui::PageHeaderComponent.new(title: t(".title"), subtitle: t(".subtitle")) do |header| %>
   <% if current_user.owner? %>
     <% header.with_actions do %>
-      <%= render(Ui::ButtonComponent.new(href: new_admin_service_category_path, variant: :secondary)) { "Nova categoria" } %>
-      <%= render Ui::ButtonComponent.new(href: new_admin_service_path) do %><%= render Ui::IconComponent.new(:plus, size: 18) %> Novo serviço<% end %>
+      <%= render(Ui::ButtonComponent.new(href: new_admin_service_category_path, variant: :secondary)) { t(".new_category") } %>
+      <%= render Ui::ButtonComponent.new(href: new_admin_service_path) do %><%= render Ui::IconComponent.new(:plus, size: 18) %> <%= t(".new_service") %><% end %>
     <% end %>
   <% end %>
 <% end %>
 
 <div class="space-y-5">
   <% @categories.each do |category| %>
-    <%= render Ui::CardComponent.new(title: category.name, subtitle: pluralize(category.services.size, "serviço", plural: "serviços"), padded: false) do |card| %>
+    <%= render Ui::CardComponent.new(title: category.name, subtitle: t(".services_count", count: category.services.size), padded: false) do |card| %>
       <% if current_user.owner? %>
         <% card.with_actions do %>
-          <%= link_to "Editar categoria", edit_admin_service_category_path(category), class: "text-sm font-semibold" %>
+          <%= link_to t(".edit_category"), edit_admin_service_category_path(category), class: "text-sm font-semibold" %>
         <% end %>
       <% end %>
       <ul class="divide-y divide-line">
         <% category.services.each do |service| %>
           <li class="flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-3">
             <div class="min-w-0 flex-1">
-              <p class="font-semibold"><%= service.name %> <%= render(Ui::BadgeComponent.new) { "Escondido" } unless service.active? %></p>
-              <p class="truncate text-sm text-mute"><%= format_duration(service.duration_minutes) %> · <%= service.users.map(&:first_name).to_sentence.presence || "sem colaboradores" %></p>
+              <p class="font-semibold"><%= service.name %> <%= render(Ui::BadgeComponent.new) { t(".hidden") } unless service.active? %></p>
+              <p class="truncate text-sm text-mute"><%= format_duration(service.duration_minutes) %> · <%= service.users.map(&:first_name).to_sentence.presence || t(".no_staff") %></p>
             </div>
             <p class="font-bold whitespace-nowrap"><%= format_price(service.price_cents) %></p>
-            <% if current_user.owner? %><%= link_to "Editar", edit_admin_service_path(service), class: "text-sm font-semibold" %><% end %>
+            <% if current_user.owner? %><%= link_to t("admin.shared.edit"), edit_admin_service_path(service), class: "text-sm font-semibold" %><% end %>
           </li>
         <% end %>
       </ul>

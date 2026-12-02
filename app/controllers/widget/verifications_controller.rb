@@ -2,7 +2,7 @@
 module Widget
   class VerificationsController < BaseController
     rate_limit to: 15, within: 10.minutes, only: %i[create resend],
-               with: -> { redirect_to widget_start_path, alert: "Demasiadas tentativas. Tente mais tarde." }
+               with: -> { redirect_to widget_start_path, alert: t("widget.too_many_attempts") }
 
     before_action :find_booking!
 
@@ -22,7 +22,7 @@ module Widget
 
     def resend
       result = Verification::Issue.call(booking: @booking)
-      flash.now[result.success? ? :notice : :alert] = result.success? ? "Enviámos um novo código." : result.error
+      flash.now[result.success? ? :notice : :alert] = result.success? ? t(".sent") : result.error
       render :new, status: (result.success? ? :ok : :unprocessable_entity)
     end
   end

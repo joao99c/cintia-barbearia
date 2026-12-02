@@ -1,25 +1,25 @@
 <%= form_with model: [ :admin, service ], class: "space-y-5" do |f| %>
   <%= f.text_field :name, required: true %>
-  <%= f.text_area :description, rows: 3, hint: "Aparece no site. Uma ou duas frases." %>
+  <%= f.text_area :description, rows: 3, hint: t(".description_hint") %>
   <div class="grid gap-4 sm:grid-cols-3">
     <%= f.collection_select :service_category_id, ServiceCategory.ordered, :id, :name %>
     <%= f.number_field :duration_minutes, min: 5, step: 5, required: true %>
-    <%= f.text_field :price, value: (service.price_cents ? service.price.to_s("F").sub(/\.0\z/, "").tr(".", ",") : nil), inputmode: "decimal", required: true %>
+    <%= f.text_field :price, value: (service.price_cents ? number_with_precision(service.price, precision: 2, strip_insignificant_zeros: true, separator: ",") : nil), inputmode: "decimal", required: true %>
   </div>
   <fieldset>
-    <legend class="mb-2 text-sm font-semibold">Quem faz este serviço</legend>
+    <legend class="mb-2 text-sm font-semibold"><%= t(".staff") %></legend>
     <%= f.collection_check_boxes :user_ids, User.active.ordered, :id, :name do |b| %>
       <label class="mr-4 inline-flex items-center gap-2 py-1"><%= b.check_box(class: "size-5 accent-ink") %> <%= b.text %></label>
     <% end %>
   </fieldset>
   <div class="grid gap-4 sm:grid-cols-2">
-    <%= f.number_field :position, hint: "Ordem dentro da categoria." %>
-    <%= f.check_box :active, hint: "Desmarque para esconder do site sem apagar." %>
+    <%= f.number_field :position, hint: t(".position_hint") %>
+    <%= f.check_box :active, hint: t(".active_hint") %>
   </div>
   <div class="flex flex-wrap gap-3">
-    <%= f.submit "Guardar" %>
+    <%= f.submit t("admin.shared.save") %>
     <% if service.persisted? %>
-      <%= render(Ui::ButtonComponent.new(href: admin_service_path(service), method: :delete, variant: :danger, confirm: "Apagar este serviço?")) { "Apagar" } %>
+      <%= render(Ui::ButtonComponent.new(href: admin_service_path(service), method: :delete, variant: :danger, confirm: t(".delete_confirm"))) { t("admin.shared.delete") } %>
     <% end %>
   </div>
 <% end %>

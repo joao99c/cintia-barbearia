@@ -16,8 +16,8 @@ module Bookings
     end
 
     def call
-      return failure("Não é possível passar de “#{@booking.status_label}” para este estado.") unless @booking.can_transition_to?(@to)
-      return failure("Já não é possível cancelar online. Contacte a barbearia.") if client_cancelling_too_late?
+      return failure(I18n.t("commands.bookings.transition.not_allowed", status: @booking.status_label)) unless @booking.can_transition_to?(@to)
+      return failure(I18n.t("commands.bookings.transition.too_late")) if client_cancelling_too_late?
 
       @booking.transition_to!(@to)
       @booking.client.mark_phone_verified! if @to == "confirmed" && @booking.from_online?

@@ -18,7 +18,7 @@ module Admin
       when "0" then @client.unblock!
       end
       @client.update!(notes: params.dig(:client, :notes)) if params.dig(:client, :notes)
-      redirect_to admin_client_path(@client), notice: "Cliente atualizado."
+      redirect_to admin_client_path(@client), notice: t(".updated")
     end
   end
 end

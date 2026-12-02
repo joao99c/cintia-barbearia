@@ -12,7 +12,7 @@ module Admin
     def create
       @category = ServiceCategory.new(category_params)
       if @category.save
-        redirect_to admin_services_path, notice: "Categoria criada."
+        redirect_to admin_services_path, notice: t(".created")
       else
         render :new, status: :unprocessable_entity
       end
@@ -22,7 +22,7 @@ module Admin
 
     def update
       if @category.update(category_params)
-        redirect_to admin_services_path, notice: "Categoria atualizada."
+        redirect_to admin_services_path, notice: t(".updated")
       else
         render :edit, status: :unprocessable_entity
       end
@@ -30,9 +30,9 @@ module Admin
 
     def destroy
       if @category.destroy
-        redirect_to admin_services_path, notice: "Categoria apagada."
+        redirect_to admin_services_path, notice: t(".destroyed")
       else
-        redirect_to admin_services_path, alert: "Só é possível apagar categorias sem serviços."
+        redirect_to admin_services_path, alert: t(".has_services")
       end
     end
 

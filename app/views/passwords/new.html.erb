@@ -1,8 +1,8 @@
-<% content_for :title, "Recuperar palavra-passe" %>
-<h1 class="mb-2 text-2xl font-extrabold">Recuperar palavra-passe</h1>
-<p class="mb-5 text-sm text-mute">Enviamos um link para definir uma nova palavra-passe.</p>
+<% content_for :title, t(".title") %>
+<h1 class="mb-2 text-2xl font-extrabold"><%= t(".title") %></h1>
+<p class="mb-5 text-sm text-mute"><%= t(".lead") %></p>
 <%= form_with url: passwords_path, class: "space-y-4" do |f| %>
-  <%= f.email_field :email_address, label: "Email", required: true, autofocus: true, autocomplete: "username" %>
-  <%= f.submit "Enviar link", full: true %>
+  <%= f.email_field :email_address, label: t(".email"), required: true, autofocus: true, autocomplete: "username" %>
+  <%= f.submit t(".submit"), full: true %>
 <% end %>
-<p class="mt-5 text-center text-sm"><%= link_to "Voltar", new_session_path, class: "text-mute" %></p>
+<p class="mt-5 text-center text-sm"><%= link_to t(".back"), new_session_path, class: "text-mute" %></p>

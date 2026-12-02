@@ -21,4 +21,7 @@ Rails.application.configure do
 
   # Docker: aceitar qualquer host em desenvolvimento.
   config.hosts.clear
+
+  # Falha logo se faltar uma tradução (em vez de mostrar "translation missing").
+  config.i18n.raise_on_missing_translations = true
 end

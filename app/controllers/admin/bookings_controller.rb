@@ -32,19 +32,19 @@ module Admin
       )
 
       if result.success?
-        redirect_to admin_booking_path(result.value), notice: "Marcação criada."
+        redirect_to admin_booking_path(result.value), notice: t(".created")
       else
         redirect_to new_admin_booking_path(service_id: service.id, user_id: user.id, date: params[:date]), alert: result.error
       end
     rescue ArgumentError
-      redirect_to new_admin_booking_path, alert: "Escolha uma hora."
+      redirect_to new_admin_booking_path, alert: t(".time_required")
     end
 
     def edit; end
 
     def update
       if @booking.update(params.require(:booking).permit(:notes))
-        redirect_to admin_booking_path(@booking), notice: "Notas guardadas."
+        redirect_to admin_booking_path(@booking), notice: t(".updated")
       else
         render :edit, status: :unprocessable_entity
       end
@@ -52,12 +52,12 @@ module Admin
 
     def transition
       result = Bookings::Transition.call(booking: @booking, to: params[:to], by: :staff)
-      redirect_back_or_to admin_booking_path(@booking), **(result.success? ? { notice: "Estado atualizado: #{@booking.status_label}." } : { alert: result.error })
+      redirect_back_or_to admin_booking_path(@booking), **(result.success? ? { notice: t(".updated", status: @booking.status_label) } : { alert: result.error })
     end
 
     def destroy
       transition_result = Bookings::Transition.call(booking: @booking, to: "cancelled", by: :staff)
-      redirect_to admin_bookings_path, **(transition_result.success? ? { notice: "Marcação cancelada." } : { alert: transition_result.error })
+      redirect_to admin_bookings_path, **(transition_result.success? ? { notice: t(".cancelled") } : { alert: transition_result.error })
     end
 
     private

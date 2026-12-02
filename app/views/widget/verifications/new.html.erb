@@ -1,19 +1,19 @@
-<%= render Widget::FrameComponent.new(title: "Confirma a marcação", step: 4, flash: flash,
-      subtitle: "Enviámos um código de 6 dígitos para #{@booking.verification_codes.order(:created_at).last&.destination.to_s.sub(/(\d{3})\d+(\d{3})\z/, '\1•••\2')}.") do %>
+<% destination = @booking.verification_codes.order(:created_at).last&.destination.to_s.sub(/(\d{3})\d+(\d{3})\z/, '\1•••\2') %>
+<%= render Widget::FrameComponent.new(title: t(".title"), step: 4, flash: flash, subtitle: t(".subtitle", destination: destination)) do %>
   <%= render Widget::SummaryComponent.new(service: @booking.service, user: @booking.user, starts_at: @booking.starts_at, price_cents: @booking.price_cents) %>
 
   <%= form_with url: widget_verification_path(@booking.token), method: :post, class: "space-y-4", data: { controller: "otp" } do %>
     <div class="space-y-1.5">
-      <%= label_tag :code, "Código", class: "block text-sm font-semibold" %>
+      <%= label_tag :code, t(".code"), class: "block text-sm font-semibold" %>
       <%= text_field_tag :code, nil, inputmode: "numeric", autocomplete: "one-time-code", pattern: "[0-9]*", maxlength: 6, required: true,
             autofocus: true, data: { otp_target: "input", action: "input->otp#check" },
             class: "#{Ui::FieldComponent::INPUT} text-center text-3xl font-bold tracking-[0.5em]" %>
     </div>
-    <%= render(Ui::ButtonComponent.new(type: "submit", full: true, size: :lg)) { "Confirmar marcação" } %>
+    <%= render(Ui::ButtonComponent.new(type: "submit", full: true, size: :lg)) { t(".submit") } %>
   <% end %>
 
   <div class="flex flex-wrap items-center justify-between gap-2 text-sm text-mute">
-    <span>A hora fica guardada durante <%= business.hold_minutes %> minutos.</span>
-    <%= button_to "Reenviar código", widget_resend_code_path(@booking.token), class: "font-semibold text-ink underline" %>
+    <span><%= t(".hold", count: business.hold_minutes) %></span>
+    <%= button_to t(".resend"), widget_resend_code_path(@booking.token), class: "font-semibold text-ink underline" %>
   </div>
 <% end %>

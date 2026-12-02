@@ -1,4 +1,4 @@
-<p style="margin:0 0 12px">Olá <%= @user.first_name %>,</p>
-<p style="margin:0 0 20px">Para definir uma nova palavra-passe, usa o link abaixo (válido durante 48 horas).</p>
-<p style="margin:0 0 20px"><a href="<%= @url %>" style="background:#0a0a0a;color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:700">Definir palavra-passe</a></p>
-<p style="color:#5f5f5f;margin:0">Se não pediste esta alteração, ignora este email.</p>
+<p style="margin:0 0 12px"><%= t("mailers.greeting", name: @user.first_name) %></p>
+<p style="margin:0 0 20px"><%= t(".body") %></p>
+<p style="margin:0 0 20px"><a href="<%= @url %>" style="background:#0a0a0a;color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:700"><%= t(".cta") %></a></p>
+<p style="color:#5f5f5f;margin:0"><%= t(".footer") %></p>

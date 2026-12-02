@@ -5,12 +5,12 @@ module Website
         <div class="mx-auto grid max-w-6xl gap-8 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <p class="text-xl font-extrabold tracking-[0.16em] text-paper [font-stretch:125%]"><%= @business.name.upcase %></p>
-            <p class="mt-3 max-w-xs text-sm">Cortes, riscos, barba e tratamento facial. Uma pessoa de cada vez.</p>
+            <p class="mt-3 max-w-xs text-sm"><%= t(".about") %></p>
           </div>
           <div>
-            <p class="mb-3 font-semibold text-paper">Navegar</p>
+            <p class="mb-3 font-semibold text-paper"><%= t(".navigate") %></p>
             <ul class="space-y-1.5 text-sm">
-              <% Website::NavComponent::LINKS.each do |label, href| %><li><a href="<%= href %>" class="no-underline hover:text-paper hover:underline"><%= label %></a></li><% end %>
+              <% Website::NavComponent.links.each do |label, href| %><li><a href="<%= href %>" class="no-underline hover:text-paper hover:underline"><%= label %></a></li><% end %>
             </ul>
           </div>
           <div>
@@ -21,11 +21,11 @@ module Website
           </div>
         </div>
         <div class="mx-auto mt-12 flex max-w-6xl flex-wrap justify-between gap-3 border-t border-paper/15 pt-5 text-xs text-paper/55">
-          <span>© <%= Date.current.year %> <%= @business.name %></span>
+          <span><%= t(".copyright", year: Date.current.year, name: @business.name) %></span>
           <span class="flex flex-wrap gap-4">
-            <a href="#privacidade" class="no-underline hover:text-paper">Política de privacidade</a>
-            <a href="https://www.livroreclamacoes.pt/" class="no-underline hover:text-paper" rel="noopener">Livro de Reclamações</a>
-            <%= link_to "Área reservada", new_session_path, class: "no-underline hover:text-paper" %>
+            <a href="#privacidade" class="no-underline hover:text-paper"><%= t(".privacy") %></a>
+            <a href="https://www.livroreclamacoes.pt/" class="no-underline hover:text-paper" rel="noopener"><%= t(".complaints_book") %></a>
+            <%= link_to t(".staff_area"), new_session_path, class: "no-underline hover:text-paper" %>
           </span>
         </div>
       </footer>

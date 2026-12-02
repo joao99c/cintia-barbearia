@@ -1,38 +1,38 @@
 <% content_for :title, @client.name %>
-<%= render Ui::PageHeaderComponent.new(title: @client.name, subtitle: @client.phone_display, back: { label: "Clientes", href: admin_clients_path }) do |header| %>
+<%= render Ui::PageHeaderComponent.new(title: @client.name, subtitle: @client.phone_display, back: { label: t("admin.clients.index.title"), href: admin_clients_path }) do |header| %>
   <% header.with_actions do %>
-    <%= render Ui::ButtonComponent.new(href: "tel:#{@client.phone}", variant: :secondary) do %><%= render Ui::IconComponent.new(:phone, size: 18) %> Ligar<% end %>
+    <%= render Ui::ButtonComponent.new(href: "tel:#{@client.phone}", variant: :secondary) do %><%= render Ui::IconComponent.new(:phone, size: 18) %> <%= t(".call") %><% end %>
     <% if @client.blocked? %>
-      <%= render(Ui::ButtonComponent.new(href: admin_client_path(@client, block: 0), method: :patch, variant: :secondary)) { "Desbloquear" } %>
+      <%= render(Ui::ButtonComponent.new(href: admin_client_path(@client, block: 0), method: :patch, variant: :secondary)) { t(".unblock") } %>
     <% else %>
       <%= render(Ui::ButtonComponent.new(href: admin_client_path(@client, block: 1), method: :patch, variant: :danger,
-            confirm: "Bloquear este número? Deixa de conseguir marcar online.")) { "Bloquear" } %>
+            confirm: t(".block_confirm"))) { t(".block") } %>
     <% end %>
   <% end %>
 <% end %>
 
 <div class="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
-  <%= render Ui::StatComponent.new(label: "Marcações", value: @client.bookings.count) %>
-  <%= render Ui::StatComponent.new(label: "Concluídas", value: @client.bookings.completed.count) %>
-  <%= render Ui::StatComponent.new(label: "Faltas", value: @client.no_show_count) %>
-  <%= render Ui::StatComponent.new(label: "Telemóvel", value: (@client.phone_verified_at ? "Verificado" : "Por verificar")) %>
+  <%= render Ui::StatComponent.new(label: t(".stats.bookings"), value: @client.bookings.count) %>
+  <%= render Ui::StatComponent.new(label: t(".stats.completed"), value: @client.bookings.completed.count) %>
+  <%= render Ui::StatComponent.new(label: t(".stats.no_shows"), value: @client.no_show_count) %>
+  <%= render Ui::StatComponent.new(label: Client.human_attribute_name(:phone), value: (@client.phone_verified_at ? t(".verified") : t(".unverified"))) %>
 </div>
 
 <div class="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
-  <%= render Ui::CardComponent.new(title: "Histórico", padded: false) do %>
+  <%= render Ui::CardComponent.new(title: t(".history"), padded: false) do %>
     <% if @bookings.any? %>
       <ul class="divide-y divide-line">
         <% @bookings.each do |booking| %><%= render Admin::BookingRowComponent.new(booking: booking, show_date: true) %><% end %>
       </ul>
     <% else %>
-      <div class="p-5"><%= render Ui::EmptyStateComponent.new(title: "Sem marcações") %></div>
+      <div class="p-5"><%= render Ui::EmptyStateComponent.new(title: t(".no_bookings")) %></div>
     <% end %>
   <% end %>
 
-  <%= render Ui::CardComponent.new(title: "Notas internas") do %>
+  <%= render Ui::CardComponent.new(title: Client.human_attribute_name(:notes)) do %>
     <%= form_with model: [ :admin, @client ], class: "space-y-3" do |f| %>
-      <%= f.text_area :notes, label: false, rows: 5, placeholder: "Ex.: prefere degradê baixo; alérgico a…" %>
-      <%= f.submit "Guardar notas", variant: :secondary, size: :sm %>
+      <%= f.text_area :notes, label: false, rows: 5, placeholder: t(".notes_placeholder") %>
+      <%= f.submit t(".save_notes"), variant: :secondary, size: :sm %>
     <% end %>
   <% end %>
 </div>

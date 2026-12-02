@@ -1,0 +1,316 @@
+pt-PT:
+  # ---------- Componentes genéricos ----------
+  ui:
+    flash_component:
+      close: "Fechar"
+    page_header_component:
+      back: "‹ %{label}"
+
+  admin:
+    owner_only: "Só a gestão pode fazer esta alteração."
+    cannot_manage_member: "Não tem permissão para alterar este colaborador."
+    shared:
+      save: "Guardar"
+      edit: "Editar"
+      delete: "Apagar"
+
+    # ---------- Componentes da gestão ----------
+    shell_component:
+      subtitle: "GESTÃO"
+      main_menu: "Menu principal"
+      menu: "Menu"
+      more: "Mais"
+      sign_out: "Sair"
+      items:
+        dashboard: "Início"
+        agenda: "Agenda"
+        bookings: "Marcações"
+        clients: "Clientes"
+        services: "Serviços"
+        team: "Equipa"
+        google_calendar: "Google Calendar"
+        settings: "Definições"
+    agenda_component:
+      bookings_count:
+        zero: "Sem marcações"
+        one: "1 marcação"
+        other: "%{count} marcações"
+      time_off_with_note: "%{kind} · %{note}"
+      empty: "Sem marcações neste dia."
+    booking_row_component:
+      actions:
+        confirmed: "Confirmar"
+        completed: "Concluída"
+        no_show: "Faltou"
+    date_nav_component:
+      previous: "Dia anterior"
+      next: "Dia seguinte"
+      pick: "Escolher dia"
+
+    # ---------- Páginas ----------
+    dashboard:
+      show:
+        title: "Início"
+        greeting: "Olá, %{name}"
+        new_booking: "Nova marcação"
+        today: "Hoje"
+        see_agenda: "Ver agenda"
+        stats:
+          today: "Hoje"
+          today_hint:
+            one: "marcação"
+            other: "marcações"
+          expected: "Previsto hoje"
+          week: "Próximos 7 dias"
+          week_hint:
+            one: "confirmada"
+            other: "confirmadas"
+          next: "Próxima"
+          next_hint: "%{client} · %{service}"
+          none: "—"
+        empty:
+          title: "Sem marcações para hoje"
+          body: "As marcações feitas no site aparecem aqui automaticamente."
+
+    agenda:
+      show:
+        title: "Agenda"
+        new_booking: "Marcar"
+
+    bookings:
+      index:
+        title: "Marcações"
+        new_booking: "Nova marcação"
+        from: "A partir de"
+        status: "Estado"
+        all_statuses: "Todos os estados"
+        empty:
+          title: "Sem marcações"
+          body: "Não há marcações com estes filtros."
+      show:
+        title: "Marcação"
+        subtitle: "%{service} · %{day}, %{time}"
+        details: "Detalhes"
+        status: "Estado"
+        price: "Preço"
+        source: "Origem"
+        sources:
+          online: "Website"
+          shop: "Barbearia"
+        google_calendar: "Google Calendar"
+        synced: "Sincronizado"
+        not_synced: "—"
+        edit_notes: "Editar notas"
+        actions: "Ações"
+        transitions:
+          confirmed: "Confirmar"
+          completed: "Marcar como concluída"
+          no_show: "O cliente faltou"
+          cancelled: "Cancelar marcação"
+        cancel_confirm: "Cancelar esta marcação? O cliente será avisado."
+        closed: "Esta marcação já está fechada."
+      new:
+        title: "Nova marcação"
+        subtitle: "Para marcações feitas ao balcão ou por telefone. Ficam logo confirmadas."
+        step_1: "1. Serviço, colaborador e dia"
+        step_2: "2. Hora e cliente"
+        service_option: "%{name} · %{price}"
+        day: "Dia"
+        time: "Hora"
+        client_fields:
+          name: "Nome do cliente"
+          phone: "Telemóvel"
+          email: "Email (opcional)"
+        notes: "Notas (opcional)"
+        submit: "Criar marcação"
+        no_slots:
+          title: "Sem horas livres"
+          body: "Escolha outro dia ou outro colaborador."
+      edit:
+        title: "Editar marcação"
+        heading: "Notas da marcação"
+        notes_hint: "Visível só para a equipa."
+      create:
+        created: "Marcação criada."
+        time_required: "Escolha uma hora."
+      update:
+        updated: "Notas guardadas."
+      transition:
+        updated: "Estado atualizado: %{status}."
+      destroy:
+        cancelled: "Marcação cancelada."
+
+    clients:
+      index:
+        title: "Clientes"
+        search_placeholder: "Procurar por nome, telemóvel ou email"
+        search_label: "Procurar clientes"
+        blocked: "Bloqueado"
+        verified: "Verificado"
+        empty:
+          title: "Sem clientes"
+          body: "Os clientes são criados automaticamente quando fazem uma marcação."
+      show:
+        call: "Ligar"
+        block: "Bloquear"
+        unblock: "Desbloquear"
+        block_confirm: "Bloquear este número? Deixa de conseguir marcar online."
+        stats:
+          bookings: "Marcações"
+          completed: "Concluídas"
+          no_shows: "Faltas"
+        verified: "Verificado"
+        unverified: "Por verificar"
+        history: "Histórico"
+        no_bookings: "Sem marcações"
+        notes_placeholder: "Ex.: prefere degradê baixo; alérgico a…"
+        save_notes: "Guardar notas"
+      update:
+        updated: "Cliente atualizado."
+
+    services:
+      index:
+        title: "Serviços"
+        subtitle: "O que aparece no site e no widget de marcação."
+        new_category: "Nova categoria"
+        new_service: "Novo serviço"
+        edit_category: "Editar categoria"
+        services_count:
+          zero: "Sem serviços"
+          one: "1 serviço"
+          other: "%{count} serviços"
+        hidden: "Escondido"
+        no_staff: "sem colaboradores"
+      new:
+        title: "Novo serviço"
+      form:
+        description_hint: "Aparece no site. Uma ou duas frases."
+        staff: "Quem faz este serviço"
+        position_hint: "Ordem dentro da categoria."
+        active_hint: "Desmarque para esconder do site sem apagar."
+        delete_confirm: "Apagar este serviço?"
+      create:
+        created: "Serviço criado."
+      update:
+        updated: "Serviço atualizado."
+      destroy:
+        hidden: "O serviço tem marcações no histórico: foi escondido do site."
+        destroyed: "Serviço apagado."
+
+    service_categories:
+      new:
+        title: "Nova categoria"
+      form:
+        position_hint: "Ordem no site."
+        delete_confirm: "Apagar esta categoria?"
+      create:
+        created: "Categoria criada."
+      update:
+        updated: "Categoria atualizada."
+      destroy:
+        destroyed: "Categoria apagada."
+        has_services: "Só é possível apagar categorias sem serviços."
+
+    team_members:
+      index:
+        title: "Equipa"
+        subtitle: "Colaboradores, horários e ausências."
+        add: "Adicionar colaborador"
+        inactive: "Desativado"
+        bookable: "Aceita marcações"
+        not_bookable: "Sem marcações online"
+        google_calendar: "Google Calendar"
+        no_schedule: "Sem horário definido"
+        schedule: "Horário"
+        time_offs: "Férias e ausências"
+        edit: "Editar dados"
+      new:
+        title: "Adicionar colaborador"
+      form:
+        email_hint: "Recebe aqui o convite para definir a palavra-passe."
+        role_hint: "A gestão pode alterar serviços, equipa e definições."
+        bio_hint: "Aparece no site, na secção da equipa."
+        bookable_hint: "Aparece no site e pode receber marcações."
+        active_hint: "Desmarque quando a pessoa deixar a barbearia (o histórico mantém-se)."
+        submit_invite: "Adicionar e enviar convite"
+      create:
+        created: "%{name} foi adicionado(a) e recebeu um convite por email. Defina agora o horário."
+      update:
+        updated: "Dados guardados."
+      destroy:
+        cannot_deactivate_self: "Não pode desativar a sua própria conta."
+        deactivated: "%{name} foi desativado(a)."
+
+    schedules:
+      edit:
+        title: "Horário de %{name}"
+        subtitle: "Horário semanal. Para férias ou folgas pontuais, use “Férias e ausências”."
+        shift_start: "Início %{number}"
+        shift_end: "Fim %{number}"
+        second_shift: "e (opcional)"
+        submit: "Guardar horário"
+      update:
+        updated: "Horário de %{name} guardado."
+
+    time_offs:
+      index:
+        title: "Ausências de %{name}"
+        heading: "Férias e ausências"
+        add: "Registar ausência"
+        whole_business: "Toda a barbearia"
+        period: "%{from} → %{to}"
+        remove: "Remover"
+        remove_confirm: "Remover esta ausência?"
+        empty:
+          title: "Sem ausências marcadas"
+          body: "Registe férias, folgas ou dias de doença: esses horários deixam de aparecer no site."
+      new:
+        title: "Registar ausência"
+        back: "Ausências"
+        note_hint: "Opcional. Só a equipa vê."
+        whole_business: "Encerrar toda a barbearia"
+        whole_business_hint: "Feriados, obras, férias coletivas."
+        existing_bookings_warning: "As marcações já existentes nesse período não são canceladas automaticamente: verifique a agenda."
+        submit: "Registar"
+      create:
+        created: "Ausência registada. Esses horários deixam de aparecer no site."
+      destroy:
+        destroyed: "Ausência removida."
+
+    settings:
+      edit:
+        title: "Definições"
+        submit: "Guardar definições"
+        business:
+          title: "A barbearia"
+          subtitle: "Aparece no site e nas mensagens aos clientes."
+          tagline_hint: "Título principal do site."
+          instagram_hint: "Só o nome, sem @."
+        rules:
+          title: "Regras de marcação"
+          min_notice_hint: "Ex.: 60 = não aceita marcações para daqui a menos de 1 hora."
+          hold_hint: "Tempo para o cliente confirmar o código."
+        verification:
+          title: "Confirmação dos clientes"
+          subtitle: "Evita marcações falsas: a marcação só fica feita depois de o cliente introduzir o código."
+      update:
+        updated: "Definições guardadas."
+
+    google_calendar:
+      show:
+        title: "Google Calendar"
+        subtitle: "Ligue o seu calendário pessoal à agenda da barbearia."
+        benefit_events_html: "<strong class=\"text-ink\">As marcações aparecem no seu Google Calendar</strong>, com o serviço e o primeiro nome do cliente."
+        benefit_busy_html: "<strong class=\"text-ink\">Os seus compromissos pessoais bloqueiam o site:</strong> se marcar “dentista às 11h” no telemóvel, essa hora deixa de estar disponível. A app só vê que está ocupado, não os detalhes."
+        not_configured: "A ligação ao Google ainda não está configurada no servidor (GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET). Ver README."
+        connected: "Ligado."
+        connected_as: "Ligado a %{email}."
+        connect: "Ligar ao Google Calendar"
+        disconnect: "Desligar"
+        disconnect_confirm: "Desligar o Google Calendar?"
+      callback:
+        cancelled: "A ligação ao Google foi cancelada ou expirou."
+        connected: "Google Calendar ligado."
+        failed: "Não foi possível ligar ao Google. Tente novamente."
+      destroy:
+        disconnected: "Google Calendar desligado."

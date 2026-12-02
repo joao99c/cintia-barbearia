@@ -1,5 +1,5 @@
-<% content_for :title, "Registar ausência" %>
-<%= render Ui::PageHeaderComponent.new(title: "Registar ausência", subtitle: @member.name, back: { label: "Ausências", href: admin_team_member_time_offs_path(@member) }) %>
+<% content_for :title, t(".title") %>
+<%= render Ui::PageHeaderComponent.new(title: t(".title"), subtitle: @member.name, back: { label: t(".back"), href: admin_team_member_time_offs_path(@member) }) %>
 
 <%= render Ui::CardComponent.new(class: "max-w-2xl") do %>
   <%= form_with model: @time_off, url: admin_team_member_time_offs_path(@member), class: "space-y-4" do |f| %>
@@ -8,11 +8,11 @@
       <%= f.datetime_local_field :starts_at, required: true %>
       <%= f.datetime_local_field :ends_at, required: true %>
     </div>
-    <%= f.text_field :note, hint: "Opcional. Só a equipa vê." %>
+    <%= f.text_field :note, hint: t(".note_hint") %>
     <% if current_user.owner? %>
-      <%= f.check_box :whole_business, label: "Encerrar toda a barbearia", hint: "Feriados, obras, férias coletivas." %>
+      <%= f.check_box :whole_business, label: t(".whole_business"), hint: t(".whole_business_hint") %>
     <% end %>
-    <p class="text-sm text-mute">As marcações já existentes nesse período não são canceladas automaticamente: verifique a agenda.</p>
-    <%= f.submit "Registar" %>
+    <p class="text-sm text-mute"><%= t(".existing_bookings_warning") %></p>
+    <%= f.submit t(".submit") %>
   <% end %>
 <% end %>

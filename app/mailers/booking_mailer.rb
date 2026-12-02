@@ -3,15 +3,15 @@ class BookingMailer < ApplicationMailer
 
   def verification_code
     @code = params[:code]
-    mail to: @booking.client.email, subject: "#{@business.name}: o seu código é #{@code}"
+    mail to: @booking.client.email, subject: default_i18n_subject(business: @business.name, code: @code)
   end
 
   def confirmed
-    mail to: @booking.client.email, subject: "#{@business.name}: marcação confirmada"
+    mail to: @booking.client.email, subject: default_i18n_subject(business: @business.name)
   end
 
   def cancelled
-    mail to: @booking.client.email, subject: "#{@business.name}: marcação cancelada"
+    mail to: @booking.client.email, subject: default_i18n_subject(business: @business.name)
   end
 
   private

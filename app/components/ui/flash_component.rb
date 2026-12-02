@@ -8,7 +8,7 @@ module Ui
           <div data-controller="dismiss" data-dismiss-after-value="5000"
                class="<%= cx("pointer-events-auto flex max-w-md items-start gap-3 rounded-control px-4 py-3 text-sm shadow-float", TONES.fetch(type.to_s, TONES["notice"])) %>">
             <span class="flex-1"><%= message %></span>
-            <button type="button" data-action="dismiss#close" class="opacity-70 hover:opacity-100" aria-label="Fechar">✕</button>
+            <button type="button" data-action="dismiss#close" class="opacity-70 hover:opacity-100" aria-label="<%= t(".close") %>">✕</button>
           </div>
         <% end %>
       </div>

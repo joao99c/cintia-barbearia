@@ -55,8 +55,8 @@ module Calendars
     def build_event(booking)
       zone = Business.current.time_zone
       Api::Event.new(
-        summary: "#{booking.service.name} · #{booking.client.first_name}",
-        description: "Marcação #{booking.token} — #{booking.client.phone_display}",
+        summary: I18n.t("calendars.event.summary", service: booking.service.name, client: booking.client.first_name),
+        description: I18n.t("calendars.event.description", token: booking.token, phone: booking.client.phone_display),
         start: Api::EventDateTime.new(date_time: booking.starts_at.iso8601, time_zone: zone),
         end: Api::EventDateTime.new(date_time: booking.ends_at.iso8601, time_zone: zone),
         extended_properties: Api::Event::ExtendedProperties.new(private: { "booking_id" => booking.id.to_s })

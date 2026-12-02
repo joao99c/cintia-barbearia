@@ -9,12 +9,12 @@ module Admin
               <%= render Ui::AvatarComponent.new(name: member.name, color: member.color, size: :sm) %>
               <div class="min-w-0 flex-1">
                 <p class="truncate font-semibold"><%= member.name %></p>
-                <p class="text-xs text-mute"><%= pluralize(bookings_for(member).size, "marcação", plural: "marcações") %></p>
+                <p class="text-xs text-mute"><%= t(".bookings_count", count: bookings_for(member).size) %></p>
               </div>
             </header>
             <% time_offs_for(member).each do |time_off| %>
               <p class="mx-4 mt-3 rounded-control bg-warning-soft px-3 py-2 text-sm text-warning">
-                <%= t("enums.time_off_kind.#{time_off.kind}") %><%= " · #{time_off.note}" if time_off.note.present? %>
+                <%= time_off.note.present? ? t(".time_off_with_note", kind: t("enums.time_off_kind.#{time_off.kind}"), note: time_off.note) : t("enums.time_off_kind.#{time_off.kind}") %>
               </p>
             <% end %>
             <% if bookings_for(member).any? %>
@@ -24,7 +24,7 @@ module Admin
                 <% end %>
               </ul>
             <% else %>
-              <p class="px-4 py-8 text-center text-sm text-mute">Sem marcações neste dia.</p>
+              <p class="px-4 py-8 text-center text-sm text-mute"><%= t(".empty") %></p>
             <% end %>
           </section>
         <% end %>

@@ -6,7 +6,7 @@
 module Widget
   class BookingsController < BaseController
     rate_limit to: 8, within: 10.minutes, only: :create,
-               with: -> { redirect_to widget_start_path, alert: "Demasiados pedidos. Tente dentro de alguns minutos." }
+               with: -> { redirect_to widget_start_path, alert: t("widget.rate_limited") }
 
     before_action :load_service, only: %i[slots details create]
     before_action :load_staff, only: %i[slots details create]
@@ -36,7 +36,7 @@ module Widget
       @client = Client.new(client_params)
 
       unless params[:consent] == "1"
-        flash.now[:alert] = "Para continuar, aceite a política de privacidade."
+        flash.now[:alert] = t(".consent_required")
         return render(:details, status: :unprocessable_entity)
       end
 

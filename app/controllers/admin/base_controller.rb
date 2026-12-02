@@ -8,13 +8,13 @@ module Admin
     def require_owner!
       return if current_user.owner?
 
-      redirect_to admin_root_path, alert: "Só a gestão pode fazer esta alteração."
+      redirect_to admin_root_path, alert: t("admin.owner_only")
     end
 
     def require_self_or_owner!(user)
       return if current_user.can_manage?(user)
 
-      redirect_to admin_root_path, alert: "Não tem permissão para alterar este colaborador."
+      redirect_to admin_root_path, alert: t("admin.cannot_manage_member")
     end
 
     # Colaboradores sem perfil de gestão só veem as próprias marcações.

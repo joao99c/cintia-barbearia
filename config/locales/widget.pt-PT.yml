@@ -1,0 +1,75 @@
+pt-PT:
+  widget:
+    # ---------- Passos (views) ----------
+    bookings:
+      new:
+        title: "Que serviço queres marcar?"
+      slots:
+        title: "Escolhe o dia e a hora"
+        subtitle: "%{service} · %{duration} · %{price}"
+        back: "‹ Mudar de serviço"
+      details:
+        title: "Os teus dados"
+        subtitle: "Para confirmarmos a marcação."
+        back: "‹ Mudar de hora"
+        name: "Nome"
+        phone: "Telemóvel"
+        phone_placeholder: "912 345 678"
+        phone_hint: "Vais receber um código por SMS para confirmar."
+        email: "Email (opcional)"
+        email_hint: "Para receberes a confirmação também por email."
+        email_hint_code: "Vais receber um código por email para confirmar."
+        notes: "Algum pedido? (opcional)"
+        notes_placeholder: "Ex.: trago uma foto do corte que quero"
+        consent_html: "Aceito que a barbearia use estes dados para gerir a marcação (%{privacy_link})."
+        privacy_policy: "política de privacidade"
+        submit: "Continuar"
+    verifications:
+      new:
+        title: "Confirma a marcação"
+        subtitle: "Enviámos um código de 6 dígitos para %{destination}."
+        code: "Código"
+        submit: "Confirmar marcação"
+        hold:
+          one: "A hora fica guardada durante 1 minuto."
+          other: "A hora fica guardada durante %{count} minutos."
+        resend: "Reenviar código"
+    manage:
+      show:
+        title: "A tua marcação"
+        booked: "Está marcado!"
+        booked_subtitle: "Enviámos a confirmação para o teu telemóvel."
+        add_to_calendar: "Adicionar ao calendário"
+        cancel: "Cancelar marcação"
+        cancel_confirm: "Cancelar esta marcação?"
+        too_late:
+          one: "Falta menos de 1 hora: para desmarcar, contacta a barbearia."
+          other: "Faltam menos de %{count} horas: para desmarcar, contacta a barbearia."
+        too_late_phone:
+          one: "Falta menos de 1 hora: para desmarcar, contacta a barbearia pelo %{phone}."
+          other: "Faltam menos de %{count} horas: para desmarcar, contacta a barbearia pelo %{phone}."
+        new_booking: "Fazer nova marcação"
+
+    # ---------- Componentes ----------
+    modal_component:
+      title: "Fazer marcação"
+      close: "Fechar"
+      loading: "A carregar…"
+    frame_component:
+      steps_label: "Passos"
+      steps: ["Serviço", "Dia e hora", "Os seus dados", "Confirmar"]
+    service_list_component: {}
+    slot_picker_component:
+      who: "Com quem?"
+      anyone: "Qualquer pessoa"
+      day: "Dia"
+      closed: "fechado"
+      no_slots: "Não há horas livres neste dia. Experimenta outro dia."
+      no_slots_staff: "Não há horas livres neste dia. Experimenta outro dia ou outra pessoa."
+    summary_component:
+      service: "Serviço"
+      when: "Quando"
+      when_value: "%{day}, %{time}"
+      with: "Com"
+      price: "Preço"
+      price_value: "%{price} · %{duration}"
