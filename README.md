@@ -44,6 +44,18 @@ docker compose exec web ruby -Itest test/services/availability/calculator_test.r
 
 O primeiro `bundle install` gera o `Gemfile.lock`. Faça commit dele.
 
+### Verificações e CI
+
+- `docker compose exec web bin/checks`: RuboCop, Brakeman, `importmap audit`, chaves i18n em falta e testes, os mesmos passos do GitHub Actions (`.github/workflows/ci.yml`). `bin/checks --fix` corrige primeiro o estilo.
+- Com `RUN_CHECKS=1` (ou `fix`) no `.env`, as verificações correm no arranque do Docker e o resultado fica no log.
+
+### Desempenho
+
+- **Fotografias:** cada foto do site existe em `app/assets/images/website/<nome>-{480,800,1100}.webp`, já em preto e branco. O helper `responsive_image_tag "website/<nome>"` gera o `srcset`. Para trocar uma foto, gere as três larguras com o mesmo nome.
+- **Fonte:** a Archivo é servida pelo próprio site (`app/assets/fonts`), com `preload`.
+- **Cache:** serviços, equipa, horário e rodapé do site ficam em cache. As chaves mudam sozinhas quando os dados, os componentes ou os textos mudam (`WebsiteHelper`). Em desenvolvimento, a cache de fragmentos liga-se e desliga-se com `bin/rails dev:cache`.
+- **Google Calendar:** um pedido por janela de 21 dias (em cache 2 minutos), com 3 s de ligação e 5 s de leitura no máximo; se o Google falhar, a agenda continua com os dados da app.
+
 ### Mostrar a app pelo túnel Cloudflare
 
 1. Crie um ficheiro `.env` na raiz (não vai para o git):
