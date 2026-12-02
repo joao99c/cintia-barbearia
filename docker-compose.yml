@@ -30,6 +30,7 @@ services:
       RAILS_ENV: development
       APP_PORT: ${APP_PORT:-6001}
       APP_URL: ${APP_URL:-}
+      RUN_CHECKS: ${RUN_CHECKS:-0}
       # SMS: "log" (só escreve no log) ou "twilio"
       SMS_PROVIDER: log
       # Google Calendar (opcional) — ver README
@@ -47,7 +48,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.dev
-    command: bin/rails tailwindcss:watch[always]
+    # Espera que o serviço web acabe o bundle install (ex.: depois de juntar gems).
+    command: bash -c "until bundle check >/dev/null 2>&1; do sleep 2; done; exec bin/rails tailwindcss:watch[always]"
     environment: *env
     volumes: *volumes
     tty: true

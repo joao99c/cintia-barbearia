@@ -29,9 +29,11 @@ gem "googleauth", "~> 1.11"
 
 group :development, :test do
   gem "debug", platforms: %i[mri windows], require: "debug/prelude"
+  gem "brakeman", require: false              # segurança: bin/brakeman
+  gem "rubocop-rails-omakase", require: false # estilo: bin/rubocop
+  gem "i18n-tasks", "~> 1.0", require: false  # traduções: bundle exec i18n-tasks missing
 end
 
 group :development do
-  gem "i18n-tasks", "~> 1.0", require: false # bundle exec i18n-tasks health
   gem "web-console"
 end

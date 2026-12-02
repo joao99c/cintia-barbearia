@@ -9,6 +9,7 @@ search:
   paths: [app/views, app/components, app/controllers, app/helpers, app/mailers, app/models, app/services, app/form_builders]
   relative_roots: [app/views, app/components, app/controllers, app/helpers, app/mailers]
   relative_exclude_method_name_paths: [app/components]
+  strict: false # chaves com partes dinâmicas (ex.: enums.booking_status.#{status}) contam como usadas
 ignore_unused:
   - "activerecord.*"
   - "enums.*"

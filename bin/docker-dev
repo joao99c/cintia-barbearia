@@ -2,6 +2,9 @@
 # Arranque do contentor de desenvolvimento.
 set -e
 
+# O CI do GitHub corre em x86_64: o Gemfile.lock tem de ter essa plataforma (só na 1.ª vez).
+grep -q "x86_64-linux" Gemfile.lock || bundle lock --add-platform x86_64-linux
+
 bundle check || bundle install
 
 # Cria a base de dados, corre migrações e, na primeira vez, os seeds.
@@ -9,6 +12,12 @@ bin/rails db:prepare
 
 # CSS inicial (o serviço "css" do docker-compose fica a vigiar alterações).
 bin/rails tailwindcss:build
+
+# RUN_CHECKS=1 (ou =fix) no .env: corre as verificações do CI antes de arrancar.
+case "${RUN_CHECKS:-0}" in
+  1) bin/checks || true ;;
+  fix) bin/checks --fix || true ;;
+esac
 
 rm -f tmp/pids/server.pid
 exec bin/rails server -b 0.0.0.0 -p 3000
