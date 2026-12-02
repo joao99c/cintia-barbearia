@@ -3,8 +3,9 @@
 module Availability
   class OpenDays
     Day = Struct.new(:date, :open)
+    DEFAULT_COUNT = 21
 
-    def initialize(service:, user: nil, business: Business.current, count: 21)
+    def initialize(service:, user: nil, business: Business.current, count: DEFAULT_COUNT)
       @service = service
       @user = user
       @business = business
