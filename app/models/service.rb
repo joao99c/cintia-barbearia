@@ -12,6 +12,13 @@ class Service < ApplicationRecord
   scope :ordered, -> { order(:position, :name) }
 
   # Preço em euros para formulários (ex.: "2,5" ou "14").
+  # Equipa que faz o serviço, já com o que o cálculo de horas livres precisa
+  # (horário semanal e ligação ao Google). strict_loading avisa no log se alguém
+  # voltar a carregar associações uma a uma (N+1).
+  def staff_for_availability
+    staff.includes(:working_hours, :calendar_connection).strict_loading.to_a
+  end
+
   def price
     price_cents.to_d / 100
   end

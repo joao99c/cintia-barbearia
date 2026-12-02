@@ -18,10 +18,10 @@ module Widget
     end
 
     def slots
-      open_days = Availability::OpenDays.new(service: @service, user: @staff)
+      open_days = Availability::OpenDays.new(service: @service, user: @staff, staff: @staff_options)
       @days = open_days.days
       @date = parse_date(params[:date]) || open_days.first_open_date
-      @slots = Availability::Query.new(service: @service, user: @staff, date: @date).slots
+      @slots = Availability::Query.new(service: @service, user: @staff, date: @date, staff: @staff_options).slots
     end
 
     def details
@@ -65,8 +65,9 @@ module Widget
     end
 
     def load_staff
-      @staff_options = @service.staff
-      @staff = @staff_options.find_by(id: params[:staff_id]) if params[:staff_id].present?
+      # Carregada uma só vez e partilhada por OpenDays e Query.
+      @staff_options = @service.staff_for_availability
+      @staff = @staff_options.find { |member| member.id == params[:staff_id].to_i } if params[:staff_id].present?
     end
 
     def client_params

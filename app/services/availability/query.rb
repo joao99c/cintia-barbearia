@@ -4,10 +4,12 @@ module Availability
   class Query
     Slot = Struct.new(:starts_at, :user)
 
-    def initialize(service:, date:, user: nil, business: Business.current, now: Time.current, except_booking: nil)
+    # staff: equipa já carregada pelo chamador (evita repetir a query).
+    def initialize(service:, date:, user: nil, staff: nil, business: Business.current, now: Time.current, except_booking: nil)
       @service = service
       @date = date
       @user = user
+      @staff_options = staff
       @business = business
       @now = now
       @except_booking = except_booking
@@ -33,7 +35,7 @@ module Availability
     private
 
     def staff
-      @user ? [ @user ] : @service.staff.to_a
+      @staff ||= @user ? [ @user ] : (@staff_options || @service.staff_for_availability)
     end
 
     def bookable_date?

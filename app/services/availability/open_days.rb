@@ -5,9 +5,11 @@ module Availability
     Day = Struct.new(:date, :open)
     DEFAULT_COUNT = 21
 
-    def initialize(service:, user: nil, business: Business.current, count: DEFAULT_COUNT)
+    # staff: equipa já carregada pelo chamador (evita repetir a query).
+    def initialize(service:, user: nil, staff: nil, business: Business.current, count: DEFAULT_COUNT)
       @service = service
       @user = user
+      @staff = staff
       @business = business
       @count = count
     end
@@ -23,10 +25,10 @@ module Availability
 
     private
 
-    def staff = @user ? [ @user ] : @service.staff.to_a
+    def staff = @user ? [ @user ] : (@staff || @service.staff_for_availability)
 
     def working_wdays
-      @working_wdays ||= WorkingHour.where(user: staff).distinct.pluck(:wday)
+      @working_wdays ||= staff.flat_map { |member| member.working_hours.map(&:wday) }.uniq
     end
 
     def closures
