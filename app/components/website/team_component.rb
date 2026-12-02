@@ -9,7 +9,8 @@ module Website
             <% @members.each do |member| %>
               <article class="overflow-hidden rounded-card bg-paper shadow-card">
                 <% if member.photo_path.present? %>
-                  <%= image_tag member.photo_path, alt: t(".photo_alt", name: member.name), loading: "lazy", class: "aspect-[4/3] w-full object-cover object-[center_35%] grayscale" %>
+                  <%= helpers.responsive_image_tag member.photo_path, alt: t(".photo_alt", name: member.name), loading: "lazy",
+                        sizes: "(min-width: 640px) 50vw, 100vw", class: "aspect-[4/3] w-full object-cover object-[center_35%] grayscale" %>
                 <% else %>
                   <div class="grid aspect-[4/3] place-items-center bg-ink/5"><%= render Ui::AvatarComponent.new(name: member.name, color: member.color, size: :lg) %></div>
                 <% end %>

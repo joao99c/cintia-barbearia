@@ -20,8 +20,10 @@ module Website
             </dl>
           </div>
           <div class="order-1 overflow-hidden rounded-card bg-stone lg:order-2">
-            <%= image_tag "website/navalha.jpg", alt: t(".image_alt"),
-                  class: "aspect-[4/3] w-full object-cover object-[center_35%] grayscale lg:aspect-[5/6]" %>
+            <%# Maior elemento do primeiro ecrã: carrega com prioridade e sem lazy. %>
+            <%= helpers.responsive_image_tag "website/navalha", alt: t(".image_alt"), fetchpriority: "high",
+                  sizes: "(min-width: 1024px) 50vw, 100vw",
+                  class: "aspect-[4/3] w-full object-cover object-[center_35%] lg:aspect-[5/6]" %>
           </div>
         </div>
       </section>

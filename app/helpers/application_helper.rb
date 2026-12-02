@@ -27,6 +27,23 @@ module ApplicationHelper
   # "Cíntia Silva Barbearia" -> "CÍNTIA SILVA"
   def business_wordmark = business.name.sub(/\s*barbearia\s*/i, " ").strip.upcase
 
+  # Fotografia responsiva: "website/navalha" (ou "website/navalha.jpg") usa as versões
+  # website/navalha-{480,800,1100}.webp, já em preto e branco. Sem essas versões, cai
+  # para um image_tag normal (ex.: uma fotografia nova ainda não convertida).
+  RESPONSIVE_WIDTHS = [ 480, 800, 1100 ].freeze
+
+  def responsive_image_tag(path, sizes:, **options)
+    base = path.to_s.sub(/\.(jpe?g|png|webp)\z/i, "")
+    variants = RESPONSIVE_WIDTHS.to_h { |width| [ "#{base}-#{width}.webp", "#{width}w" ] }
+    return image_tag(path, **options) unless variants.keys.all? { |variant| asset_exists?(variant) }
+
+    image_tag(variants.keys.last, srcset: variants, sizes: sizes, width: 1100, height: 1466, decoding: "async", **options)
+  end
+
+  def asset_exists?(logical_path)
+    Rails.application.assets.load_path.find(logical_path).present?
+  end
+
   def booking_status_tone(status)
     { "pending" => :warning, "confirmed" => :info, "completed" => :success,
       "no_show" => :danger, "cancelled" => :neutral, "expired" => :neutral }.fetch(status.to_s, :neutral)

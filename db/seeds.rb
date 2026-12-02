@@ -38,7 +38,7 @@ cintia = seed_member(
   "cintia@example.com",
   name: "Cíntia Silva", role: "owner", color: "#0a0a0a", position: 1, bookable: true,
   bio: "Barbeira e fundadora. Riscos, contornos e barba bem desenhada são a sua assinatura.",
-  photo_path: "website/retrato.jpg"
+  photo_path: "website/retrato"
 )
 
 colaborador = seed_member(
