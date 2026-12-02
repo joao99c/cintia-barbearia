@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_02_000006) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_02_000007) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "btree_gist"
   enable_extension "pg_catalog.plpgsql"
@@ -26,6 +26,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_000006) do
     t.integer "price_cents", default: 0, null: false
     t.string "token", null: false
     t.datetime "hold_expires_at"
+    t.datetime "reminder_sent_at"
     t.datetime "confirmed_at"
     t.datetime "cancelled_at"
     t.text "notes"
