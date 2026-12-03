@@ -79,6 +79,12 @@ Sem abrir um terminal no contentor: com `RUN_CHECKS=watch` no `.env`, `echo spec
 
 A porta 6000 não serve: o Chrome e o Firefox bloqueiam-na (`ERR_UNSAFE_PORT`).
 
+### Arrancar, parar e controlo à distância (Mac)
+
+- `arrancar.command` arranca a app em segundo plano e mostra o registo; fechar a janela não pára a app. `parar.command` pára-a.
+- `bin/controlo arrancar|parar|reiniciar|reconstruir|estado` faz o mesmo no terminal. As ações ficam em `log/controlo.log` e o registo da app em `log/arranque.log`.
+- `instalar-controlo.command` (uma vez) instala um agente do launchd que executa pedidos escritos em `tmp/controlo/`: um ficheiro com o nome de um destes comandos. Serve para o Claude (ou outra ferramenta sem acesso ao Docker) reiniciar a app. Só os cinco comandos são aceites e o conteúdo dos ficheiros nunca é executado. Remove-se com `desinstalar-controlo.command`.
+
 ---
 
 ## Arquitetura

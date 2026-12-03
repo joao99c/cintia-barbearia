@@ -1,0 +1,107 @@
+#!/bin/bash
+# Controlo do Docker de desenvolvimento, no Mac (fora dos contentores).
+#
+#   bin/controlo arrancar      docker compose up -d --build
+#   bin/controlo parar         docker compose down
+#   bin/controlo reiniciar     reinicia web e css (bundle install + migrações outra vez)
+#   bin/controlo reconstruir   reconstrói a imagem e recria os contentores
+#   bin/controlo estado        docker compose ps
+#   bin/controlo processar     executa os pedidos em tmp/controlo/ (usado pelo launchd)
+#
+# Pedidos à distância (ex.: o Claude): escrever o nome de um comando num ficheiro
+# em tmp/controlo/ — o agente do launchd (instalar-controlo.command) executa-o.
+# Só os comandos acima são aceites; o conteúdo dos ficheiros nunca é executado.
+#
+# Registo das ações: log/controlo.log   ·   Registo da app: log/arranque.log
+# Compatível com o bash 3.2 do macOS.
+
+set -u
+export PATH="$HOME/.orbstack/bin:/usr/local/bin:/opt/homebrew/bin:/Applications/Docker.app/Contents/Resources/bin:$PATH"
+
+cd "$(dirname "$0")/.." || exit 1
+mkdir -p log tmp/controlo
+
+REGISTO=log/controlo.log
+APP_LOG=log/arranque.log
+LOGS_PID=tmp/controlo-logs.pid
+
+registo() { echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*" >> "$REGISTO"; }
+
+# Garante que o OrbStack (ou o Docker Desktop) está a correr.
+docker_pronto() {
+  docker info > /dev/null 2>&1 && return 0
+  registo "Docker parado — a abrir o OrbStack…"
+  open -a OrbStack 2> /dev/null || open -a Docker 2> /dev/null
+  for _ in $(seq 1 60); do
+    sleep 2
+    docker info > /dev/null 2>&1 && return 0
+  done
+  registo "ERRO: o Docker não arrancou em 2 minutos"
+  return 1
+}
+
+parar_logs() {
+  if [ -f "$LOGS_PID" ]; then
+    kill "$(cat "$LOGS_PID")" 2> /dev/null
+    rm -f "$LOGS_PID"
+  fi
+}
+
+# Segue os registos dos contentores para log/arranque.log, a partir de $1.
+seguir_logs() {
+  parar_logs
+  : > "$APP_LOG"
+  nohup docker compose logs -f --no-color --since "$1" >> "$APP_LOG" 2>&1 &
+  echo $! > "$LOGS_PID"
+}
+
+executar() {
+  local comando=$1 desde estado
+  desde=$(date -u '+%Y-%m-%dT%H:%M:%SZ')
+
+  case "$comando" in
+    arrancar | parar | reiniciar | reconstruir | estado) ;;
+    *)
+      registo "RECUSADO: comando desconhecido \"$comando\""
+      return 2
+      ;;
+  esac
+
+  docker_pronto || return 1
+  registo "A $comando…"
+
+  case "$comando" in
+    arrancar) docker compose up -d --build >> "$REGISTO" 2>&1 ;;
+    parar) parar_logs; docker compose down >> "$REGISTO" 2>&1 ;;
+    reiniciar) docker compose restart web css >> "$REGISTO" 2>&1 ;;
+    reconstruir) docker compose up -d --build --force-recreate >> "$REGISTO" 2>&1 ;;
+    estado) docker compose ps >> "$REGISTO" 2>&1 ;;
+  esac
+  estado=$?
+
+  case "$comando" in
+    arrancar | reiniciar | reconstruir) [ $estado -eq 0 ] && seguir_logs "$desde" ;;
+  esac
+
+  registo "FEITO: $comando (código $estado)"
+  return $estado
+}
+
+# Executa e apaga cada pedido em tmp/controlo/ (o mais antigo primeiro).
+processar() {
+  local pedido comando
+  for pedido in $(ls -tr tmp/controlo 2> /dev/null); do
+    [ -f "tmp/controlo/$pedido" ] || continue
+    comando=$(head -n 1 "tmp/controlo/$pedido" | tr -cd 'a-z')
+    rm -f "tmp/controlo/$pedido"
+    executar "$comando"
+  done
+  # Ficheiros escondidos (ex.: .DS_Store) deixariam a pasta "não vazia" e o launchd a repetir.
+  rm -f tmp/controlo/.[!.]*
+}
+
+case "${1:-}" in
+  processar) processar ;;
+  "") sed -n '2,15p' "$0"; exit 1 ;;
+  *) executar "$1" ;;
+esac
