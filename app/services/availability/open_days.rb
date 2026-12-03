@@ -1,11 +1,11 @@
-# Dias que aparecem no seletor de datas do widget. Barato: usa só os horários
-# semanais e encerramentos, sem calcular horas (isso é feito ao escolher o dia).
+# Days shown in the widget's date picker. Cheap: uses only weekly schedules
+# and closures, without computing times (that happens when a day is picked).
 module Availability
   class OpenDays
     Day = Struct.new(:date, :open)
     DEFAULT_COUNT = 21
 
-    # staff: equipa já carregada pelo chamador (evita repetir a query).
+    # staff: team already loaded by the caller (avoids repeating the query).
     def initialize(service:, user: nil, staff: nil, business: Business.current, count: DEFAULT_COUNT)
       @service = service
       @user = user

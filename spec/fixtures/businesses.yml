@@ -1,5 +1,5 @@
-# A barbearia (empresa única). Regras iguais às dos seeds.
-barbearia:
+# The shop (single business). Same rules as the seeds.
+shop:
   name: Cíntia Silva Barbearia
   phone: "+351 253 000 000"
   time_zone: Lisbon

@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
-# Imagem de produção (multi-stage), no estilo da gerada pelo Rails 8.
-#   docker build -t barbearia .
-#   docker run -p 80:80 -e RAILS_MASTER_KEY=... -e DATABASE_URL=... barbearia
+# Production image (multi-stage), in the style of the one Rails 8 generates.
+#   docker build -t barbershop .
+#   docker run -p 80:80 -e RAILS_MASTER_KEY=... -e DATABASE_URL=... barbershop
 
 ARG RUBY_VERSION=3.3.14
 FROM ruby:$RUBY_VERSION-slim AS base

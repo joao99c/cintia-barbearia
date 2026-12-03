@@ -1,7 +1,7 @@
 class CreateBusinesses < ActiveRecord::Migration[8.0]
   def change
-    # Aplicação de uma só empresa: esta tabela tem sempre um único registo
-    # (ver Business.current). Se um dia houver várias empresas, é aqui que nasce o tenant.
+    # Single-business app: this table always has exactly one record
+    # (see Business.current). If there are ever several businesses, this is where the tenant begins.
     create_table :businesses do |t|
       t.string :name, null: false
       t.string :tagline
@@ -11,7 +11,7 @@ class CreateBusinesses < ActiveRecord::Migration[8.0]
       t.string :instagram
       t.string :time_zone, null: false, default: "Lisbon"
 
-      # Regras de marcação
+      # Booking rules
       t.integer :slot_interval_minutes, null: false, default: 15
       t.integer :min_notice_minutes, null: false, default: 60
       t.integer :max_days_ahead, null: false, default: 60

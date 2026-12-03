@@ -1,5 +1,5 @@
-# Botão "Marcar" do website: abre a janela de marcação (Stimulus booking-modal).
-# Sem JavaScript, funciona como link normal para /marcar.
+# The website's "Book" button: opens the booking dialog (Stimulus booking-modal).
+# Without JavaScript, it works as a normal link to /book.
 module Website
   class BookButtonComponent < ApplicationComponent
     def initialize(label: nil, service: nil, variant: :primary, size: :md, full: false, class: nil)

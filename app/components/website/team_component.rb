@@ -1,8 +1,8 @@
-# Equipa, lida da base de dados (colaboradores que aceitam marcações).
+# Team, read from the database (members who take bookings).
 module Website
   class TeamComponent < ApplicationComponent
     erb_template <<~'ERB'
-      <section id="equipa" class="bg-stone px-[max(5vw,18px)] py-16 sm:py-24">
+      <section id="team" class="bg-stone px-[max(5vw,18px)] py-16 sm:py-24">
         <div class="mx-auto max-w-6xl">
           <h2 class="mb-10 text-[clamp(32px,4.2vw,50px)] leading-[1.05] font-extrabold tracking-tight"><%= t(".title") %></h2>
           <div class="grid gap-6 sm:grid-cols-2">

@@ -1,4 +1,4 @@
-# Mantém o Google Calendar do colaborador igual à agenda da app.
+# Keeps the member's Google Calendar in line with the app's agenda.
 module Subscribers
   class CalendarSync
     def call(event, booking)

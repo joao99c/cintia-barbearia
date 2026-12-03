@@ -1,20 +1,20 @@
 #!/usr/bin/env bash
-# As mesmas verificações do CI (.github/workflows/ci.yml), para correr antes de um push:
-#   docker compose exec web bin/checks          # só verificar
-#   docker compose exec web bin/checks --fix    # corrige o estilo automaticamente primeiro
-# No arranque do Docker, RUN_CHECKS=1 (ou =fix) no .env corre isto e escreve o resultado no log.
+# The same checks as CI (.github/workflows/ci.yml), to run before a push:
+#   docker compose exec web bin/checks          # check only
+#   docker compose exec web bin/checks --fix    # autocorrect style first
+# On Docker startup, RUN_CHECKS=1 (or =fix) in .env runs this and writes the result to the log.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
 status=0
-step() { echo; echo "▶ $*"; "$@" || { echo "✗ falhou: $*"; status=1; }; }
+step() { echo; echo "▶ $*"; "$@" || { echo "✗ failed: $*"; status=1; }; }
 
 if [ "${1:-}" = "--fix" ]; then
   step bin/rubocop --autocorrect
 else
   step bin/rubocop
 fi
-# Relatório completo (com as "fingerprints" para config/brakeman.ignore) em tmp/brakeman.json.
+# Full report (with the "fingerprints" for config/brakeman.ignore) in tmp/brakeman.json.
 step bin/brakeman --quiet --no-pager --no-summary -o /dev/stdout -o tmp/brakeman.json
 step bin/importmap audit
 step bundle exec i18n-tasks missing
@@ -22,5 +22,5 @@ step env RAILS_ENV=test bin/rails db:prepare
 step env RAILS_ENV=test bundle exec rspec
 
 echo
-[ $status -eq 0 ] && echo "✓ Verificações passaram." || echo "✗ Há verificações a falhar (ver acima)."
+[ $status -eq 0 ] && echo "✓ All checks passed." || echo "✗ Some checks failed (see above)."
 exit $status

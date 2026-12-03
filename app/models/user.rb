@@ -1,6 +1,6 @@
-# Colaborador da barbearia. É simultaneamente:
-# - quem entra no backoffice (login), e
-# - quem recebe marcações (se bookable).
+# A shop team member. At the same time:
+# - someone who signs in to the backoffice, and
+# - someone who takes bookings (if bookable).
 class User < ApplicationRecord
   ROLES = %w[owner barber].freeze
   COLORS = %w[#0a0a0a #7a1c26 #1d4f91 #1f7a4d #9a6700 #6b3fa0].freeze

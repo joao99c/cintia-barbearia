@@ -1,5 +1,5 @@
-# Horário de abertura da barbearia, derivado do horário da equipa:
-# abre quando o primeiro colaborador começa e fecha quando o último termina.
+# The shop's opening hours, derived from the team's schedules:
+# opens when the first member starts and closes when the last one finishes.
 class OpeningHours
   WEEK_ORDER = [ 1, 2, 3, 4, 5, 6, 0 ].freeze # segunda → domingo
 
@@ -7,7 +7,7 @@ class OpeningHours
     def open? = opens.present?
   end
 
-  # Dias seguidos com o mesmo horário, ex.: [terça..sábado] 9h–21h, [domingo, segunda] fechado.
+  # Consecutive days with the same hours, e.g. [Tuesday..Saturday] 9h–21h, [Sunday, Monday] closed.
   Group = Struct.new(:wdays, :opens, :closes) do
     def open? = opens.present?
 
@@ -25,8 +25,8 @@ class OpeningHours
     end
   end
 
-  # A semana é tratada como um ciclo, para juntar "domingo e segunda" quando ambos têm o mesmo horário.
-  # Começa no primeiro dia (a partir de segunda) cujo horário é diferente do dia anterior.
+  # The week is treated as a cycle, to group "Sunday and Monday" when both have the same hours.
+  # Starts on the first day (from Monday) whose hours differ from the previous day.
   def grouped
     days = by_wday
     same = ->(a, b) { [ a.opens, a.closes ] == [ b.opens, b.closes ] }

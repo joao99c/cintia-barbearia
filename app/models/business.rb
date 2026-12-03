@@ -1,5 +1,5 @@
-# A barbearia. Aplicação de empresa única: existe sempre um só registo.
-# Padrão Singleton (GoF): o acesso faz-se sempre por Business.current.
+# The shop. Single-business app: there is always exactly one record.
+# Singleton pattern (GoF): always accessed through Business.current.
 class Business < ApplicationRecord
   VERIFICATION_CHANNELS = %w[sms email sms_and_email].freeze
   SLOT_INTERVALS = [ 5, 10, 15, 20, 30, 60 ].freeze
@@ -12,9 +12,9 @@ class Business < ApplicationRecord
             numericality: { only_integer: true, greater_than_or_equal_to: 0 }
   validate :only_one_business, on: :create
 
-  # Uma query por pedido ou job (fica em Current, que o Rails limpa no fim de cada um).
+  # One query per request or job (kept in Current, which Rails resets after each one).
   def self.current
-    Current.business ||= first || raise(ActiveRecord::RecordNotFound, "Empresa não configurada. Corra bin/rails db:seed")
+    Current.business ||= first || raise(ActiveRecord::RecordNotFound, "Business not configured. Run bin/rails db:seed")
   end
 
   def zone = ActiveSupport::TimeZone[time_zone]

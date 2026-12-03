@@ -1,21 +1,21 @@
 require "rails_helper"
 
-RSpec.describe "Widget de marcação" do
-  let(:service) { services(:corte) }
+RSpec.describe "Booking widget" do
+  let(:service) { services(:haircut) }
 
-  it "mostra as horas livres do dia escolhido" do
+  it "shows the free times for the chosen day" do
     get widget_slots_path(service_id: service.id, staff_id: users(:cintia).id, date: "2026-12-03")
     expect(response).to have_http_status(:ok)
     expect(response.body).to include("09:00", "20:30")
   end
 
-  it "a página das horas não volta a fazer queries a mais (otimização: 18 → 11)" do
-    get widget_slots_path(service_id: service.id, date: "2026-12-03") # aquece caches da app
+  it "the times page does not regress to extra queries (optimization: 18 → 11)" do
+    get widget_slots_path(service_id: service.id, date: "2026-12-03") # warms up app caches
     queries = count_queries { get widget_slots_path(service_id: service.id, date: "2026-12-03") }
     expect(queries).to be <= 12
   end
 
-  it "reserva, pede o código e confirma, pedido a pedido" do
+  it "reserves, asks for the code and confirms, request by request" do
     post widget_reservations_path, params: {
       service_id: service.id, staff_id: users(:cintia).id, starts_at: lisbon("2026-12-03 10:00").iso8601,
       consent: "1", client: { name: "Ana Silva", phone: "913 000 111" }
@@ -28,7 +28,7 @@ RSpec.describe "Widget de marcação" do
     expect(booking.reload).to be_confirmed
   end
 
-  it "sem aceitar a política de privacidade não reserva" do
+  it "does not reserve without accepting the privacy policy" do
     expect {
       post widget_reservations_path, params: {
         service_id: service.id, staff_id: users(:cintia).id, starts_at: lisbon("2026-12-03 10:00").iso8601,

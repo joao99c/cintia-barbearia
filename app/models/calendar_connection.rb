@@ -1,4 +1,4 @@
-# Autorização OAuth de um colaborador para o seu Google Calendar.
+# A member's OAuth authorization for their Google Calendar.
 class CalendarConnection < ApplicationRecord
   belongs_to :user
 

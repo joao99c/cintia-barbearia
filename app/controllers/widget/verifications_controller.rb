@@ -1,4 +1,4 @@
-# Passo 5: o cliente introduz o código que recebeu por SMS/email.
+# Step 5: the client enters the code they got by SMS/email.
 module Widget
   class VerificationsController < BaseController
     rate_limit to: 15, within: 10.minutes, only: %i[create resend],

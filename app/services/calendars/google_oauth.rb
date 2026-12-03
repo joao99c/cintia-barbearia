@@ -1,6 +1,6 @@
 require "signet/oauth_2/client"
 
-# Autorização OAuth 2.0 com o Google (só o próprio colaborador liga a sua conta).
+# OAuth 2.0 authorization with Google (only the member themselves connects their account).
 module Calendars
   module GoogleOAuth
     SCOPES = %w[
@@ -32,7 +32,7 @@ module Calendars
       client(redirect_uri: redirect_uri).authorization_uri(access_type: "offline", prompt: "consent", state: state).to_s
     end
 
-    # Troca o código devolvido pelo Google por tokens e guarda a ligação.
+    # Exchanges the code returned by Google for tokens and saves the connection.
     def connect!(user:, code:, redirect_uri:)
       oauth = client(redirect_uri: redirect_uri)
       oauth.code = code
@@ -48,7 +48,7 @@ module Calendars
       connection
     end
 
-    # Cliente autorizado, renovando o access token quando expira.
+    # Authorized client, refreshing the access token when it expires.
     def authorized_client(connection)
       oauth = client(connection: connection)
       if connection.access_token_expired?

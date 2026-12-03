@@ -1,8 +1,8 @@
-# Website público da barbearia. Os serviços, preços, equipa e horário vêm da
-# base de dados, por isso o site está sempre igual ao que se pode marcar.
+# The shop's public website. Services, prices, team and opening hours come from the
+# database, so the site always matches what can be booked.
 #
-# Os dados só são lidos se o fragmento não estiver em cache (helpers abaixo,
-# chamados dentro dos blocos `cache` da view; chaves em WebsiteHelper).
+# Data is only read when the fragment is not cached (helpers below,
+# called inside the view's `cache` blocks; keys in WebsiteHelper).
 class WebsiteController < ApplicationController
   allow_unauthenticated_access
   layout "website"

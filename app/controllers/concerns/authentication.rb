@@ -1,5 +1,5 @@
-# Autenticação por sessão (estilo do gerador de autenticação do Rails 8).
-# Por omissão TODOS os controladores exigem login; os públicos usam
+# Session-based authentication (in the style of the Rails 8 authentication generator).
+# By default ALL controllers require login; public ones use
 # allow_unauthenticated_access.
 module Authentication
   extend ActiveSupport::Concern

@@ -1,4 +1,4 @@
-# Navegação entre dias (‹ hoje ›) com seletor de data.
+# Day navigation (‹ today ›) with a date picker.
 module Admin
   class DateNavComponent < ApplicationComponent
     erb_template <<~'ERB'

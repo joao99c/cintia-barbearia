@@ -1,4 +1,4 @@
-# Caso de uso: validar o código introduzido pelo cliente e confirmar a marcação.
+# Use case: validate the code entered by the client and confirm the booking.
 module Verification
   class Check < ApplicationCommand
     def initialize(booking:, code:)

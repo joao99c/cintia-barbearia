@@ -1,4 +1,4 @@
-# Conta as queries SQL de um bloco (sem as de esquema e de transação).
+# Counts the SQL queries in a block (excluding schema and transaction queries).
 #   expect(count_queries { get path }).to be <= 12
 module QueryCounter
   IGNORED = %w[SCHEMA TRANSACTION].freeze

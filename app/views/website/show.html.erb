@@ -1,6 +1,6 @@
-<%# Página pública. Cada secção é um ViewComponent em app/components/website/:
-    para mudar o design, edite o componente (estrutura) ou o theme.css (cores e tipo).
-    As secções com dados da base de dados ficam em cache (chaves em WebsiteHelper). %>
+<%# Public page. Each section is a ViewComponent in app/components/website/:
+    to change the design, edit the component (structure) or theme.css (colours and type).
+    Sections with database data are cached (keys in WebsiteHelper). %>
 <%= render Website::NavComponent.new(business: business) %>
 <main>
   <%= render Website::HeroComponent.new(business: business) %>

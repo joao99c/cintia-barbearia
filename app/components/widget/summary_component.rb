@@ -1,4 +1,4 @@
-# Resumo da marcação (serviço, dia/hora, com quem, preço).
+# Booking summary (service, day/time, with whom, price).
 module Widget
   class SummaryComponent < ApplicationComponent
     erb_template <<~'ERB'

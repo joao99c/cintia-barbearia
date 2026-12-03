@@ -1,23 +1,23 @@
 /*
- * DESIGN TOKENS PARTILHADOS — website público + backoffice + widget de marcação.
+ * SHARED DESIGN TOKENS — public website + backoffice + booking widget.
  *
- * Este é o único sítio onde se define o aspeto da marca. Para mudar o design
- * (cores, tipo de letra, cantos, sombras), altere apenas os valores abaixo:
- * todos os ViewComponents usam estes nomes (bg-ink, text-mute, rounded-card...).
+ * This is the only place where the brand's look is defined. To change the design
+ * (colours, typeface, corners, shadows), change only the values below:
+ * every ViewComponent uses these names (bg-ink, text-mute, rounded-card...).
  *
- * Tailwind 4: cada variável --color-*, --font-*, --radius-* passa a ser uma
- * classe utilitária (ex.: --color-accent -> bg-accent, text-accent, ring-accent).
+ * Tailwind 4: each --color-*, --font-*, --radius-* variable becomes a
+ * utility class (e.g. --color-accent -> bg-accent, text-accent, ring-accent).
  */
 @theme {
   /* Tipografia */
   --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
 
-  /* Cores da marca (preto e branco com um vinho para ação) */
-  --color-ink: #0a0a0a;          /* texto principal, botões primários */
+  /* Brand colours (black and white with a wine red for actions) */
+  --color-ink: #0a0a0a;          /* main text, primary buttons */
   --color-paper: #ffffff;        /* fundo principal */
-  --color-stone: #f1f1ef;        /* faixas e fundos secundários */
-  --color-mute: #5f5f5f;         /* texto secundário */
+  --color-stone: #f1f1ef;        /* bands and secondary backgrounds */
+  --color-mute: #5f5f5f;         /* secondary text */
   --color-line: #e2e2e0;         /* linhas e contornos */
   --color-accent: #7a1c26;       /* destaques e foco */
   --color-accent-soft: #f6e9eb;

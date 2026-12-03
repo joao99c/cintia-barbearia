@@ -11,8 +11,8 @@
 .env*
 /.ruby-lsp
 
-# Vídeos e exports de apresentação
+# Presentation videos and exports
 *.mp4
 
-# Testes
+# Tests
 /coverage

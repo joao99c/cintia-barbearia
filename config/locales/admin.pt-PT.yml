@@ -1,5 +1,5 @@
 pt-PT:
-  # ---------- Componentes genéricos ----------
+  # ---------- Generic components ----------
   ui:
     flash_component:
       close: "Fechar"
@@ -14,7 +14,7 @@ pt-PT:
       edit: "Editar"
       delete: "Apagar"
 
-    # ---------- Componentes da gestão ----------
+    # ---------- Backoffice components ----------
     shell_component:
       subtitle: "GESTÃO"
       main_menu: "Menu principal"
@@ -47,7 +47,7 @@ pt-PT:
       next: "Dia seguinte"
       pick: "Escolher dia"
 
-    # ---------- Páginas ----------
+    # ---------- Pages ----------
     dashboard:
       show:
         title: "Início"

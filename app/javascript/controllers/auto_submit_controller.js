@@ -1,6 +1,6 @@
 import { Controller } from "@hotwired/stimulus"
 
-// Filtros que se aplicam assim que o valor muda.
+// Filters that apply as soon as the value changes.
 export default class extends Controller {
   submit() {
     this.element.requestSubmit()

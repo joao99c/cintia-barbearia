@@ -1,7 +1,7 @@
-# Botão ou link com aspeto de botão.
-#   render(Ui::ButtonComponent.new(href: admin_services_path)) { "Ver serviços" }
-#   render(Ui::ButtonComponent.new(variant: :secondary, type: "submit")) { "Guardar" }
-#   render(Ui::ButtonComponent.new(href: path, method: :delete, variant: :danger, confirm: "Tem a certeza?")) { "Apagar" }
+# A button, or a link that looks like a button.
+#   render(Ui::ButtonComponent.new(href: admin_services_path)) { "See services" }
+#   render(Ui::ButtonComponent.new(variant: :secondary, type: "submit")) { "Save" }
+#   render(Ui::ButtonComponent.new(href: path, method: :delete, variant: :danger, confirm: "Are you sure?")) { "Delete" }
 module Ui
   class ButtonComponent < ApplicationComponent
     VARIANTS = {

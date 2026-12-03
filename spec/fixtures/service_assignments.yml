@@ -1,9 +1,9 @@
-# O "Toalha quente e navalha" só a Cíntia faz.
-<% %w[corte riscos barba].each do |service| %><% %w[cintia colaborador].each do |user| %>
+# Both members do haircut, hair designs and beard; only Cíntia does the hot towel shave.
+<% %w[haircut hair_designs beard].each do |service| %><% %w[cintia rui].each do |user| %>
 <%= service %>_<%= user %>:
   service: <%= service %>
   user: <%= user %>
 <% end %><% end %>
-barba_premium_cintia:
-  service: barba_premium
+hot_towel_shave_cintia:
+  service: hot_towel_shave
   user: cintia

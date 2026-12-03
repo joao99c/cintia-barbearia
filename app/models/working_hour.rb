@@ -1,4 +1,4 @@
-# Um intervalo de trabalho semanal (ex.: terça, 09:00–21:00).
+# A weekly working range (e.g. Tuesday, 09:00–21:00).
 class WorkingHour < ApplicationRecord
   belongs_to :user
 
@@ -21,7 +21,7 @@ class WorkingHour < ApplicationRecord
 
   def ends_label = self.class.format_minutes(ends_minute)
 
-  # Intervalo concreto numa data, no fuso horário da barbearia.
+  # The concrete range on a date, in the shop's time zone.
   def interval_on(date, zone)
     midnight = zone.local(date.year, date.month, date.day)
     Availability::Interval.new(midnight + starts_minute.minutes, midnight + ends_minute.minutes)

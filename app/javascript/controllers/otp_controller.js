@@ -1,7 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 
-// Campo do código: aceita só dígitos e envia sozinho quando tem 6
-// (o iPhone e o Android preenchem-no a partir do SMS: autocomplete="one-time-code").
+// Code field: accepts digits only and submits by itself at 6
+// (iPhone and Android fill it from the SMS: autocomplete="one-time-code").
 export default class extends Controller {
   static targets = ["input"]
 

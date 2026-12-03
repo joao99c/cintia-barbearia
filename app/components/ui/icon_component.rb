@@ -1,4 +1,4 @@
-# Ícones SVG simples (traço), sem dependências externas.
+# Simple stroke SVG icons, no external dependencies.
 module Ui
   class IconComponent < ApplicationComponent
     PATHS = {

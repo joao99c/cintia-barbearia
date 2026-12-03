@@ -4,7 +4,7 @@ module Admin
 
     private
 
-    # Só a gestão (owner) mexe em serviços, equipa e definições.
+    # Only the owner changes services, the team and settings.
     def require_owner!
       return if current_user.owner?
 
@@ -17,7 +17,7 @@ module Admin
       redirect_to admin_root_path, alert: t("admin.cannot_manage_member")
     end
 
-    # Colaboradores sem perfil de gestão só veem as próprias marcações.
+    # Members without the owner role only see their own bookings.
     def visible_bookings
       current_user.owner? ? Booking.all : current_user.bookings
     end

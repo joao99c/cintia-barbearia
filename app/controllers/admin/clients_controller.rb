@@ -10,7 +10,7 @@ module Admin
       @bookings = @client.bookings.includes(:service, :user).order(starts_at: :desc).limit(50)
     end
 
-    # Notas internas e bloqueio (impede novas marcações online deste número).
+    # Internal notes and blocking (prevents new online bookings from this number).
     def update
       @client = Client.find(params[:id])
       case params[:block]

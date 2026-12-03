@@ -1,18 +1,18 @@
 import { Controller } from "@hotwired/stimulus"
 
-// Widget de marcação no website.
-// Os botões "Marcar" chamam open(); o <turbo-frame id="booking"> carrega o
-// fluxo de marcação (servido pelo Rails) dentro de um <dialog>.
+// Booking widget on the website.
+// The "Book" buttons call open(); the <turbo-frame id="booking"> loads the
+// booking flow (served by Rails) inside a <dialog>.
 //
-//   <a href="/marcar?service_id=3" data-action="booking-modal#open"
-//      data-booking-modal-service-id-param="3">Marcar</a>
+//   <a href="/book?service_id=3" data-action="booking-modal#open"
+//      data-booking-modal-service-id-param="3">Book</a>
 //
-// Sem JavaScript, o link abre a página /marcar normalmente.
+// Without JavaScript, the link opens the /book page normally.
 export default class extends Controller {
   static targets = ["dialog", "frame"]
 
   connect() {
-    // Conteúdo inicial do frame ("A carregar…", traduzido no servidor) para repor ao fechar.
+    // Initial frame content (the "loading" text, translated on the server) to restore on close.
     if (this.hasFrameTarget) this.placeholder = this.frameTarget.innerHTML
   }
 
@@ -33,12 +33,12 @@ export default class extends Controller {
     this.dialogTarget.close()
   }
 
-  // Clique fora da janela (no fundo escurecido) fecha-a.
+  // A click outside the dialog (on the dimmed backdrop) closes it.
   backdrop(event) {
     if (event.target === this.dialogTarget) this.close()
   }
 
-  // Ao fechar: liberta o scroll e volta ao início para a próxima marcação.
+  // On close: release scrolling and go back to the start for the next booking.
   reset() {
     document.documentElement.classList.remove("overflow-hidden")
     this.frameTarget.removeAttribute("src")

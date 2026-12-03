@@ -1,6 +1,6 @@
-# Base da aplicação. Os textos genéricos do Rails (mensagens de validação, números,
-# "há 3 dias"...) vêm da gem rails-i18n (locale "pt", usado como fallback de "pt-PT").
-# Aqui ficam só os nossos e o que queremos diferente da gem.
+# App base. Generic Rails texts (validation messages, numbers, "3 days ago"...)
+# come from the rails-i18n gem (locale "pt", used as the fallback for "pt-PT").
+# Only our own texts, and what we want different from the gem, live here.
 pt-PT:
   date:
     formats:
@@ -8,7 +8,7 @@ pt-PT:
       short: "%-d %b"
       long: "%-d de %B de %Y"
       weekday_day_month: "%A, %-d de %B"
-    # Nomes em minúscula, como manda a norma do português europeu.
+    # Lowercase names, as European Portuguese style requires.
     day_names: [domingo, segunda-feira, terça-feira, quarta-feira, quinta-feira, sexta-feira, sábado]
     abbr_day_names: [dom, seg, ter, qua, qui, sex, sáb]
     month_names: [~, janeiro, fevereiro, março, abril, maio, junho, julho, agosto, setembro, outubro, novembro, dezembro]
@@ -42,7 +42,7 @@ pt-PT:
       one: "%{count} min"
       other: "%{count} min"
 
-  # Mensagens de validação próprias (as genéricas vêm da rails-i18n).
+  # Our own validation messages (the generic ones come from rails-i18n).
   errors:
     messages:
       after_start: "tem de ser depois do início"

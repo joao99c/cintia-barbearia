@@ -1,5 +1,5 @@
-# Cria, atualiza ou apaga o evento no Google Calendar do colaborador.
-# Corre em segundo plano com novas tentativas: se o Google falhar, a marcação não se perde.
+# Creates, updates or deletes the event in the member's Google Calendar.
+# Runs in the background with retries: if Google fails, the booking is not lost.
 class CalendarSyncJob < ApplicationJob
   queue_as :default
   retry_on StandardError, wait: :polynomially_longer, attempts: 5

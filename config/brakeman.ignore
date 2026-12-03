@@ -21,7 +21,7 @@
       "cwe_id": [
         915
       ],
-      "note": "Falso positivo: :role e :active só são permitidos quando current_user.owner? (ver member_params). Um barbeiro não consegue mudar o seu papel nem desativar contas."
+      "note": "False positive: :role and :active are only permitted when current_user.owner? (see member_params). A barber cannot change their own role or deactivate accounts."
     }
   ],
   "brakeman_version": "8.1.1"

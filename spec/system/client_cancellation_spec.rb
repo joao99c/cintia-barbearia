@@ -1,21 +1,21 @@
 require "rails_helper"
 
-# E2E (telemóvel): o cliente abre o link que recebeu por SMS e cancela; a hora volta a ficar livre.
-RSpec.describe "Cancelamento pelo cliente" do
-  let(:at) { "2026-12-03 10:00" } # quinta, bem mais de 24 h depois do "agora"
-  let!(:booking) { book(:corte, at: at, with: users(:colaborador)) }
+# E2E (phone): the client opens the link they got by SMS and cancels; the time becomes free again.
+RSpec.describe "Client cancellation" do
+  let(:at) { "2026-12-03 10:00" } # Thursday, well over 24 h after "now"
+  let!(:booking) { book(:haircut, at: at, with: users(:rui)) }
 
   def free_at?(time)
-    Availability::Query.new(service: services(:corte), user: users(:colaborador), date: Date.new(2026, 12, 3))
+    Availability::Query.new(service: services(:haircut), user: users(:rui), date: Date.new(2026, 12, 3))
                        .slots.map(&:starts_at).include?(lisbon(time))
   end
 
-  it "cancela pelo link da marcação e liberta a hora" do
+  it "cancels from the booking link and frees the time" do
     expect(free_at?(at)).to be false
 
     visit manage_booking_path(booking.token)
     expect(page).to have_content(I18n.t("widget.manage.show.title"))
-    expect(page).to have_content("Rui")
+    expect(page).to have_content(users(:rui).first_name)
 
     accept_confirm(I18n.t("widget.manage.show.cancel_confirm")) do
       click_on I18n.t("widget.manage.show.cancel")
@@ -29,8 +29,8 @@ RSpec.describe "Cancelamento pelo cliente" do
     expect(free_at?(at)).to be true
   end
 
-  it "a menos de 24 horas já não deixa cancelar online" do
-    soon = book(:corte, at: "2026-12-01 15:00", with: users(:colaborador))
+  it "no longer allows cancelling online with less than 24 hours to go" do
+    soon = book(:haircut, at: "2026-12-01 15:00", with: users(:rui))
 
     visit manage_booking_path(soon.token)
     expect(page).to have_content(I18n.t("widget.manage.show.too_late_phone", count: 24, phone: Business.current.phone))

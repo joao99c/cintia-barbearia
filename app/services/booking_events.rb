@@ -1,10 +1,10 @@
-# Padrão Observer (GoF): quando algo acontece a uma marcação, os interessados
-# são avisados sem que o código que muda a marcação os conheça.
+# Observer pattern (GoF): when something happens to a booking, subscribers
+# are notified without the code that changes the booking knowing about them.
 #
 #   BookingEvents.publish(:confirmed, booking)
 #
-# Para reagir a um novo evento, acrescente a classe do subscritor à lista.
-# Os nomes são strings para continuarem válidos quando o código recarrega em desenvolvimento.
+# To react to a new event, add the subscriber class to the list.
+# Names are strings so they stay valid when code reloads in development.
 module BookingEvents
   SUBSCRIBERS = {
     confirmed: %w[Subscribers::CalendarSync Subscribers::ClientMessages],
@@ -17,7 +17,7 @@ module BookingEvents
     SUBSCRIBERS.fetch(event, []).each do |subscriber|
       subscriber.constantize.new.call(event, booking)
     rescue StandardError => error
-      # Um subscritor com problemas nunca impede a marcação.
+      # A failing subscriber never blocks the booking.
       Rails.logger.error("[BookingEvents] #{subscriber} falhou em #{event}: #{error.class}: #{error.message}")
     end
   end

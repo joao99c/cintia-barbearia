@@ -1,10 +1,10 @@
-# Configuração geral do RSpec (sem Rails). Ver também spec/rails_helper.rb e docs/testes.md.
+# General RSpec configuration (no Rails). See also spec/rails_helper.rb and docs/testing.md.
 unless ENV["COVERAGE"] == "false"
   require "simplecov"
   SimpleCov.start "rails" do
     enable_coverage :branch
-    group "Serviços", "app/services"
-    group "Componentes", "app/components"
+    group "Services", "app/services"
+    group "Components", "app/components"
     skip "/spec/"
   end
 end

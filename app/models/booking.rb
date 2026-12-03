@@ -1,10 +1,10 @@
-# Uma marcação. O ciclo de vida segue uma máquina de estados simples (padrão State):
+# A booking. Its life cycle follows a simple state machine (State pattern):
 #
 #   pending ──► confirmed ──► completed
 #      │            ├──────► no_show
 #      │            └──────► cancelled
 #      ├──► cancelled
-#      └──► expired   (o cliente não confirmou o código a tempo)
+#      └──► expired   (the client did not confirm the code in time)
 class Booking < ApplicationRecord
   class InvalidTransition < StandardError; end
 
@@ -40,7 +40,7 @@ class Booking < ApplicationRecord
     between(from, from + 1.day)
   }
   scope :upcoming, -> { where("starts_at >= ?", Time.current).chronological }
-  # Marcações que ocupam a agenda: confirmadas, ou pendentes dentro do prazo de reserva.
+  # Bookings that take up the agenda: confirmed, or pending within the hold deadline.
   scope :occupying, -> {
     confirmed.or(pending.where("hold_expires_at IS NULL OR hold_expires_at > ?", Time.current))
   }
@@ -67,7 +67,7 @@ class Booking < ApplicationRecord
 
   def hold_expired? = pending? && hold_expires_at.present? && hold_expires_at <= Time.current
 
-  # O cliente só pode cancelar online até X horas antes (definições da barbearia).
+  # The client can only cancel online up to X hours before (shop settings).
   def cancellable_by_client?(business = Business.current)
     (pending? || confirmed?) && starts_at > business.cancellation_notice_hours.hours.from_now
   end

@@ -1,5 +1,5 @@
-# Verificações em cada push para main e em cada pull request.
-# Localmente: bin/checks (mesmos passos).
+# Checks on every push to main and on every pull request.
+# Locally: bin/checks (same steps).
 name: CI
 
 on:
@@ -9,7 +9,7 @@ on:
 
 jobs:
   lint:
-    name: Estilo (RuboCop)
+    name: Style (RuboCop)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,7 +19,7 @@ jobs:
       - run: bin/rubocop -f github
 
   security:
-    name: Segurança (Brakeman + importmap)
+    name: Security (Brakeman + importmap)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -30,7 +30,7 @@ jobs:
       - run: bin/importmap audit
 
   test:
-    name: Specs e traduções
+    name: Specs and translations
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -47,7 +47,7 @@ jobs:
       - uses: ruby/setup-ruby@v1
         with:
           bundler-cache: true
-      - run: bin/rails db:prepare tailwindcss:build # as páginas pedem o CSS compilado
+      - run: bin/rails db:prepare tailwindcss:build # pages need the compiled CSS
       - run: bundle exec rspec --exclude-pattern "spec/system/**/*_spec.rb"
       - run: bundle exec i18n-tasks missing
 
@@ -72,11 +72,11 @@ jobs:
           bundler-cache: true
       - run: bin/rails db:prepare tailwindcss:build
       - run: bundle exec rspec spec/system
-      - name: Capturas de ecrã das falhas
+      - name: Failure screenshots
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: capturas-e2e
+          name: e2e-screenshots
           path: |
             tmp/capybara
             tmp/screenshots

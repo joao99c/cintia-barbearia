@@ -5,7 +5,7 @@ class PasswordsMailer < ApplicationMailer
     mail to: user.email_address, subject: default_i18n_subject
   end
 
-  # Convite enviado quando um novo colaborador é adicionado à equipa.
+  # Invitation sent when a new member is added to the team.
   def invite(user)
     @user = user
     @business = Business.current

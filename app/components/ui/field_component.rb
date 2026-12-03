@@ -1,5 +1,5 @@
-# Invólucro de um campo de formulário: etiqueta, ajuda e erros.
-# Usado pelo TailwindFormBuilder, por isso os formulários ficam curtos:
+# Wrapper for a form field: label, hint and errors.
+# Used by TailwindFormBuilder, so forms stay short:
 #   <%= f.text_field :name %>
 module Ui
   class FieldComponent < ApplicationComponent

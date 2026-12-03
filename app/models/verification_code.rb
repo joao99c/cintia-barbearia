@@ -1,5 +1,5 @@
-# Código de 6 dígitos enviado ao cliente para confirmar a marcação.
-# Nunca se guarda o código em claro: apenas um HMAC.
+# 6-digit code sent to the client to confirm the booking.
+# The plain code is never stored: only an HMAC.
 class VerificationCode < ApplicationRecord
   CHANNELS = %w[sms email].freeze
   TTL = 10.minutes

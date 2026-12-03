@@ -6,7 +6,7 @@ require "rails_helper"
 # - owner (Cíntia): everything.
 RSpec.describe "Backoffice permissions" do
   let(:cintia) { users(:cintia) }
-  let(:rui) { users(:colaborador) }
+  let(:rui) { users(:rui) }
   let(:owner_only) { I18n.t("admin.owner_only") }
   let(:cannot_manage) { I18n.t("admin.cannot_manage_member") }
 
@@ -25,9 +25,9 @@ RSpec.describe "Backoffice permissions" do
     end
 
     it "cannot change a booking's status" do
-      patch transition_admin_booking_path(bookings(:confirmada), to: "completed")
+      patch transition_admin_booking_path(bookings(:confirmed), to: "completed")
       expect(response).to redirect_to(new_session_path)
-      expect(bookings(:confirmada).reload).to be_confirmed
+      expect(bookings(:confirmed).reload).to be_confirmed
     end
 
     it "cannot sign in with a wrong password" do
@@ -57,7 +57,7 @@ RSpec.describe "Backoffice permissions" do
     end
 
     it "cannot open owner-only pages" do
-      [ edit_admin_settings_path, new_admin_service_path, edit_admin_service_path(services(:corte)),
+      [ edit_admin_settings_path, new_admin_service_path, edit_admin_service_path(services(:haircut)),
         new_admin_service_category_path, new_admin_team_member_path ].each do |path|
         get path
         expect(response).to redirect_to(admin_root_path), "#{path} should be owner-only"
@@ -68,20 +68,20 @@ RSpec.describe "Backoffice permissions" do
     it "cannot change settings, services or the team" do
       expect {
         patch admin_settings_path, params: { business: { name: "Other" } }
-        patch admin_service_path(services(:corte)), params: { service: { price: "1" } }
-        delete admin_service_path(services(:corte))
+        patch admin_service_path(services(:haircut)), params: { service: { price: "1" } }
+        delete admin_service_path(services(:haircut))
         delete admin_team_member_path(cintia)
         post admin_team_members_path, params: { user: { name: "Intruder", email_address: "x@example.com" } }
-      }.not_to change { [ Business.current.reload.name, services(:corte).reload.attributes, cintia.reload.active, User.count ] }
+      }.not_to change { [ Business.current.reload.name, services(:haircut).reload.attributes, cintia.reload.active, User.count ] }
     end
 
     it "only sees, opens and changes their own bookings" do
-      mine = book(:corte, at: "2026-12-01 10:00", with: rui, client: clients(:joana))
-      theirs = book(:barba, at: "2026-12-01 11:00", with: cintia, client: clients(:bloqueado))
+      mine = book(:haircut, at: "2026-12-01 10:00", with: rui, client: clients(:joana))
+      theirs = book(:beard, at: "2026-12-01 11:00", with: cintia, client: clients(:blocked))
 
       get admin_bookings_path
       expect(response.body).to include(clients(:joana).name)
-      expect(response.body).not_to include(clients(:bloqueado).name)
+      expect(response.body).not_to include(clients(:blocked).name)
 
       get admin_booking_path(theirs)
       expect(response).to have_http_status(:not_found)
@@ -99,7 +99,7 @@ RSpec.describe "Backoffice permissions" do
     it "cannot create a walk-in booking for another member" do
       expect {
         post admin_bookings_path, params: {
-          service_id: services(:corte).id, user_id: cintia.id, starts_at: lisbon("2026-12-03 10:00").iso8601,
+          service_id: services(:haircut).id, user_id: cintia.id, starts_at: lisbon("2026-12-03 10:00").iso8601,
           name: "Pedro", phone: "914 555 222"
         }
       }.not_to change(Booking, :count)
@@ -156,7 +156,7 @@ RSpec.describe "Backoffice permissions" do
     end
 
     it "sees and changes the whole team's bookings" do
-      theirs = book(:corte, at: "2026-12-01 10:00", with: rui)
+      theirs = book(:haircut, at: "2026-12-01 10:00", with: rui)
       patch transition_admin_booking_path(theirs, to: "no_show")
       expect(theirs.reload).to be_no_show
     end

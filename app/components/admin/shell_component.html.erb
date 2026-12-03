@@ -24,7 +24,7 @@
     </div>
   </aside>
 
-  <%# Barra superior (telemóvel e tablet) %>
+  <%# Top bar (phone and tablet) %>
   <header class="sticky top-0 z-30 flex items-center justify-between border-b border-line bg-paper/95 px-4 py-3 backdrop-blur lg:hidden">
     <%= link_to admin_root_path, class: "no-underline" do %>
       <span class="font-extrabold tracking-[0.14em] [font-stretch:125%]"><%= helpers.business_wordmark %></span>
@@ -36,7 +36,7 @@
     <div class="mx-auto max-w-6xl"><%= content %></div>
   </main>
 
-  <%# Separadores em baixo (telemóvel) %>
+  <%# Bottom tabs (phone) %>
   <nav class="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-line bg-paper/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden" aria-label="<%= t(".menu") %>">
     <% primary_items.each do |item| %>
       <%= link_to item.path, class: link_classes(item, compact: true) do %>
@@ -49,7 +49,7 @@
     </button>
   </nav>
 
-  <%# Folha "Mais" (telemóvel) %>
+  <%# "More" sheet (phone) %>
   <div data-menu-target="panel" hidden class="fixed inset-0 z-40 lg:hidden">
     <div class="absolute inset-0 bg-ink/40" data-action="click->menu#close"></div>
     <div class="absolute inset-x-0 bottom-0 rounded-t-card bg-paper p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-float">

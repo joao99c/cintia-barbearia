@@ -1,13 +1,13 @@
 require "net/http"
 
-# Envio de SMS com fornecedores intercambiáveis.
+# Sending SMS with interchangeable providers.
 #
-# - Strategy (GoF): todos os fornecedores respondem a #deliver(to:, body:).
-# - Factory Method: SmsProviders.build escolhe a classe a partir de SMS_PROVIDER.
-# - Adapter: cada classe traduz a API do fornecedor para essa interface comum.
+# - Strategy (GoF): every provider responds to #deliver(to:, body:).
+# - Factory Method: SmsProviders.build picks the class from SMS_PROVIDER.
+# - Adapter: each class translates the provider's API into that common interface.
 #
-# Para trocar de fornecedor (ex.: Intel Telecom), basta criar um adaptador novo
-# e registá-lo em PROVIDERS. O resto da aplicação não muda.
+# To switch provider (e.g. Intel Telecom), create a new adapter
+# and register it in PROVIDERS. The rest of the app doesn't change.
 module Messaging
   module SmsProviders
     class DeliveryError < StandardError; end
@@ -16,15 +16,15 @@ module Messaging
       PROVIDERS.fetch(name.to_s) { raise ArgumentError, "Fornecedor de SMS desconhecido: #{name}" }.new
     end
 
-    # Interface comum (Template Method: #deliver valida e regista; #transmit é o passo variável).
+    # Common interface (Template Method: #deliver validates and logs; #transmit is the variable step).
     class Base
       MAX_LENGTH = 320
 
       def deliver(to:, body:)
-        raise DeliveryError, "Número inválido" unless PhoneNumber.new(to).valid?
+        raise DeliveryError, "Invalid number" unless PhoneNumber.new(to).valid?
 
         transmit(to: to, body: body.to_s.first(MAX_LENGTH))
-        Rails.logger.info("[SMS:#{self.class.name.demodulize}] enviado para #{to.to_s[0..-5]}****")
+        Rails.logger.info("[SMS:#{self.class.name.demodulize}] sent to #{to.to_s[0..-5]}****")
         true
       end
 
@@ -35,17 +35,17 @@ module Messaging
       def sender_name = ENV.fetch("SMS_SENDER_NAME", "Barbearia").first(11)
     end
 
-    # Desenvolvimento: não envia nada, escreve no log (incluindo o código).
+    # Development: sends nothing, writes to the log (including the code).
     class Log < Base
       private
 
       def transmit(to:, body:)
-        Rails.logger.info("\n========== SMS para #{to} ==========\n#{body}\n====================================")
+        Rails.logger.info("\n========== SMS to #{to} ==========\n#{body}\n====================================")
       end
     end
 
-    # Testes: guarda as mensagens numa lista em vez de as enviar
-    # (como ActionMailer::Base.deliveries). Ver spec/support/sms.rb.
+    # Tests: keeps messages in a list instead of sending them
+    # (like ActionMailer::Base.deliveries). See spec/support/sms.rb.
     class Test < Base
       def self.deliveries = @deliveries ||= []
 
@@ -56,7 +56,7 @@ module Messaging
       end
     end
 
-    # Twilio Programmable Messaging (API REST, sem gem).
+    # Twilio Programmable Messaging (REST API, no gem).
     class Twilio < Base
       private
 

@@ -1,6 +1,6 @@
 import { Controller } from "@hotwired/stimulus"
 
-// Menu que abre e fecha (website no telemóvel e folha "Mais" do backoffice).
+// A menu that opens and closes (website on phones and the backoffice "More" sheet).
 export default class extends Controller {
   static targets = ["panel", "button"]
 

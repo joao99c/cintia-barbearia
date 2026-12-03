@@ -1,5 +1,5 @@
-# Janela de marcação usada no website. O conteúdo é carregado no <turbo-frame>
-# só quando o cliente carrega em "Marcar" (Stimulus: booking_modal_controller).
+# Booking dialog used on the website. Its content is loaded into the <turbo-frame>
+# only when the client taps "Book" (Stimulus: booking_modal_controller).
 module Widget
   class ModalComponent < ApplicationComponent
     erb_template <<~'ERB'

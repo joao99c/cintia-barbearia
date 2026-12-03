@@ -1,4 +1,4 @@
-# Passo 1: lista de serviços agrupados por categoria.
+# Step 1: list of services grouped by category.
 module Widget
   class ServiceListComponent < ApplicationComponent
     erb_template <<~'ERB'

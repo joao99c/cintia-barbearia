@@ -1,4 +1,4 @@
-# Férias, doença, folgas e encerramentos.
+# Vacations, sick leave, days off and closures.
 module Admin
   class TimeOffsController < BaseController
     before_action :set_member

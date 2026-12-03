@@ -1,6 +1,6 @@
 class CreateCalendarConnections < ActiveRecord::Migration[8.0]
   def change
-    # Ligação de cada colaborador ao seu Google Calendar (tokens cifrados).
+    # Each member's connection to their Google Calendar (encrypted tokens).
     create_table :calendar_connections do |t|
       t.references :user, null: false, foreign_key: true, index: { unique: true }
       t.string :provider, null: false, default: "google"

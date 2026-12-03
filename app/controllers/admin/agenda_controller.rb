@@ -1,4 +1,4 @@
-# Agenda do dia, com uma coluna por colaborador (lista no telemóvel).
+# The day's agenda, with a column per member (a list on phones).
 module Admin
   class AgendaController < BaseController
     def show

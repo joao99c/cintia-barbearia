@@ -1,4 +1,4 @@
-# Avisa o cliente (SMS e/ou email) quando a marcação é confirmada ou cancelada.
+# Notifies the client (SMS and/or email) when the booking is confirmed or cancelled.
 module Subscribers
   class ClientMessages
     def call(event, booking)

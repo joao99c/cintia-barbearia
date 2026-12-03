@@ -1,4 +1,4 @@
-# Envia ao cliente a mensagem correspondente a um evento da marcação.
+# Sends the client the message for a booking event.
 class BookingMessageJob < ApplicationJob
   queue_as :default
   retry_on Messaging::SmsProviders::DeliveryError, wait: 1.minute, attempts: 3

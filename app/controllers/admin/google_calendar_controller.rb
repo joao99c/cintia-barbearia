@@ -1,4 +1,4 @@
-# Ligar / desligar o Google Calendar do colaborador autenticado.
+# Connect / disconnect the signed-in member's Google Calendar.
 module Admin
   class GoogleCalendarController < BaseController
     def show

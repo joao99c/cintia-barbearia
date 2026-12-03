@@ -30,7 +30,7 @@ module Admin
       end
     end
 
-    # Serviços com histórico não se apagam: ficam escondidos.
+    # Services with history are not deleted: they are hidden.
     def destroy
       if @service.bookings.exists?
         @service.update!(active: false)

@@ -1,14 +1,14 @@
 require "google/apis/calendar_v3"
 
-# Padrão Adapter (GoF): traduz a API do Google Calendar para a interface simples
-# que a aplicação usa (busy_intervals / upsert_event / delete_event).
+# Adapter pattern (GoF): translates the Google Calendar API into the simple interface
+# the app uses (busy_intervals / upsert_event / delete_event).
 module Calendars
   class GoogleGateway
     BUSY_CACHE_TTL = 2.minutes
-    # Um só pedido ao Google cobre os dias que o widget mostra (Availability::OpenDays),
-    # em vez de um pedido por dia escolhido.
+    # A single Google request covers the days the widget shows (Availability::OpenDays),
+    # instead of one request per chosen day.
     BUSY_WINDOW = Availability::OpenDays::DEFAULT_COUNT.days
-    # O cliente espera pela resposta do Google ao escolher o dia: nunca mais do que isto.
+    # The client waits for Google's answer when picking a day: never longer than this.
     OPEN_TIMEOUT = 3
     READ_TIMEOUT = 5
     Api = Google::Apis::CalendarV3
@@ -17,14 +17,14 @@ module Calendars
       @connection = connection
     end
 
-    # Horas ocupadas no calendário pessoal (ex.: "dentista às 11h") — só início/fim, sem detalhes.
+    # Busy times in the personal calendar (e.g. "dentist at 11h") — only start/end, no details.
     def busy_intervals(range)
       window = window_for(range)
       busy_in(window)
         .map { |from, to| Availability::Interval.new(Time.zone.at(from), Time.zone.at(to)) }
         .select { |interval| interval.starts_at < range.ends_at && interval.ends_at > range.starts_at }
-    rescue Google::Apis::Error, Signet::AuthorizationError, Timeout::Error => error # timeouts chegam como Google::Apis::TransmissionError
-      # Se o Google falhar, a agenda continua a funcionar com os dados da app.
+    rescue Google::Apis::Error, Signet::AuthorizationError, Timeout::Error => error # timeouts arrive as Google::Apis::TransmissionError
+      # If Google fails, the agenda keeps working with the app's own data.
       Rails.logger.warn("[GoogleCalendar] freebusy falhou (#{@connection.user_id}): #{error.message}")
       []
     end
@@ -48,15 +48,15 @@ module Calendars
 
     private
 
-    # Janela fixa a partir de hoje, para que todos os dias do widget partilhem a mesma
-    # entrada em cache. Um intervalo fora da janela é pedido tal como vem.
+    # Fixed window from today, so all widget days share the same
+    # cache entry. A range outside the window is requested as is.
     def window_for(range)
       starts_at = Business.current.zone.now.beginning_of_day
       window = Availability::Interval.new(starts_at, starts_at + BUSY_WINDOW)
       window.cover?(range) ? window : range
     end
 
-    # Guarda só números (segundos), para a cache não depender de classes da aplicação.
+    # Stores only numbers (seconds), so the cache doesn't depend on app classes.
     def busy_in(window)
       Rails.cache.fetch([ "gcal-busy", @connection.id, window.starts_at.to_i, window.ends_at.to_i ], expires_in: BUSY_CACHE_TTL) do
         request = Api::FreeBusyRequest.new(

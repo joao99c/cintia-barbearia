@@ -1,4 +1,4 @@
-# Ficheiro .ics para o cliente adicionar a marcação ao calendário do telemóvel.
+# .ics file so the client can add the booking to their phone's calendar.
 class CalendarInvite
   def initialize(booking, business)
     @booking = booking
@@ -9,7 +9,7 @@ class CalendarInvite
     [
       "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//#{escape(@business.name)}//Marcacoes//PT", "METHOD:PUBLISH",
       "BEGIN:VEVENT",
-      "UID:#{@booking.token}@barbearia",
+      "UID:#{@booking.token}@barbershop",
       "DTSTAMP:#{utc(Time.current)}",
       "DTSTART:#{utc(@booking.starts_at)}",
       "DTEND:#{utc(@booking.ends_at)}",

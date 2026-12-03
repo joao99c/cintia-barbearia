@@ -1,4 +1,4 @@
-# Imagem de desenvolvimento (usada pelo docker-compose.yml)
+# Development image (used by docker-compose.yml)
 FROM ruby:3.3.14-slim
 
 RUN apt-get update -qq && \

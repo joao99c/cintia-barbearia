@@ -1,8 +1,9 @@
-# Dados iniciais da Cíntia Silva Barbearia.
-# Idempotente: pode correr várias vezes (bin/rails db:seed).
+# Initial data for Cíntia Silva Barbearia.
+# Idempotent: can run many times (bin/rails db:seed).
+# Names, descriptions and bios are the shop's content, so they stay in Portuguese.
 #
-# Preços: os da página de marcações atual (buk.pt/cintia-silva-barbearia).
-# Durações e descrições: ESTIMATIVAS para o protótipo — confirmar com a Cíntia.
+# Prices: from the current booking page (buk.pt/cintia-silva-barbearia).
+# Durations and descriptions: ESTIMATES for the prototype — to confirm with Cíntia.
 
 business = Business.first_or_create!(
   name: "Cíntia Silva Barbearia",
@@ -22,8 +23,8 @@ business = Business.first_or_create!(
   verification_channel: "sms"
 )
 
-# ---------- Equipa ----------
-# Palavra-passe de desenvolvimento. Mudar no primeiro login!
+# ---------- Team ----------
+# Development password. Change it on first login!
 DEV_PASSWORD = "barbearia2026"
 
 def seed_member(email, **attributes)
@@ -38,18 +39,18 @@ cintia = seed_member(
   "cintia@example.com",
   name: "Cíntia Silva", role: "owner", color: "#0a0a0a", position: 1, bookable: true,
   bio: "Barbeira e fundadora. Riscos, contornos e barba bem desenhada são a sua assinatura.",
-  photo_path: "website/retrato"
+  photo_path: "website/portrait"
 )
 
-colaborador = seed_member(
+second_member = seed_member(
   "colaborador@example.com",
   name: "Colaborador(a) 2", role: "barber", color: "#7a1c26", position: 2, bookable: true,
   bio: "Nome e apresentação a preencher."
 )
 
-team = [ cintia, colaborador ]
+team = [ cintia, second_member ]
 
-# Horário: 09:00–21:00, terça a sábado (segunda e domingo de folga — confirmar).
+# Hours: 09:00–21:00, Tuesday to Saturday (Monday and Sunday off — to confirm).
 team.each do |member|
   next if member.working_hours.exists?
 
@@ -58,7 +59,7 @@ team.each do |member|
   end
 end
 
-# ---------- Serviços ----------
+# ---------- Services ----------
 catalog = {
   "Cabelo" => [
     [ "Corte", 14, 30, "Corte à tesoura e/ou máquina, ajustado ao teu formato de rosto e tipo de cabelo." ],
@@ -106,21 +107,21 @@ catalog.each_with_index do |(category_name, services), category_index|
   end
 end
 
-# ---------- Dados de demonstração (só em desenvolvimento) ----------
+# ---------- Demo data (development only) ----------
 if Rails.env.development? && Booking.none?
   demo = Client.find_or_create_by!(phone: "+351910000001") { |c| c.name = "Cliente Demo"; c.phone_verified_at = Time.current }
-  corte = Service.find_by!(name: "Corte")
+  haircut = Service.find_by!(name: "Corte")
   zone = business.zone
   day = business.today
   day += 1.day until (2..6).cover?(day.wday)
 
-  [ [ cintia, 10 ], [ cintia, 15 ], [ colaborador, 11 ] ].each do |member, hour|
+  [ [ cintia, 10 ], [ cintia, 15 ], [ second_member, 11 ] ].each do |member, hour|
     starts = zone.local(day.year, day.month, day.day, hour)
     Booking.create!(
-      client: demo, user: member, service: corte, starts_at: starts, ends_at: starts + corte.duration,
-      price_cents: corte.price_cents, status: "confirmed", confirmed_at: Time.current, source: "staff"
+      client: demo, user: member, service: haircut, starts_at: starts, ends_at: starts + haircut.duration,
+      price_cents: haircut.price_cents, status: "confirmed", confirmed_at: Time.current, source: "staff"
     )
   end
 end
 
-puts "Seeds: #{Service.count} serviços, #{User.count} colaboradores. Login: cintia@example.com / #{DEV_PASSWORD}"
+puts "Seeds: #{Service.count} services, #{User.count} team members. Login: cintia@example.com / #{DEV_PASSWORD}"

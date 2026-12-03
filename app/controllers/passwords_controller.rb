@@ -1,4 +1,4 @@
-# Recuperar / definir palavra-passe (também usado no convite a novos colaboradores).
+# Reset / set a password (also used for invitations to new members).
 class PasswordsController < ApplicationController
   allow_unauthenticated_access
   before_action :set_user_by_token, only: %i[edit update]

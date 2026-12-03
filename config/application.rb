@@ -18,19 +18,19 @@ module Barbearia
 
     config.autoload_lib(ignore: %w[assets tasks])
 
-    # Uma única empresa, em Portugal.
+    # A single business, in Portugal.
     config.time_zone = "Lisbon"
-    # Português de Portugal. O que não estiver nos nossos ficheiros vem do "pt" da gem rails-i18n.
+    # European Portuguese. Anything missing from our files falls back to "pt" from the rails-i18n gem.
     config.i18n.available_locales = [ :"pt-PT", :pt ]
     config.i18n.default_locale = :"pt-PT"
     config.i18n.fallbacks = { "pt-PT": :pt }
 
-    # Tarefas em segundo plano: em produção trocar por Solid Queue (ver README).
+    # Background jobs: switch to Solid Queue in production (see README).
     config.active_job.queue_adapter = :async
 
-    # Chaves de cifra dos tokens do Google Calendar (definir em produção!).
-    # strict_loading (ex.: Service#staff_for_availability) só escreve no log quando uma
-    # associação é carregada uma a uma: serve para detetar N+1 sem partir páginas.
+    # Encryption keys for the Google Calendar tokens (set them in production!).
+    # strict_loading (e.g. Service#staff_for_availability) only logs when an
+    # association is loaded one by one: it detects N+1 without breaking pages.
     config.active_record.action_on_strict_loading_violation = :log
 
     config.active_record.encryption.primary_key = ENV.fetch("AR_ENCRYPTION_PRIMARY_KEY", "dev-primary-key-change-me-0000000000000")

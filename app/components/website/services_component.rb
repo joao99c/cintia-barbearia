@@ -1,9 +1,9 @@
-# Tabela de serviços e preços, lida da base de dados. Cada linha abre a marcação
-# já com esse serviço escolhido.
+# Services and prices table, read from the database. Each row opens the booking
+# with that service already chosen.
 module Website
   class ServicesComponent < ApplicationComponent
     erb_template <<~'ERB'
-      <section id="servicos" class="px-[max(5vw,18px)] py-16 sm:py-24">
+      <section id="services" class="px-[max(5vw,18px)] py-16 sm:py-24">
         <div class="mx-auto max-w-6xl">
           <div class="mb-10 flex flex-wrap items-end justify-between gap-6">
             <div>
@@ -46,7 +46,7 @@ module Website
 
     private
 
-    # Duas colunas equilibradas pelo número de serviços.
+    # Two columns balanced by number of services.
     def columns
       left, right = [], []
       @categories.each do |category|

@@ -1,6 +1,6 @@
-# "Agora" de todos os specs: terça-feira, 1 de dezembro de 2026, 09:00 em Lisboa.
-# As fixtures (marcações, horários) estão escritas à volta desta data.
-# Um spec pode viajar para outra hora com travel_to; com `real_time: true` não há viagem.
+# "Now" for every spec: Tuesday, 1 December 2026, 09:00 in Lisbon.
+# Fixtures (bookings, opening hours) are written around this date.
+# A spec can travel to another time with travel_to; with `real_time: true` there is no travel.
 module TestClock
   ZONE = ActiveSupport::TimeZone["Lisbon"]
   NOW = ZONE.local(2026, 12, 1, 9, 0)

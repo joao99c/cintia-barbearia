@@ -1,5 +1,5 @@
-# Factory: devolve o "gateway" de calendário certo para um colaborador.
-# Quem usa o gateway nunca precisa de perguntar "está ligado ao Google?".
+# Factory: returns the right calendar "gateway" for a member.
+# Callers never need to ask "is Google connected?".
 module Calendars
   module GatewayFactory
     def self.for(user)

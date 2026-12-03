@@ -1,5 +1,5 @@
-# Estrutura do backoffice: barra lateral no computador, barra de separadores
-# em baixo no telemóvel (alcance do polegar) e menu "Mais" para o resto.
+# Backoffice layout: sidebar on desktop, bottom tab bar on phones
+# (within thumb reach) and a "More" menu for the rest.
 module Admin
   class ShellComponent < ApplicationComponent
     Item = Data.define(:key, :path, :icon, :owner_only, :primary) do

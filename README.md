@@ -1,247 +1,236 @@
-# Cíntia Silva Barbearia — protótipo v0.1
+# Cíntia Silva Barbearia — prototype v0.1
 
-Aplicação Ruby on Rails feita à medida para **uma única barbearia**:
+A Ruby on Rails app built for **a single barbershop**:
 
-- **Website público** (`/`) com serviços e preços lidos da base de dados.
-- **Widget de marcação** em Stimulus, sem login. Abre numa janela no próprio site, ou em `/marcar`. O cliente confirma a marcação com um código por SMS e/ou email.
-- **Backoffice** (`/admin`) para a equipa: agenda, marcações, clientes, serviços, colaboradores, horários, férias e definições.
-- **Google Calendar** por colaborador:
-  - as marcações aparecem no calendário pessoal;
-  - os compromissos pessoais bloqueiam horas no site.
+- **Public website** (`/`) with services and prices read from the database.
+- **Booking widget** in Stimulus, no login. It opens in a dialog on the site itself, or at `/book`. The client confirms the booking with a code sent by SMS and/or email.
+- **Backoffice** (`/admin`) for the team: agenda, bookings, clients, services, team members, schedules, time off and settings.
+- **Google Calendar** per team member:
+  - bookings show up in their personal calendar;
+  - personal appointments block times on the site.
 
-> **Estado:** protótipo escrito sem acesso a Rails no ambiente onde foi criado.
-> - Toda a sintaxe Ruby e ERB foi verificada.
-> - O cálculo de disponibilidade e a normalização de telemóveis têm testes que passam.
-> - A app em si ainda não arrancou. Espere pequenos ajustes no primeiro `docker compose up`.
+> **Status:** runs in Docker; `bin/checks` and all CI jobs pass (RuboCop, Brakeman, i18n-tasks, RSpec and E2E).
+> Not yet open to the public: see "Suggested next steps".
+
+All code, comments, docs and file names are in English. The only Portuguese in the codebase is the user-facing content: the translation files in `config/locales/` and the shop's seed content (service names, descriptions, bios).
 
 ---
 
-## Arrancar (Docker)
+## Running (Docker)
 
 ```bash
 docker compose up --build
 ```
 
-| O quê | Onde |
+| What | Where |
 |---|---|
 | Website | http://localhost:6001 |
-| Marcação direta | http://localhost:6001/marcar |
+| Direct booking | http://localhost:6001/book |
 | Backoffice | http://localhost:6001/admin |
-| Login (seeds) | `cintia@example.com` / `barbearia2026` (gestão) · `colaborador@example.com` / `barbearia2026` |
+| Login (seeds) | `cintia@example.com` / `barbearia2026` (owner) · `colaborador@example.com` / `barbearia2026` |
 
-Em desenvolvimento:
-- **SMS:** não são enviados. O texto (com o código) aparece no log do contentor `web`.
-- **Emails:** ficam em `tmp/mails/`.
+In development:
+- **SMS** are not sent. The text (with the code) shows up in the `web` container log.
+- **Emails** are saved in `tmp/mails/`.
 
-Comandos úteis:
+Useful commands:
 
 ```bash
-docker compose exec web bin/rails db:seed      # repor dados iniciais (idempotente)
+docker compose exec web bin/rails db:seed      # restore the initial data (idempotent)
 docker compose exec web bin/rails console
-docker compose exec web bundle exec rspec
+docker compose exec -e RAILS_ENV=test web bundle exec rspec
 ```
 
-O primeiro `bundle install` gera o `Gemfile.lock`. Faça commit dele.
+### Tests
 
-### Testes
-
-RSpec, fixtures e E2E com Capybara: estratégia completa em [`docs/testes.md`](docs/testes.md).
+RSpec, fixtures and E2E with Capybara: the full strategy is in [`docs/testing.md`](docs/testing.md).
 
 ```bash
-docker compose exec web bundle exec rspec              # tudo (o E2E usa o Chromium da imagem)
-docker compose exec web bundle exec rspec spec/system  # só E2E
+docker compose exec -e RAILS_ENV=test web bundle exec rspec              # everything (E2E uses the image's Chromium)
+docker compose exec -e RAILS_ENV=test web bundle exec rspec spec/system  # E2E only
 ```
 
-Sem abrir um terminal no contentor: com `RUN_CHECKS=watch` no `.env`, `echo spec/services > tmp/run-checks` corre esses specs e escreve o resultado em `log/checks.log` (ver `bin/checks-watch`).
+### Checks and CI
 
-### Verificações e CI
+- `docker compose exec web bin/checks`: RuboCop, Brakeman, `importmap audit`, missing i18n keys and RSpec, the same steps as GitHub Actions (`.github/workflows/ci.yml`). `bin/checks --fix` autocorrects style first.
+- With `RUN_CHECKS=1` (or `fix`) in `.env`, the checks run when Docker starts and the result goes to the log.
 
-- `docker compose exec web bin/checks`: RuboCop, Brakeman, `importmap audit`, chaves i18n em falta e RSpec, os mesmos passos do GitHub Actions (`.github/workflows/ci.yml`). `bin/checks --fix` corrige primeiro o estilo.
-- Com `RUN_CHECKS=1` (ou `fix`) no `.env`, as verificações correm no arranque do Docker e o resultado fica no log.
+### Performance
 
-### Desempenho
+- **Photos:** each photo on the site exists as `app/assets/images/website/<name>-{480,800,1100}.webp`, already black and white. The `responsive_image_tag "website/<name>"` helper builds the `srcset`. To replace a photo, generate the three widths with the same name.
+- **Font:** Archivo is served by the site itself (`app/assets/fonts`), with `preload`.
+- **Cache:** the site's services, team, opening hours and footer are cached. Keys change by themselves when the data, components or texts change (`WebsiteHelper`). In development, fragment caching is toggled with `bin/rails dev:cache`.
+- **Google Calendar:** one request per 21-day window (cached for 2 minutes), with at most 3 s to connect and 5 s to read; if Google fails, the agenda keeps working with the app's own data.
 
-- **Fotografias:** cada foto do site existe em `app/assets/images/website/<nome>-{480,800,1100}.webp`, já em preto e branco. O helper `responsive_image_tag "website/<nome>"` gera o `srcset`. Para trocar uma foto, gere as três larguras com o mesmo nome.
-- **Fonte:** a Archivo é servida pelo próprio site (`app/assets/fonts`), com `preload`.
-- **Cache:** serviços, equipa, horário e rodapé do site ficam em cache. As chaves mudam sozinhas quando os dados, os componentes ou os textos mudam (`WebsiteHelper`). Em desenvolvimento, a cache de fragmentos liga-se e desliga-se com `bin/rails dev:cache`.
-- **Google Calendar:** um pedido por janela de 21 dias (em cache 2 minutos), com 3 s de ligação e 5 s de leitura no máximo; se o Google falhar, a agenda continua com os dados da app.
+### Showing the app through a Cloudflare tunnel
 
-### Mostrar a app pelo túnel Cloudflare
-
-1. Crie um ficheiro `.env` na raiz (não vai para o git):
+1. Create a `.env` file at the root (it is not in git):
    ```
    APP_PORT=6001
-   APP_URL=https://barbearia.o-seu-dominio.pt
+   APP_URL=https://barbershop.example.com
    ```
-2. No Cloudflare Zero Trust, aponte o hostname público do túnel para `http://localhost:6001`.
-3. Proteja o hostname com uma regra do **Cloudflare Access** (por exemplo, código por email só para os emails autorizados). A app de desenvolvimento usa as palavras-passe dos seeds e mostra erros detalhados, por isso não deve ficar aberta a qualquer pessoa.
-4. `docker compose up` (ou `arrancar.command`).
+2. In Cloudflare Zero Trust, point the tunnel's public hostname to `http://localhost:6001`.
+3. Protect the hostname with a **Cloudflare Access** rule (for example, an email code for authorized addresses only). The development app uses the seed passwords and shows detailed errors, so it must not be open to everyone.
+4. `docker compose up -d`.
 
-A porta 6000 não serve: o Chrome e o Firefox bloqueiam-na (`ERR_UNSAFE_PORT`).
-
-### Arrancar, parar e controlo à distância (Mac)
-
-- `arrancar.command` arranca a app em segundo plano e mostra o registo; fechar a janela não pára a app. `parar.command` pára-a.
-- `bin/controlo arrancar|parar|reiniciar|reconstruir|estado` faz o mesmo no terminal. As ações ficam em `log/controlo.log` e o registo da app em `log/arranque.log`.
-- `instalar-controlo.command` (uma vez) instala um agente do launchd que executa pedidos escritos em `tmp/controlo/`: um ficheiro com o nome de um destes comandos. Serve para o Claude (ou outra ferramenta sem acesso ao Docker) reiniciar a app. Só os cinco comandos são aceites e o conteúdo dos ficheiros nunca é executado. Remove-se com `desinstalar-controlo.command`.
+Port 6000 does not work: Chrome and Firefox block it (`ERR_UNSAFE_PORT`).
 
 ---
 
-## Arquitetura
+## Architecture
 
 ```
 app/
   assets/tailwind/
-    theme.css            ← DESIGN TOKENS partilhados (site + widget + backoffice)
-    application.css      ← entrada única do Tailwind 4
-  components/            ← TODA a interface é ViewComponent
-    ui/                  ← peças genéricas: Button, Card, Badge, Field, Icon, Flash…
-    website/             ← secções do site: Hero, Services, Team, Visit, FAQ, Footer…
-    widget/              ← passos da marcação: Frame, ServiceList, SlotPicker, Summary, Modal
+    theme.css            ← shared DESIGN TOKENS (site + widget + backoffice)
+    application.css      ← single Tailwind 4 entry point
+  components/            ← ALL of the UI is ViewComponent
+    ui/                  ← generic pieces: Button, Card, Badge, Field, Icon, Flash…
+    website/             ← site sections: Hero, Services, Team, Visit, FAQ, Footer…
+    widget/              ← booking steps: Frame, ServiceList, SlotPicker, Summary, Modal
     admin/               ← Shell (menus), Agenda, BookingRow, DateNav
   controllers/
     website_controller.rb
-    widget/              ← fluxo público de marcação (turbo-frame "booking")
+    widget/              ← public booking flow (turbo-frame "booking")
     admin/               ← backoffice
-  services/              ← lógica de negócio, separada dos controladores
-    availability/        ← cálculo de horários livres
+  services/              ← business logic, kept out of the controllers
+    availability/        ← free-time calculation
     bookings/            ← Reserve, Transition
-    verification/        ← Issue, Check (códigos SMS/email)
-    messaging/           ← Notifier + fornecedores de SMS
+    verification/        ← Issue, Check (SMS/email codes)
+    messaging/           ← Notifier + SMS providers
     calendars/           ← Google Calendar
-    subscribers/         ← reações a eventos das marcações
-  form_builders/         ← TailwindFormBuilder: todos os formulários com o mesmo aspeto
+    subscribers/         ← reactions to booking events
+  form_builders/         ← TailwindFormBuilder: every form looks the same
   javascript/controllers ← Stimulus: booking-modal, otp, menu, dismiss, auto-submit…
 ```
 
-### Padrões de desenho (Gang of Four) e onde estão
+### Design patterns (Gang of Four) and where they live
 
-| Padrão | Onde | Para quê |
+| Pattern | Where | What for |
 |---|---|---|
-| **Command** | `ApplicationCommand`, `Bookings::Reserve`, `Bookings::Transition`, `Verification::Issue/Check` | Cada caso de uso numa classe com `.call` e um `Result` |
-| **State** | `Booking::TRANSITIONS` + `transition_to!` | Ciclo de vida da marcação sem `if`s espalhados |
-| **Observer** | `BookingEvents` + `Subscribers::*` | Confirmar/cancelar avisa o cliente e o Google sem acoplar código |
-| **Strategy + Factory Method** | `Messaging::SmsProviders.build` | Trocar de fornecedor de SMS pela variável `SMS_PROVIDER` |
-| **Adapter** | `Calendars::GoogleGateway`, `SmsProviders::Twilio` | APIs externas atrás de uma interface simples |
-| **Null Object** | `Calendars::NullGateway` | Colaborador sem Google ligado (o código nunca pergunta "está ligado?") |
-| **Composite** | `Availability::BusySources::Composite` | Marcações, férias e Google somados como uma só fonte de "ocupado" |
-| **Template Method** | `SmsProviders::Base#deliver` → `#transmit` | Validação e registo comuns, envio específico de cada fornecedor |
-| **Facade** | `Messaging::Notifier` | Um único sítio para "avisar o cliente" (SMS e email) |
-| **Singleton** | `Business.current` | Empresa única (preparado para multi-empresa no futuro) |
+| **Command** | `ApplicationCommand`, `Bookings::Reserve`, `Bookings::Transition`, `Verification::Issue/Check` | Each use case in a class with `.call` and a `Result` |
+| **State** | `Booking::TRANSITIONS` + `transition_to!` | The booking life cycle without scattered `if`s |
+| **Observer** | `BookingEvents` + `Subscribers::*` | Confirming/cancelling notifies the client and Google without coupling code |
+| **Strategy + Factory Method** | `Messaging::SmsProviders.build` | Switch SMS provider through the `SMS_PROVIDER` variable |
+| **Adapter** | `Calendars::GoogleGateway`, `SmsProviders::Twilio` | External APIs behind a simple interface |
+| **Null Object** | `Calendars::NullGateway` | A member without Google connected (code never asks "is it connected?") |
+| **Composite** | `Availability::BusySources::Composite` | Bookings, time off and Google added up as a single "busy" source |
+| **Template Method** | `SmsProviders::Base#deliver` → `#transmit` | Shared validation and logging, provider-specific sending |
+| **Facade** | `Messaging::Notifier` | A single place to "notify the client" (SMS and email) |
+| **Singleton** | `Business.current` | Single business (ready for multi-business later) |
 
-Outras decisões:
+Other decisions:
 
-- **Marcações sobrepostas são impossíveis na base de dados.** Uma restrição de exclusão PostgreSQL (`bookings_no_overlap`) impede que o mesmo colaborador tenha duas marcações ativas sobrepostas, mesmo com pedidos simultâneos.
-- **Reserva temporária:** a hora fica guardada durante `hold_minutes` enquanto o cliente confirma o código. Se não confirmar, expira.
-- **Códigos:**
-  - guardados só como HMAC;
-  - validade de 10 minutos e máximo de 5 tentativas;
-  - máximo de 5 códigos por número por hora;
-  - `rate_limit` nos controladores.
-- **Núcleo de disponibilidade em Ruby puro** (`Availability::Calculator`): testável sem Rails nem base de dados.
+- **Overlapping bookings are impossible at the database level.** A PostgreSQL exclusion constraint (`bookings_no_overlap`) stops the same member from having two overlapping active bookings, even with simultaneous requests.
+- **Temporary hold:** the time is held for `hold_minutes` while the client confirms the code. If they don't, it expires.
+- **Codes:**
+  - stored only as an HMAC;
+  - valid for 10 minutes, with at most 5 attempts;
+  - at most 5 codes per number per hour;
+  - `rate_limit` in the controllers.
+- **Plain Ruby availability core** (`Availability::Calculator`): testable without Rails or a database.
 
 ---
 
-## Textos e traduções (i18n)
+## Texts and translations (i18n)
 
-Nenhum texto visível está escrito no código: está tudo em `config/locales/`.
+No visible text is written in the code: it all lives in `config/locales/`.
 
-| Ficheiro | O quê |
+| File | What |
 |---|---|
-| `pt-PT.yml` | Base: formatos de data e moeda, modelos, estados, horário, mensagens de validação próprias |
-| `website.pt-PT.yml` | Secções do site (`website.hero_component.*`, …) |
-| `widget.pt-PT.yml` | Passos da marcação online |
-| `admin.pt-PT.yml` | Backoffice e componentes de UI |
-| `messages.pt-PT.yml` | SMS, emails, erros dos casos de uso, login e avisos |
+| `pt-PT.yml` | Base: date and currency formats, models, statuses, opening hours, our own validation messages |
+| `website.pt-PT.yml` | Site sections (`website.hero_component.*`, …) |
+| `widget.pt-PT.yml` | Online booking steps |
+| `admin.pt-PT.yml` | Backoffice and UI components |
+| `messages.pt-PT.yml` | SMS, emails, use-case errors, sign-in and notices |
 
-- Os textos genéricos do Rails (validações, números, "há 3 dias") vêm da gem **rails-i18n**. A app usa `pt-PT` com fallback para o `pt` da gem: o que quisermos diferente sobrepõe-se no nosso ficheiro.
-- Nas views usa-se *lazy lookup* (`t(".title")` em `admin/services/index` → `admin.services.index.title`).
-- Nos componentes, `t(".title")` procura no âmbito do componente (`Website::HeroComponent` → `website.hero_component.title`).
-- Em desenvolvimento e nos testes, uma tradução em falta dá erro (`raise_on_missing_translations`).
-- `docker compose exec web bundle exec i18n-tasks health` lista chaves em falta ou sem uso.
-- Para acrescentar inglês: copiar os ficheiros para `*.en.yml`, traduzir e juntar `:en` a `available_locales`.
-
----
-
-## Mudar o design
-
-Ainda não existe aprovação do design. Para o mudar, há três níveis, do mais simples ao mais profundo:
-
-1. **Cores, letra, cantos e sombras:** `app/assets/tailwind/theme.css`. Muda o site, o widget e o backoffice ao mesmo tempo.
-2. **Botões, campos, cartões e avisos:** `app/components/ui/*` e `app/form_builders/tailwind_form_builder.rb`. As variantes estão em constantes no topo de cada componente.
-3. **Estrutura do site:** cada secção é um componente em `app/components/website/`. A ordem está em `app/views/website/show.html.erb`.
+- Generic Rails texts (validations, numbers, "3 days ago") come from the **rails-i18n** gem. The app uses `pt-PT` with a fallback to the gem's `pt`: anything we want different is overridden in our own file.
+- Views use *lazy lookup* (`t(".title")` in `admin/services/index` → `admin.services.index.title`).
+- In components, `t(".title")` looks up the component's scope (`Website::HeroComponent` → `website.hero_component.title`).
+- In development and tests, a missing translation raises an error (`raise_on_missing_translations`).
+- `docker compose exec web bundle exec i18n-tasks health` lists missing and unused keys.
+- To add English for users: copy the files to `*.en.yml`, translate them and add `:en` to `available_locales`.
 
 ---
 
-## Funcionalidades incluídas (v0.1)
+## Changing the design
 
-**Website e widget**
-- Serviços e preços da base de dados. Tocar num serviço abre a marcação já com esse serviço.
-- Passos da marcação: serviço → colaborador (ou "qualquer pessoa") → dia → hora → dados → código → confirmação.
-- "Qualquer pessoa" distribui as marcações pelo colaborador com menos trabalho nesse dia.
-- Página da marcação para o cliente: ver, adicionar ao calendário (.ics) e cancelar até X horas antes.
-- Código por SMS, email ou ambos. Preenchimento automático no iPhone e no Android (`one-time-code`).
+The design is not approved yet. There are three levels for changing it, from simplest to deepest:
 
-**Backoffice** (responsivo: separadores em baixo no telemóvel, barra lateral no computador)
-- Início com o dia de hoje, receita prevista e próxima marcação.
-- Agenda diária por colaborador.
-- Marcações:
-  - lista com filtros;
-  - criação manual (ao balcão ou por telefone);
-  - confirmar, concluir, marcar falta e cancelar.
-- Clientes: histórico, faltas, notas internas e **bloquear número**.
-- Serviços e categorias: CRUD, quem faz cada serviço, esconder sem apagar.
-- Equipa:
-  - adicionar colaboradores (recebem convite por email);
-  - funções (gestão / barbeiro), cor na agenda, desativar;
-  - horário semanal com pausas;
-  - férias, doença, folgas e encerramento de toda a barbearia.
-- Definições:
-  - dados da barbearia;
-  - intervalo entre horários, antecedência mínima, dias de antecedência máxima, prazo de cancelamento e pausa entre clientes;
-  - canal de verificação.
-- Google Calendar por colaborador.
-
-**Permissões**
-- **Gestão:** tudo.
-- **Barbeiro:** as suas marcações, o seu horário e as suas ausências.
+1. **Colours, type, corners and shadows:** `app/assets/tailwind/theme.css`. Changes the site, widget and backoffice at once.
+2. **Buttons, fields, cards and notices:** `app/components/ui/*` and `app/form_builders/tailwind_form_builder.rb`. Variants are constants at the top of each component.
+3. **Site structure:** each section is a component in `app/components/website/`. The order is in `app/views/website/show.html.erb`.
 
 ---
 
-## Configuração
+## Features included (v0.1)
 
-| Variável | Para quê |
+**Website and widget**
+- Services and prices from the database. Tapping a service opens the booking with that service already chosen.
+- Booking steps: service → member (or "anyone") → day → time → details → code → confirmation.
+- "Anyone" gives the booking to the member with the least work that day.
+- The client's booking page: view, add to calendar (.ics) and cancel up to X hours before.
+- Code by SMS, email or both. Autofill on iPhone and Android (`one-time-code`).
+
+**Backoffice** (responsive: bottom tabs on phones, sidebar on desktop)
+- Home page with today's bookings, expected revenue and the next booking.
+- Daily agenda per member.
+- Bookings:
+  - list with filters;
+  - manual creation (walk-in or by phone);
+  - confirm, complete, mark as no-show and cancel.
+- Clients: history, no-shows, internal notes and **block a number**.
+- Services and categories: CRUD, who does each service, hide without deleting.
+- Team:
+  - add members (they get an email invitation);
+  - roles (owner / barber), agenda colour, deactivate;
+  - weekly schedule with breaks;
+  - vacations, sick leave, days off and whole-shop closures.
+- Settings:
+  - shop details;
+  - gap between times, minimum notice, maximum days ahead, cancellation deadline and buffer between clients;
+  - verification channel.
+- Google Calendar per member.
+
+**Permissions** (covered by `spec/requests/admin/permissions_spec.rb`)
+- **Owner:** everything.
+- **Barber:** their own bookings, schedule and time off.
+
+---
+
+## Configuration
+
+| Variable | What for |
 |---|---|
 | `DATABASE_URL` | PostgreSQL |
-| `SECRET_KEY_BASE` | Produção |
-| `AR_ENCRYPTION_PRIMARY_KEY`, `AR_ENCRYPTION_DETERMINISTIC_KEY`, `AR_ENCRYPTION_KEY_DERIVATION_SALT` | Cifra dos tokens do Google (gerar com `bin/rails db:encryption:init`) |
-| `SMS_PROVIDER` | `log` (desenvolvimento) ou `twilio` |
-| `SMS_SENDER_NAME` | Nome do remetente (máx. 11 caracteres) |
-| `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM` | Se `SMS_PROVIDER=twilio` |
+| `SECRET_KEY_BASE` | Production |
+| `AR_ENCRYPTION_PRIMARY_KEY`, `AR_ENCRYPTION_DETERMINISTIC_KEY`, `AR_ENCRYPTION_KEY_DERIVATION_SALT` | Encryption of the Google tokens (generate with `bin/rails db:encryption:init`) |
+| `SMS_PROVIDER` | `log` (development) or `twilio` |
+| `SMS_SENDER_NAME` | Sender name (max. 11 characters) |
+| `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM` | If `SMS_PROVIDER=twilio` |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google Calendar |
-| `MAIL_FROM`, `SMTP_*`, `APP_HOST` | Email em produção |
+| `MAIL_FROM`, `SMTP_*`, `APP_HOST` | Email in production |
 
 ### Google Calendar
 
-1. Na Google Cloud Console, crie um projeto e ative a **Google Calendar API**.
-2. Configure o ecrã de consentimento OAuth com os âmbitos `calendar.events`, `calendar.freebusy`, `openid` e `email`.
-3. Crie credenciais **OAuth client ID** (tipo "Web application"), com o redirect URI `http://localhost:6001/admin/google-calendar/callback` (e o do túnel e o de produção).
-4. Ponha o ID e o segredo no `docker-compose.yml` e reinicie.
-5. Cada colaborador entra no backoffice → **Google Calendar** → **Ligar**.
+1. In the Google Cloud Console, create a project and enable the **Google Calendar API**.
+2. Set up the OAuth consent screen with the `calendar.events`, `calendar.freebusy`, `openid` and `email` scopes.
+3. Create **OAuth client ID** credentials (type "Web application") with the redirect URI `http://localhost:6001/admin/google-calendar/callback` (plus the tunnel's and production's).
+4. Put the ID and secret in `docker-compose.yml` and restart.
+5. Each member opens the backoffice → **Google Calendar** → **Connect**.
 
-### Outro fornecedor de SMS (ex.: Intel Telecom)
+### Another SMS provider (e.g. Intel Telecom)
 
-Crie uma classe em `app/services/messaging/sms_providers.rb` que herde de `Base` e implemente `transmit(to:, body:)`. Depois registe-a em `PROVIDERS` e use `SMS_PROVIDER=intel_tele`.
+Create a class in `app/services/messaging/sms_providers.rb` that inherits from `Base` and implements `transmit(to:, body:)`. Then register it in `PROVIDERS` and use `SMS_PROVIDER=intel_tele`.
 
 ---
 
-## Próximos passos sugeridos
+## Suggested next steps
 
-1. Arrancar com Docker, corrigir o que falhar e fazer commit do `Gemfile.lock`.
-2. Testes de integração (Reserve, Check, widget de ponta a ponta) e fixtures.
-3. **Solid Queue** em produção (lembretes da véspera e expiração de reservas: ver `config/recurring.yml`).
-4. Reagendar uma marcação (cliente e equipa) e lista de espera.
-5. Fotografias da equipa e da galeria com Active Storage, em vez de `photo_path`.
-6. Captcha invisível (Cloudflare Turnstile) no passo dos dados.
-7. Confirmar durações e descrições dos serviços (os preços são os da BUK; as durações são estimativas).
-8. Sinal ou pré-pagamento opcional (MB WAY) para serviços longos.
+1. Remaining tests from `docs/testing.md`: components, mailers and the external adapters (Twilio, Google) with WebMock.
+2. **Solid Queue** in production (day-before reminders and expiring holds: see `config/recurring.yml`).
+3. Rescheduling a booking (client and team) and a waiting list.
+4. Team and gallery photos with Active Storage, instead of `photo_path`.
+5. Invisible captcha (Cloudflare Turnstile) on the details step.
+6. Confirm service durations and descriptions (prices come from BUK; durations are estimates).
+7. Optional deposit or prepayment (MB WAY) for long services.

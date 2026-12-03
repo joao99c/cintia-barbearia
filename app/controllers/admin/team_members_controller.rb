@@ -34,7 +34,7 @@ module Admin
       end
     end
 
-    # Desativar em vez de apagar: o histórico de marcações mantém-se.
+    # Deactivate instead of delete: booking history is kept.
     def destroy
       if @member == current_user
         redirect_to admin_team_members_path, alert: t(".cannot_deactivate_self")

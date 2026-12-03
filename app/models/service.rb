@@ -11,10 +11,10 @@ class Service < ApplicationRecord
   scope :active, -> { where(active: true) }
   scope :ordered, -> { order(:position, :name) }
 
-  # Preço em euros para formulários (ex.: "2,5" ou "14").
-  # Equipa que faz o serviço, já com o que o cálculo de horas livres precisa
-  # (horário semanal e ligação ao Google). strict_loading avisa no log se alguém
-  # voltar a carregar associações uma a uma (N+1).
+  # Price in euros for forms (e.g. "2,5" or "14").
+  # Team members who do the service, preloaded with what the free-time calculation needs
+  # (weekly schedule and Google connection). strict_loading logs a warning if anyone
+  # goes back to loading associations one by one (N+1).
   def staff_for_availability
     staff.includes(:working_hours, :calendar_connection).strict_loading.to_a
   end
@@ -29,6 +29,6 @@ class Service < ApplicationRecord
 
   def duration = duration_minutes.minutes
 
-  # Colaboradores ativos que fazem este serviço.
+  # Active members who do this service.
   def staff = users.bookable.ordered
 end

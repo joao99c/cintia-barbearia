@@ -1,4 +1,4 @@
-# Resultado de um comando: sucesso com um valor, ou falha com uma mensagem.
+# A command's result: success with a value, or failure with a message.
 Result = Data.define(:ok, :value, :error) do
   def self.success(value = nil) = new(ok: true, value: value, error: nil)
 

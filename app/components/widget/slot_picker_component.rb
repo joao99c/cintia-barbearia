@@ -1,4 +1,4 @@
-# Passo 2: colaborador, dia (faixa horizontal) e horas livres.
+# Step 2: member, day (horizontal strip) and free times.
 module Widget
   class SlotPickerComponent < ApplicationComponent
     erb_template <<~'ERB'

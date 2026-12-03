@@ -1,13 +1,13 @@
-# Núcleo do cálculo de horários livres. Ruby puro, sem base de dados nem Rails:
-# recebe intervalos e devolve as horas de início possíveis.
+# Core of the free-time calculation. Plain Ruby, no database or Rails:
+# takes ranges and returns the possible start times.
 #
 #   Calculator.new(
-#     opening:   [Interval],   # horário de trabalho nesse dia
-#     busy:      [Interval],   # marcações, ausências, eventos do Google Calendar
-#     duration:  2400,         # duração do serviço (segundos)
-#     step:      900,          # intervalo entre horários propostos (segundos)
-#     not_before: Time,        # agora + antecedência mínima
-#     buffer:    0             # pausa obrigatória entre clientes (segundos)
+#     opening:   [Interval],   # working hours on that day
+#     busy:      [Interval],   # bookings, absences, Google Calendar events
+#     duration:  2400,         # service duration (seconds)
+#     step:      900,          # gap between offered times (seconds)
+#     not_before: Time,        # now + minimum notice
+#     buffer:    0             # required buffer between clients (seconds)
 #   ).slots  # => [Time, Time, ...]
 module Availability
   class Calculator

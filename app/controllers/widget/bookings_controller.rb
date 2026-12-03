@@ -1,8 +1,8 @@
-# Passos do widget:
-#   1. new      → escolher serviço
-#   2. slots    → escolher colaborador, dia e hora
-#   3. details  → nome, telemóvel, email
-#   4. create   → reserva temporária + envio do código (passa para VerificationsController)
+# Widget steps:
+#   1. new      → pick a service
+#   2. slots    → pick a member, day and time
+#   3. details  → name, phone, email
+#   4. create   → temporary hold + code sent (hands over to VerificationsController)
 module Widget
   class BookingsController < BaseController
     rate_limit to: 8, within: 10.minutes, only: :create,
@@ -65,7 +65,7 @@ module Widget
     end
 
     def load_staff
-      # Carregada uma só vez e partilhada por OpenDays e Query.
+      # Loaded once and shared by OpenDays and Query.
       @staff_options = @service.staff_for_availability
       @staff = @staff_options.find { |member| member.id == params[:staff_id].to_i } if params[:staff_id].present?
     end

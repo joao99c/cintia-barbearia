@@ -1,11 +1,11 @@
-# Caso de uso: reservar um horário.
+# Use case: reserve a time.
 #
-# - Online (cliente no widget): fica "pending" durante alguns minutos enquanto o
-#   cliente confirma o código. O horário fica guardado nesse período.
-# - Backoffice (colaborador): fica logo "confirmed".
+# - Online (client in the widget): stays "pending" for a few minutes while the
+#   client confirms the code. The time is held during that period.
+# - Backoffice (member): "confirmed" at once.
 #
-# A restrição de exclusão no PostgreSQL é a última defesa contra marcações
-# simultâneas na mesma hora: se dois pedidos chegarem ao mesmo tempo, só um entra.
+# The PostgreSQL exclusion constraint is the last line of defence against simultaneous
+# bookings for the same time: if two requests arrive together, only one gets in.
 module Bookings
   class Reserve < ApplicationCommand
     def initialize(service:, starts_at:, client_attributes:, user: nil, source: "online", notes: nil, business: Business.current)
@@ -77,7 +77,7 @@ module Bookings
       issued = Verification::Issue.call(booking: booking)
       return success(booking) if issued.success?
 
-      # Sem código enviado, a reserva não pode ser confirmada: liberta o horário.
+      # Without a code sent, the hold cannot be confirmed: free the time.
       booking.transition_to!("cancelled")
       failure(issued.error)
     end

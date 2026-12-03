@@ -1,4 +1,4 @@
-/* Entrada única do Tailwind para toda a aplicação (website, widget e backoffice). */
+/* Single Tailwind entry point for the whole app (website, widget and backoffice). */
 @import "tailwindcss";
 @import "./theme.css";
 

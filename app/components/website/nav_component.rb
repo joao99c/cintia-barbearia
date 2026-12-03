@@ -1,14 +1,14 @@
 module Website
   class NavComponent < ApplicationComponent
-    SECTIONS = { experience: "#experiencia", services: "#servicos", team: "#equipa", visit: "#visitar" }.freeze
+    SECTIONS = { experience: "#experience", services: "#services", team: "#team", visit: "#visit" }.freeze
 
-    # [["A experiência", "#experiencia"], ...] — usado também no rodapé.
+    # [[translated label, "#experience"], ...] — also used in the footer.
     def self.links = SECTIONS.map { |key, anchor| [ I18n.t("#{i18n_scope}.links.#{key}"), anchor ] }
 
     erb_template <<~'ERB'
       <header class="sticky top-0 z-30 border-b border-line bg-paper/95 backdrop-blur" data-controller="menu">
         <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-8 gap-y-2 px-[max(5vw,18px)] py-3">
-          <a href="#inicio" class="mr-auto grid leading-none no-underline">
+          <a href="#home" class="mr-auto grid leading-none no-underline">
             <span class="text-xl font-extrabold tracking-[0.16em] [font-stretch:125%] sm:text-2xl"><%= helpers.business_wordmark %></span>
             <span class="mt-1 text-[11px] tracking-[0.42em] text-mute"><%= t(".subtitle") %></span>
           </a>

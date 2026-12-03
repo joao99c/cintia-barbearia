@@ -17,7 +17,7 @@ class CreateServices < ActiveRecord::Migration[8.0]
       t.timestamps
     end
 
-    # Que colaboradores fazem cada serviço.
+    # Which members do each service.
     create_table :service_assignments do |t|
       t.references :service, null: false, foreign_key: true
       t.references :user, null: false, foreign_key: true

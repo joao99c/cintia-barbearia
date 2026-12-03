@@ -1,4 +1,4 @@
-# Moldura de cada passo do widget: turbo-frame, indicador de passos, título e avisos.
+# Frame for each widget step: turbo-frame, step indicator, title and notices.
 module Widget
   class FrameComponent < ApplicationComponent
     renders_one :back

@@ -1,5 +1,5 @@
-# Value object: número de telemóvel normalizado no formato E.164 (+351912345678).
-# Por omissão assume Portugal quando o número tem 9 dígitos.
+# Value object: phone number normalized to E.164 (+351912345678).
+# Assumes Portugal by default when the number has 9 digits.
 class PhoneNumber
   DEFAULT_COUNTRY_CODE = "351".freeze
   E164 = /\A\+[1-9]\d{7,14}\z/
@@ -21,7 +21,7 @@ class PhoneNumber
 
   def valid? = E164.match?(to_s)
 
-  # Versão legível: +351 912 345 678
+  # Readable version: +351 912 345 678
   def display
     value = to_s
     return value unless value.start_with?("+#{DEFAULT_COUNTRY_CODE}") && value.length == 13

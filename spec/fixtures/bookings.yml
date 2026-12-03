@@ -1,39 +1,39 @@
-# Uma marcação por estado fixo, todas na quarta-feira 2 de dezembro de 2026
-# (Lisboa = UTC em dezembro). O "agora" dos specs é terça 1/12 às 09:00 (spec/support/clock.rb).
-confirmada:
+# One booking per fixed state, all on Wednesday 2 December 2026
+# (Lisbon = UTC in December). Specs' "now" is Tuesday 1/12 at 09:00 (spec/support/clock.rb).
+confirmed:
   client: joana
   user: cintia
-  service: corte
+  service: haircut
   starts_at: 2026-12-02 10:00:00
   ends_at: 2026-12-02 10:30:00
   status: confirmed
   source: online
   price_cents: 1400
   confirmed_at: 2026-11-28 12:00:00
-  token: confirmadaToken000000001
+  token: confirmedToken0000000001
 
-# Reserva temporária do Rui que expira às 09:05 do "agora".
-pendente:
+# Rui's temporary hold, expiring at 09:05 of "now".
+pending:
   client: joana
-  user: colaborador
-  service: corte
+  user: rui
+  service: haircut
   starts_at: 2026-12-02 11:00:00
   ends_at: 2026-12-02 11:30:00
   status: pending
   source: online
   price_cents: 1400
   hold_expires_at: 2026-12-01 09:05:00
-  token: pendenteToken00000000001
+  token: pendingToken000000000001
 
-# Cancelada à mesma hora da confirmada: não ocupa a agenda.
-cancelada:
+# Cancelled at the same time as the confirmed one: does not take up the agenda.
+cancelled:
   client: joana
   user: cintia
-  service: corte
+  service: haircut
   starts_at: 2026-12-02 10:00:00
   ends_at: 2026-12-02 10:30:00
   status: cancelled
   source: online
   price_cents: 1400
   cancelled_at: 2026-11-29 12:00:00
-  token: canceladaToken0000000001
+  token: cancelledToken0000000001

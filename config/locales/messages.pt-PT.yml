@@ -1,5 +1,5 @@
 pt-PT:
-  # ---------- Erros devolvidos pelos casos de uso (app/services) ----------
+  # ---------- Errors returned by the use cases (app/services) ----------
   commands:
     bookings:
       reserve:
@@ -19,7 +19,7 @@ pt-PT:
         no_codes: "O código expirou ou excedeu as tentativas. Pede um novo código."
         wrong_code: "Código incorreto. Verifica e tenta novamente."
 
-  # ---------- SMS (até 160 caracteres para caber numa só mensagem) ----------
+  # ---------- SMS (up to 160 characters to fit in a single message) ----------
   messaging:
     sms:
       verification_code: "%{business}: o teu código é %{code}. Válido durante %{minutes} minutos."
@@ -27,7 +27,7 @@ pt-PT:
       cancelled: "%{business}: a tua marcação de %{when} foi cancelada."
       reminder: "%{business}: lembrete da tua marcação amanhã às %{time}. Gerir: %{url}"
 
-  # ---------- Eventos de calendário ----------
+  # ---------- Calendar events ----------
   calendars:
     event:
       summary: "%{service} · %{client}"
@@ -66,7 +66,7 @@ pt-PT:
       body_html: "Foste adicionado(a) à equipa da <strong>%{business}</strong>. Define a tua palavra-passe para entrares na agenda (link válido durante 48 horas)."
       cta: "Definir palavra-passe"
 
-  # ---------- Avisos (flash) das partes públicas ----------
+  # ---------- Flash notices for the public pages ----------
   widget:
     rate_limited: "Demasiados pedidos. Tenta dentro de alguns minutos."
     too_many_attempts: "Demasiadas tentativas. Tenta mais tarde."

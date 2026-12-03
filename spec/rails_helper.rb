@@ -1,12 +1,12 @@
 require "spec_helper"
 
-# No Docker o ambiente é "development": forçamos "test" para as fixtures nunca
-# tocarem na base de dados de desenvolvimento (carregá-las apaga as tabelas).
+# In Docker the environment is "development": force "test" so fixtures never
+# touch the development database (loading them wipes the tables).
 ENV["RAILS_ENV"] = "test"
 ENV["SMS_PROVIDER"] = "test"
 
 require_relative "../config/environment"
-abort("Os specs só correm em RAILS_ENV=test.") unless Rails.env.test?
+abort("Specs only run with RAILS_ENV=test.") unless Rails.env.test?
 require "rspec/rails"
 
 Rails.root.glob("spec/support/**/*.rb").sort.each { |file| require file }
@@ -18,7 +18,7 @@ rescue ActiveRecord::PendingMigrationError => error
 end
 
 RSpec.configure do |config|
-  # Mundo base (spec/fixtures): a barbearia, dois colaboradores, serviços e horários.
+  # Base world (spec/fixtures): the shop, two members, services and opening hours.
   config.fixture_paths = [ Rails.root.join("spec/fixtures") ]
   config.global_fixtures = :all
   config.use_transactional_fixtures = true
@@ -26,12 +26,12 @@ RSpec.configure do |config|
   config.infer_spec_type_from_file_location!
   config.filter_rails_from_backtrace!
 
-  # Os specs de serviços (spec/services) usam as mesmas ajudas que os de modelos e jobs.
+  # Service specs (spec/services) use the same helpers as model and job specs.
   config.define_derived_metadata(file_path: %r{/spec/services/}) { |metadata| metadata[:type] ||= :service }
   config.include RSpec::Rails::RailsExampleGroup, type: :service
   config.include ActiveJob::TestHelper, type: :service
   config.include ActiveJob::TestHelper, type: :job
 
-  # Business.current fica guardado em Current: limpar entre exemplos.
+  # Business.current is cached in Current: reset it between examples.
   config.before { Current.reset }
 end

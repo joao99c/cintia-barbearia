@@ -1,5 +1,5 @@
-# Caso de uso: mudar o estado de uma marcação (confirmar, concluir, falta, cancelar)
-# e avisar quem precisa de saber (Observer: BookingEvents).
+# Use case: change a booking's status (confirm, complete, no-show, cancel)
+# and notify whoever needs to know (Observer: BookingEvents).
 module Bookings
   class Transition < ApplicationCommand
     EVENTS = {

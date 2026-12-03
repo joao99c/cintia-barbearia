@@ -1,5 +1,5 @@
-# Fachada (Facade) para todas as mensagens enviadas ao cliente sobre uma marcação.
-# Decide o canal (SMS / email) e delega:
+# Facade for every message sent to the client about a booking.
+# Picks the channel (SMS / email) and delegates:
 #   - SMS  -> Messaging::SmsProviders (Strategy + Factory)
 #   - Email -> BookingMailer
 module Messaging

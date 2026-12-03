@@ -1,9 +1,9 @@
-# SMS de teste: em vez de enviar, Messaging::SmsProviders::Test guarda cada mensagem
-# em `deliveries` (ver ENV["SMS_PROVIDER"] em rails_helper).
+# Test SMS: instead of sending, Messaging::SmsProviders::Test keeps each message
+# in `deliveries` (see ENV["SMS_PROVIDER"] in rails_helper).
 module SmsHelpers
   def sent_sms = Messaging::SmsProviders::Test.deliveries
 
-  # Código de 6 dígitos do último SMS enviado.
+  # 6-digit code from the last SMS sent.
   def last_sms_code = sent_sms.last&.fetch(:body)&.[](/\b(\d{6})\b/, 1)
 end
 

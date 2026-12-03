@@ -5,7 +5,7 @@ class ServiceCategory < ApplicationRecord
 
   scope :ordered, -> { order(:position, :name) }
 
-  # Categorias com pelo menos um serviço visível, com os serviços já carregados.
+  # Categories with at least one visible service, with services preloaded.
   def self.for_menu
     ordered.includes(:services).select { |category| category.services.any?(&:active) }
   end

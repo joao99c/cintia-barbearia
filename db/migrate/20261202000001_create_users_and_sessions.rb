@@ -1,6 +1,6 @@
 class CreateUsersAndSessions < ActiveRecord::Migration[8.0]
   def change
-    # Cada colaborador da barbearia é também um utilizador do backoffice.
+    # Each shop team member is also a backoffice user.
     create_table :users do |t|
       t.string :name, null: false
       t.string :email_address, null: false
@@ -8,7 +8,7 @@ class CreateUsersAndSessions < ActiveRecord::Migration[8.0]
       t.string :role, null: false, default: "barber"
       t.string :phone
       t.text :bio
-      t.string :photo_path # imagem em app/assets/images (protótipo; depois Active Storage)
+      t.string :photo_path # image in app/assets/images (prototype; Active Storage later)
       t.string :color, null: false, default: "#0a0a0a"
       t.boolean :bookable, null: false, default: true
       t.boolean :active, null: false, default: true

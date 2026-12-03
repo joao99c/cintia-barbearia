@@ -1,10 +1,10 @@
-# Junta a base de dados ao Calculator: horários livres de um serviço num dia,
-# para um colaborador específico ou para "qualquer colaborador".
+# Connects the database to Calculator: free times for a service on a day,
+# for a specific member or for "anyone".
 module Availability
   class Query
     Slot = Struct.new(:starts_at, :user)
 
-    # staff: equipa já carregada pelo chamador (evita repetir a query).
+    # staff: team already loaded by the caller (avoids repeating the query).
     def initialize(service:, date:, user: nil, staff: nil, business: Business.current, now: Time.current, except_booking: nil)
       @service = service
       @date = date
@@ -15,8 +15,8 @@ module Availability
       @except_booking = except_booking
     end
 
-    # Lista de Slot ordenada. Com "qualquer colaborador", cada hora aparece uma vez
-    # e é atribuída a quem tiver menos marcações nesse dia (distribui o trabalho).
+    # Sorted list of Slot. With "anyone", each time appears once
+    # and goes to whoever has fewer bookings that day (spreads the work).
     def slots
       return [] unless bookable_date?
 

@@ -1,10 +1,10 @@
 module Website
   class ExperienceComponent < ApplicationComponent
     erb_template <<~'ERB'
-      <section id="experiencia" class="bg-stone px-[max(5vw,18px)] py-16 sm:py-24">
+      <section id="experience" class="bg-stone px-[max(5vw,18px)] py-16 sm:py-24">
         <div class="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-20">
           <div class="overflow-hidden rounded-card">
-            <%= helpers.responsive_image_tag "website/cliente-degrade", alt: t(".image_alt"), loading: "lazy",
+            <%= helpers.responsive_image_tag "website/client-fade", alt: t(".image_alt"), loading: "lazy",
                   sizes: "(min-width: 1024px) 50vw, 100vw",
                   class: "aspect-[4/5] w-full object-cover object-[center_55%]" %>
           </div>

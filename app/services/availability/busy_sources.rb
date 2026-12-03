@@ -1,8 +1,8 @@
-# Fontes de "tempo ocupado" para um colaborador num intervalo.
+# Sources of "busy time" for a member over a range.
 #
-# Padrão Composite (GoF): cada fonte responde a #intervals(range) e a Composite
-# junta várias numa só, por isso o cálculo não sabe de onde vem a ocupação
-# (marcações, férias, Google Calendar...). Acrescentar uma nova fonte = nova classe.
+# Composite pattern (GoF): each source responds to #intervals(range) and Composite
+# merges several into one, so the calculation doesn't know where busy time comes from
+# (bookings, vacations, Google Calendar...). Adding a new source = a new class.
 module Availability
   module BusySources
     class Bookings

@@ -1,5 +1,5 @@
-# Value object: um intervalo de tempo [starts_at, ends_at[.
-# Ruby puro (sem Rails) para poder ser testado isoladamente.
+# Value object: a time range [starts_at, ends_at[.
+# Plain Ruby (no Rails) so it can be tested in isolation.
 module Availability
   Interval = Struct.new(:starts_at, :ends_at) do
     def overlaps?(other, padding: 0)

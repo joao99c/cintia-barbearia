@@ -1,4 +1,4 @@
-# Horário semanal de um colaborador (até dois intervalos por dia, para a pausa de almoço).
+# A member's weekly schedule (up to two ranges per day, for a lunch break).
 module Admin
   class SchedulesController < BaseController
     before_action :set_member

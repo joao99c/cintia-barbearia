@@ -1,4 +1,4 @@
-# Férias, doença, folgas pontuais ou encerramento da barbearia (user = nil).
+# Vacation, sick leave, a one-off day off, or a whole-shop closure (user = nil).
 class TimeOff < ApplicationRecord
   KINDS = %w[vacation sick personal closure].freeze
 

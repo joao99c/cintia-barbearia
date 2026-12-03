@@ -1,6 +1,6 @@
 pt-PT:
   widget:
-    # ---------- Passos (views) ----------
+    # ---------- Steps (views) ----------
     bookings:
       new:
         title: "Que serviço queres marcar?"
@@ -50,7 +50,7 @@ pt-PT:
           other: "Faltam menos de %{count} horas: para desmarcar, contacta a barbearia pelo %{phone}."
         new_booking: "Fazer nova marcação"
 
-    # ---------- Componentes ----------
+    # ---------- Components ----------
     modal_component:
       title: "Fazer marcação"
       close: "Fechar"

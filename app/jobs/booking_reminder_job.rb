@@ -1,8 +1,8 @@
-# Lembretes da véspera. Para correr todos os dias (ex.: 18:00) com Solid Queue
-# (config/recurring.yml) ou um cron: bin/rails runner "BookingReminderJob.perform_now"
+# Day-before reminders. Run daily (e.g. 18:00) with Solid Queue
+# (config/recurring.yml) or a cron: bin/rails runner "BookingReminderJob.perform_now"
 #
-# Pode correr várias vezes sem enviar SMS repetidos: cada marcação é "reservada"
-# com um update condicional e só quem o faz primeiro envia o lembrete.
+# Can run several times without repeating SMS: each booking is "claimed"
+# with a conditional update and only whoever claims it first sends the reminder.
 class BookingReminderJob < ApplicationJob
   queue_as :default
 

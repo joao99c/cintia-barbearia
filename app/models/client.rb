@@ -1,4 +1,4 @@
-# Cliente final. Não tem login: identifica-se pelo telemóvel, confirmado por código.
+# End client. No login: identified by phone number, confirmed by code.
 class Client < ApplicationRecord
   has_many :bookings, dependent: :restrict_with_error
 

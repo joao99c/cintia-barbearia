@@ -2,7 +2,7 @@
 require "rubygems"
 require "bundler/setup"
 
-# Configuração explícita: mais rápido e sem confusões com outros .rubocop.yml.
+# Explicit config: faster, and no mix-ups with other .rubocop.yml files.
 ARGV.unshift("--config", File.expand_path("../.rubocop.yml", __dir__))
 
 load Gem.bin_path("rubocop", "rubocop")

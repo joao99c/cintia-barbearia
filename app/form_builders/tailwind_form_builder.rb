@@ -1,5 +1,5 @@
-# Form builder da aplicação: cada campo sai já com etiqueta, estilo e erros,
-# através do Ui::FieldComponent. Muda-se o aspeto de TODOS os formulários aqui.
+# The app's form builder: every field comes with label, style and errors,
+# through Ui::FieldComponent. The look of ALL forms is changed here.
 class TailwindFormBuilder < ActionView::Helpers::FormBuilder
   TEXT_FIELDS = %i[text_field email_field password_field telephone_field number_field date_field
                    time_field datetime_local_field search_field url_field].freeze
@@ -26,7 +26,7 @@ class TailwindFormBuilder < ActionView::Helpers::FormBuilder
     end
   end
 
-  # Caixa de seleção com o texto ao lado (para booleanos).
+  # Checkbox with the text beside it (for booleans).
   def check_box(attribute, options = {}, checked_value = "1", unchecked_value = "0")
     label_text = options.delete(:label) || label_for(attribute)
     hint = options.delete(:hint)

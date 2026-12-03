@@ -1,8 +1,8 @@
-# Horário (derivado do horário da equipa) e contactos.
+# Opening hours (derived from the team's schedules) and contacts.
 module Website
   class VisitComponent < ApplicationComponent
     erb_template <<~'ERB'
-      <section id="visitar" class="px-[max(5vw,18px)] py-16 sm:py-24">
+      <section id="visit" class="px-[max(5vw,18px)] py-16 sm:py-24">
         <div class="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2">
           <div>
             <h2 class="text-[clamp(32px,4.2vw,50px)] leading-[1.05] font-extrabold tracking-tight"><%= t("opening_hours.title") %></h2>

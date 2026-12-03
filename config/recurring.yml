@@ -1,4 +1,4 @@
-# Tarefas recorrentes para quando o Solid Queue for ativado em produção (ver README).
+# Recurring tasks for when Solid Queue is enabled in production (see README).
 production:
   lembretes_da_vespera:
     class: BookingReminderJob

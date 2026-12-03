@@ -1,4 +1,4 @@
-# Uma marcação numa lista: hora, cliente, serviço, colaborador, estado e ações rápidas.
+# A booking in a list: time, client, service, member, status and quick actions.
 module Admin
   class BookingRowComponent < ApplicationComponent
     QUICK_ACTIONS = %w[confirmed completed no_show].freeze

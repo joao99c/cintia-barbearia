@@ -12,7 +12,7 @@ module Admin
 
     def show; end
 
-    # Marcação feita pela barbearia (telefone, ao balcão): fica logo confirmada.
+    # Booking made by the shop (phone, walk-in): confirmed at once.
     def new
       @services = Service.active.ordered.includes(:service_category)
       @service = Service.find_by(id: params[:service_id]) || @services.first

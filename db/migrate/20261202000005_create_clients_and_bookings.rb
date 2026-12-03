@@ -34,8 +34,8 @@ class CreateClientsAndBookings < ActiveRecord::Migration[8.0]
     add_index :bookings, %i[user_id starts_at]
     add_index :bookings, %i[status starts_at]
 
-    # Garantia na própria base de dados: o mesmo colaborador nunca tem duas
-    # marcações ativas sobrepostas, mesmo com pedidos simultâneos.
+    # Guaranteed by the database itself: the same member never has two
+    # overlapping active bookings, even with simultaneous requests.
     add_exclusion_constraint :bookings,
       "user_id WITH =, tsrange(starts_at, ends_at) WITH &&",
       using: :gist,

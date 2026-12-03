@@ -1,6 +1,6 @@
-# Contexto do pedido (ou do job) atual. O Rails limpa-o no fim de cada um.
+# Context for the current request (or job). Rails resets it after each one.
 class Current < ActiveSupport::CurrentAttributes
   attribute :session
-  attribute :business # memória de Business.current
+  attribute :business # memoizes Business.current
   delegate :user, to: :session, allow_nil: true
 end

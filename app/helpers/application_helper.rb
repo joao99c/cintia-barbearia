@@ -12,10 +12,10 @@ module ApplicationHelper
 
   def time_label(time) = l(time.in_time_zone(business.zone), format: :hour)
 
-  # 2 -> "Terça-feira"
+  # 2 -> the localized weekday name (Tuesday)
   def weekday_name(wday) = t("date.day_names")[wday].upcase_first
 
-  # "Hoje", "Amanhã" ou "Sábado, 12 de dezembro"
+  # "Today", "Tomorrow" or "Saturday, 12 December" (localized)
   def day_label(date)
     case (date - business.today).to_i
     when 0 then t("relative_days.today")
@@ -24,13 +24,13 @@ module ApplicationHelper
     end
   end
 
-  # "Cíntia Silva Barbearia" -> "CÍNTIA SILVA"
-  # Usado no site, no login e na gestão.
+  # "Cíntia Silva Barbearia" -> "CÍNTIA SILVA" (drops the word for "barbershop")
+  # Used on the website, the sign-in page and the backoffice.
   def business_wordmark = business.name.sub(/\s*barbearia\s*/i, " ").strip.upcase
 
-  # Fotografia responsiva: "website/navalha" (ou "website/navalha.jpg") usa as versões
-  # website/navalha-{480,800,1100}.webp, já em preto e branco. Sem essas versões, cai
-  # para um image_tag normal (ex.: uma fotografia nova ainda não convertida).
+  # Responsive photo: "website/razor" (or "website/razor.jpg") uses the
+  # website/razor-{480,800,1100}.webp versions, already black and white. Without them it falls
+  # back to a plain image_tag (e.g. a new photo not yet converted).
   RESPONSIVE_WIDTHS = [ 480, 800, 1100 ].freeze
 
   def responsive_image_tag(path, sizes:, **options)

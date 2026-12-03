@@ -1,28 +1,28 @@
-# Nomes distintos de propósito: os specs E2E clicam pelo nome.
-corte:
-  service_category: cabelo
+# Four services with known durations. Names and descriptions are shop content (Portuguese).
+haircut:
+  service_category: hair
   name: Corte
   description: Corte à tesoura e máquina.
   duration_minutes: 30
   price_cents: 1400
   position: 0
 
-riscos:
-  service_category: cabelo
+hair_designs:
+  service_category: hair
   name: Riscos e desenhos
   duration_minutes: 45
   price_cents: 1500
   position: 1
 
-barba:
-  service_category: barba
+beard:
+  service_category: beard
   name: Barba
   duration_minutes: 20
   price_cents: 800
   position: 0
 
-barba_premium:
-  service_category: barba
+hot_towel_shave:
+  service_category: beard
   name: Toalha quente e navalha
   duration_minutes: 30
   price_cents: 1000

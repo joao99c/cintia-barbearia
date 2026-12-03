@@ -1,6 +1,6 @@
-# Base do widget público de marcação (sem login).
-# Todas as respostas vivem dentro de <turbo-frame id="booking">, por isso o mesmo
-# fluxo funciona embutido no website (janela/modal) ou numa página própria (/marcar).
+# Base for the public booking widget (no login).
+# Every response lives inside <turbo-frame id="booking">, so the same
+# flow works embedded in the website (dialog) or on its own page (/book).
 module Widget
   class BaseController < ApplicationController
     allow_unauthenticated_access

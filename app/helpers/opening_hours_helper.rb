@@ -1,4 +1,4 @@
-# Textos do horário de abertura: "Terça a sábado", "Domingo e segunda", "9h às 21h", "Fechado".
+# Opening hours texts (localized): day ranges, "Sunday and Monday", "9h to 21h", "Closed".
 module OpeningHoursHelper
   def opening_days_label(group)
     names = group.wdays.map { |wday| t("opening_hours.day_names")[wday] }

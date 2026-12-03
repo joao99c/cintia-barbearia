@@ -1,5 +1,5 @@
-# Padrão Null Object (GoF): colaborador sem Google Calendar ligado.
-# Responde à mesma interface do GoogleGateway, sem fazer nada.
+# Null Object pattern (GoF): a member without Google Calendar connected.
+# Responds to the same interface as GoogleGateway, doing nothing.
 module Calendars
   class NullGateway
     def busy_intervals(_range) = []

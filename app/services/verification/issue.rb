@@ -1,5 +1,5 @@
-# Caso de uso: gerar e enviar o código de confirmação de uma marcação online.
-# O mesmo código é enviado por SMS e/ou email, conforme as definições da barbearia.
+# Use case: generate and send the confirmation code for an online booking.
+# The same code goes by SMS and/or email, depending on the shop's settings.
 module Verification
   class Issue < ApplicationCommand
     MAX_PER_HOUR = 5
@@ -24,7 +24,7 @@ module Verification
       end
       success(destinations.map(&:first))
     rescue Messaging::SmsProviders::DeliveryError => error
-      Rails.logger.error("[Verification] envio falhou: #{error.message}")
+      Rails.logger.error("[Verification] delivery failed: #{error.message}")
       failure(I18n.t("commands.verification.issue.delivery_failed"))
     end
 
@@ -32,7 +32,7 @@ module Verification
 
     def channels
       list = @business.channels_for_verification
-      # Se a barbearia pede email mas o cliente não o deu, usa o SMS.
+      # If the shop asks for email but the client gave none, fall back to SMS.
       list = [ "sms" ] if list == [ "email" ] && @booking.client.email.blank?
       list
     end

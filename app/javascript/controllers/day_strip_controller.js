@@ -1,6 +1,6 @@
 import { Controller } from "@hotwired/stimulus"
 
-// Faixa de dias do widget: mantém o dia escolhido visível.
+// The widget's day strip: keeps the chosen day in view.
 export default class extends Controller {
   static targets = ["selected"]
 

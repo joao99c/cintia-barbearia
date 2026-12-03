@@ -1,6 +1,6 @@
 import { Controller } from "@hotwired/stimulus"
 
-// Horário semanal: desativa as horas dos dias de folga.
+// Weekly schedule: disables the times on days off.
 export default class extends Controller {
   static targets = ["toggle", "fields"]
 

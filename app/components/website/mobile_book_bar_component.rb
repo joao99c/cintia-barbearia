@@ -1,4 +1,4 @@
-# Botão de marcação fixo no fundo do ecrã, só no telemóvel.
+# Booking button fixed to the bottom of the screen, phones only.
 module Website
   class MobileBookBarComponent < ApplicationComponent
     def call

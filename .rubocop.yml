@@ -1,4 +1,4 @@
-# Estilo do Rails (omakase): https://github.com/rails/rubocop-rails-omakase
+# Rails style (omakase): https://github.com/rails/rubocop-rails-omakase
 inherit_gem: { rubocop-rails-omakase: rubocop.yml }
 
 AllCops:

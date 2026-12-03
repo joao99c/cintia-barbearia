@@ -1,5 +1,5 @@
-# Base dos comandos de domínio (padrão Command, GoF): cada caso de uso é um objeto
-# com uma única responsabilidade e um único ponto de entrada, .call.
+# Base for domain commands (Command pattern, GoF): each use case is an object
+# with a single responsibility and a single entry point, .call.
 class ApplicationCommand
   def self.call(...) = new(...).call
 

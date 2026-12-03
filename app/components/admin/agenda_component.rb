@@ -1,4 +1,4 @@
-# Agenda de um dia: uma coluna por colaborador no computador, empilhadas no telemóvel.
+# One day's agenda: a column per member on desktop, stacked on phones.
 module Admin
   class AgendaComponent < ApplicationComponent
     erb_template <<~'ERB'

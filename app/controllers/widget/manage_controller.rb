@@ -1,4 +1,4 @@
-# Página da marcação para o cliente: ver, adicionar ao calendário, cancelar.
+# The client's booking page: view, add to calendar, cancel.
 module Widget
   class ManageController < BaseController
     before_action :find_booking!

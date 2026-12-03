@@ -1,7 +1,7 @@
 class CreateSchedules < ActiveRecord::Migration[8.0]
   def change
-    # Horário semanal de cada colaborador. Vários intervalos por dia permitem pausas
-    # (ex.: 09:00–13:00 e 14:00–21:00). Minutos desde a meia-noite, na hora de Lisboa.
+    # Each member's weekly schedule. Several ranges per day allow breaks
+    # (e.g. 09:00–13:00 and 14:00–21:00). Minutes since midnight, Lisbon time.
     create_table :working_hours do |t|
       t.references :user, null: false, foreign_key: true
       t.integer :wday, null: false
@@ -13,7 +13,7 @@ class CreateSchedules < ActiveRecord::Migration[8.0]
     add_check_constraint :working_hours, "wday BETWEEN 0 AND 6", name: "working_hours_wday"
     add_check_constraint :working_hours, "ends_minute > starts_minute", name: "working_hours_order"
 
-    # Férias, folgas, doença e encerramentos. user_id vazio = toda a barbearia.
+    # Vacations, days off, sick leave and closures. Empty user_id = the whole shop.
     create_table :time_offs do |t|
       t.references :user, foreign_key: true
       t.datetime :starts_at, null: false

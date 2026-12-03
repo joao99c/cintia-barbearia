@@ -1,5 +1,5 @@
-# Terça (2) a sábado (6), das 9h às 21h, para os dois colaboradores.
-<% %w[cintia colaborador].each do |user| %><% (2..6).each do |wday| %>
+# Tuesday (2) to Saturday (6), 9:00 to 21:00, for both members.
+<% %w[cintia rui].each do |user| %><% (2..6).each do |wday| %>
 <%= user %>_<%= wday %>:
   user: <%= user %>
   wday: <%= wday %>

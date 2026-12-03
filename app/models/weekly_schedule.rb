@@ -1,5 +1,5 @@
-# Form object do horário semanal: traduz o formulário (7 dias × 2 intervalos)
-# para registos WorkingHour e vice-versa.
+# Form object for the weekly schedule: maps the form (7 days × 2 ranges)
+# to WorkingHour records and back.
 class WeeklySchedule
   include ActiveModel::Model
 
