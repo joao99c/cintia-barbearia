@@ -71,14 +71,14 @@ A estratégia está em `docs/testes.md`.
   - serviços: `availability`, `reserve`, `transition`, `verification`;
   - job: lembretes;
   - pedidos: o widget;
-  - E2E: marcação no telemóvel com um código errado e depois o certo.
-- Estado (3/12/2026): 75 exemplos verdes, incluindo o E2E no Chromium, localmente e nos quatro trabalhos do CI. Cobertura de linhas: cerca de 62%.
+  - E2E: marcação no telemóvel com um código errado e depois o certo; o cliente cancela pelo link (e não pode a menos de 24 h); o barbeiro conclui uma marcação na agenda; a gestão marca ao balcão para outro colaborador.
+  - Login nos E2E: `sign_in_as users(:cintia)` (`spec/support/system_helpers.rb`).
+- Estado (3/12/2026): 79 exemplos verdes, incluindo o E2E no Chromium, localmente e nos quatro trabalhos do CI. Cobertura de linhas: cerca de 73%.
 
 ## Estado e próximos passos
 
 1. Feito: imagem com o Chromium, `bin/checks` verde, CI verde no GitHub Actions (commit f74fd4a).
 2. Testes em falta, segundo `docs/testes.md`:
-   - E2E: o cliente cancela; o barbeiro marca como concluída; marcação ao balcão;
    - specs de componentes, mailers e permissões do backoffice;
    - adaptadores (Twilio, Google) com WebMock.
 3. Antes de abrir ao público:
