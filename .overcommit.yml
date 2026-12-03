@@ -25,28 +25,30 @@ PreCommit:
       - "bin/*"
 
 PrePush:
+  # Git passes the remote's name and URL to pre-push hooks, and overcommit appends them
+  # to each command. `sh -c` ignores them (they become $0 and $1).
   ALL:
     required_executable: docker
 
   StyleRuboCop:
     enabled: true
     description: "Style (RuboCop)"
-    command: ["docker", "compose", "exec", "-T", "web", "bin/rubocop"]
+    command: ["docker", "compose", "exec", "-T", "web", "sh", "-c", "bin/rubocop"]
 
   SecurityBrakeman:
     enabled: true
     description: "Security (Brakeman)"
-    command: ["docker", "compose", "exec", "-T", "web", "bin/brakeman", "--quiet", "--no-pager", "--no-summary"]
+    command: ["docker", "compose", "exec", "-T", "web", "sh", "-c", "bin/brakeman --quiet --no-pager --no-summary"]
 
   SecurityImportmap:
     enabled: true
     description: "Security (importmap audit)"
-    command: ["docker", "compose", "exec", "-T", "web", "bin/importmap", "audit"]
+    command: ["docker", "compose", "exec", "-T", "web", "sh", "-c", "bin/importmap audit"]
 
   Translations:
     enabled: true
     description: "Translations (i18n-tasks missing)"
-    command: ["docker", "compose", "exec", "-T", "web", "bundle", "exec", "i18n-tasks", "missing"]
+    command: ["docker", "compose", "exec", "-T", "web", "sh", "-c", "bundle exec i18n-tasks missing"]
 
   # Every spec, E2E included, plus the 90% line coverage guard (spec/spec_helper.rb).
   # Runs alone so the browser specs don't compete for CPU with the other checks.
