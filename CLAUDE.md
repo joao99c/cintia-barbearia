@@ -72,23 +72,16 @@ A estratégia está em `docs/testes.md`.
   - job: lembretes;
   - pedidos: o widget;
   - E2E: marcação no telemóvel com um código errado e depois o certo.
-- **⚠️ Os specs ainda nunca correram.** Foram escritos sem conseguir executá-los. É de esperar algumas falhas na primeira execução, por exemplo:
-  - o limite de queries;
-  - seletores do E2E;
-  - o Cuprite/Chromium dentro do Docker (a imagem tem de ser reconstruída para incluir o Chromium);
-  - matchers de email ou jobs.
-  Corrigir os specs (ou o código, se o spec apanhar um bug real) até ficar tudo verde.
+- Estado (3/12/2026): 75 exemplos verdes, incluindo o E2E no Chromium, localmente e nos quatro trabalhos do CI. Cobertura de linhas: cerca de 62%.
 
 ## Estado e próximos passos
 
-1. `docker compose up -d --build` (imagem nova com o Chromium; o `bundle install` atualiza o `Gemfile.lock`).
-2. Correr `bin/checks` dentro do contentor e pôr tudo verde. Fazer commit do `Gemfile.lock` e das correções, depois push, e confirmar os três trabalhos do CI no GitHub Actions. O Brakeman tem um falso positivo ignorado em `config/brakeman.ignore`; o primeiro CI confirma que está bem.
-3. Os commits locais mais recentes (testes RSpec, controlo do Docker, este ficheiro) podem ainda não estar no GitHub.
-4. Testes em falta, segundo `docs/testes.md`:
+1. Feito: imagem com o Chromium, `bin/checks` verde, CI verde no GitHub Actions (commit f74fd4a).
+2. Testes em falta, segundo `docs/testes.md`:
    - E2E: o cliente cancela; o barbeiro marca como concluída; marcação ao balcão;
    - specs de componentes, mailers e permissões do backoffice;
    - adaptadores (Twilio, Google) com WebMock.
-5. Antes de abrir ao público:
+3. Antes de abrir ao público:
    - fornecedor de SMS real;
    - Google OAuth em produção;
    - textos legais: RGPD, política de privacidade, livro de reclamações (o João trabalha a recibos verdes, sem empresa constituída);
