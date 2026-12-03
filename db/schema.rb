@@ -26,13 +26,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_000007) do
     t.integer "price_cents", default: 0, null: false
     t.string "token", null: false
     t.datetime "hold_expires_at"
-    t.datetime "reminder_sent_at"
     t.datetime "confirmed_at"
     t.datetime "cancelled_at"
     t.text "notes"
     t.string "calendar_event_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.datetime "reminder_sent_at"
     t.index ["client_id"], name: "index_bookings_on_client_id"
     t.index ["service_id"], name: "index_bookings_on_service_id"
     t.index ["status", "starts_at"], name: "index_bookings_on_status_and_starts_at"
