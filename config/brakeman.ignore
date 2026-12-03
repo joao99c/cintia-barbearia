@@ -1,0 +1,28 @@
+{
+  "ignored_warnings": [
+    {
+      "warning_type": "Mass Assignment",
+      "warning_code": 105,
+      "fingerprint": "bb6e2b2d9e4ae27e22a64d8cd420c3b55da33cb5e138b500787acc6565a46dcb",
+      "check_name": "PermitAttributes",
+      "message": "Potentially dangerous key allowed for mass assignment",
+      "file": "app/controllers/admin/team_members_controller.rb",
+      "line": 55,
+      "link": "https://brakemanscanner.org/docs/warning_types/mass_assignment/",
+      "code": "params.require(:user).permit(:name, :email_address, :phone, :bio, :color, :bookable, :position, :role, :active)",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Admin::TeamMembersController",
+        "method": "member_params"
+      },
+      "user_input": ":role",
+      "confidence": "Medium",
+      "cwe_id": [
+        915
+      ],
+      "note": "Falso positivo: :role e :active só são permitidos quando current_user.owner? (ver member_params). Um barbeiro não consegue mudar o seu papel nem desativar contas."
+    }
+  ],
+  "brakeman_version": "8.1.1"
+}
