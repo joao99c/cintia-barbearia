@@ -30,7 +30,7 @@ jobs:
       - run: bin/importmap audit
 
   test:
-    name: Testes e traduções
+    name: Specs e traduções
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -47,6 +47,37 @@ jobs:
       - uses: ruby/setup-ruby@v1
         with:
           bundler-cache: true
-      - run: bin/rails db:prepare
-      - run: bin/rails test
+      - run: bin/rails db:prepare tailwindcss:build # as páginas pedem o CSS compilado
+      - run: bundle exec rspec --exclude-pattern "spec/system/**/*_spec.rb"
       - run: bundle exec i18n-tasks missing
+
+  e2e:
+    name: E2E (Capybara + Chrome)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: [ "5432:5432" ]
+        options: --health-cmd "pg_isready -U postgres" --health-interval 3s --health-timeout 3s --health-retries 20
+    env:
+      RAILS_ENV: test
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432
+      COVERAGE: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+      - run: bin/rails db:prepare tailwindcss:build
+      - run: bundle exec rspec spec/system
+      - name: Capturas de ecrã das falhas
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capturas-e2e
+          path: |
+            tmp/capybara
+            tmp/screenshots
+          if-no-files-found: ignore

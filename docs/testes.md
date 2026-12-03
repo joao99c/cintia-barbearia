@@ -75,4 +75,4 @@ docker compose exec web bin/checks                              # o mesmo que o 
 
 - Trabalho **Testes**: todos os specs exceto `spec/system`, mais `i18n-tasks missing`.
 - Trabalho **E2E**: `spec/system` com Chrome (acrescenta 1–2 minutos por push). Em caso de falha, guarda as capturas de ecrã de `tmp/capybara` como artefacto.
-- Os testes Minitest atuais (`test/`) passam para `spec/` e a pasta `test/` desaparece.
+- Os testes Minitest antigos (`test/`) passaram para `spec/`.

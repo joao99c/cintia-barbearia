@@ -1,0 +1,9 @@
+# O "Toalha quente e navalha" só a Cíntia faz.
+<% %w[corte riscos barba].each do |service| %><% %w[cintia colaborador].each do |user| %>
+<%= service %>_<%= user %>:
+  service: <%= service %>
+  user: <%= user %>
+<% end %><% end %>
+barba_premium_cintia:
+  service: barba_premium
+  user: cintia

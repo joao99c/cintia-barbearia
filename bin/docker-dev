@@ -17,6 +17,7 @@ bin/rails tailwindcss:build
 case "${RUN_CHECKS:-0}" in
   1) bin/checks || true ;;
   fix) bin/checks --fix || true ;;
+  watch) bin/checks-watch & ;; # corre specs a pedido (ver bin/checks-watch)
 esac
 
 rm -f tmp/pids/server.pid

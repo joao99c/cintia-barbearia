@@ -5,6 +5,7 @@
 # Porta e endereço público configuráveis num ficheiro .env (não vai para o git):
 #   APP_PORT=6001
 #   APP_URL=https://barbearia.o-seu-dominio.pt   # túnel Cloudflare: links dos SMS e emails
+#   RUN_CHECKS=0|1|fix|watch                      # verificações do CI no arranque (ver bin/checks-watch)
 services:
   db:
     image: postgres:17-alpine

@@ -1,0 +1,13 @@
+# A barbearia (empresa única). Regras iguais às dos seeds.
+barbearia:
+  name: Cíntia Silva Barbearia
+  phone: "+351 253 000 000"
+  time_zone: Lisbon
+  slot_interval_minutes: 15
+  min_notice_minutes: 60
+  max_days_ahead: 60
+  cancellation_notice_hours: 24
+  hold_minutes: 10
+  buffer_minutes: 0
+  require_verification: true
+  verification_channel: sms

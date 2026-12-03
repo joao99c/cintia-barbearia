@@ -1,0 +1,10 @@
+joana:
+  name: Joana Costa
+  phone: "+351912000001"
+  email: joana@example.com
+  phone_verified_at: 2026-11-20 10:00:00
+
+bloqueado:
+  name: Cliente Bloqueado
+  phone: "+351912000002"
+  blocked_at: 2026-11-25 10:00:00

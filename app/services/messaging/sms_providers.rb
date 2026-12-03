@@ -44,6 +44,18 @@ module Messaging
       end
     end
 
+    # Testes: guarda as mensagens numa lista em vez de as enviar
+    # (como ActionMailer::Base.deliveries). Ver spec/support/sms.rb.
+    class Test < Base
+      def self.deliveries = @deliveries ||= []
+
+      private
+
+      def transmit(to:, body:)
+        self.class.deliveries << { to: to, body: body }
+      end
+    end
+
     # Twilio Programmable Messaging (API REST, sem gem).
     class Twilio < Base
       private
@@ -60,6 +72,6 @@ module Messaging
       end
     end
 
-    PROVIDERS = { "log" => Log, "twilio" => Twilio }.freeze
+    PROVIDERS = { "log" => Log, "test" => Test, "twilio" => Twilio }.freeze
   end
 end

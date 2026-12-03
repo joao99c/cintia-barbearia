@@ -13,3 +13,6 @@
 
 # Vídeos e exports de apresentação
 *.mp4
+
+# Testes
+/coverage

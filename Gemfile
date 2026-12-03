@@ -32,6 +32,14 @@ group :development, :test do
   gem "brakeman", require: false              # segurança: bin/brakeman
   gem "rubocop-rails-omakase", require: false # estilo: bin/rubocop
   gem "i18n-tasks", "~> 1.0", require: false  # traduções: bundle exec i18n-tasks missing
+  gem "rspec-rails", "~> 8.0"                 # testes: bundle exec rspec (ver docs/testes.md)
+end
+
+group :test do
+  gem "capybara"                # E2E (spec/system)
+  gem "cuprite"                 # Chrome headless para o Capybara, sem chromedriver
+  gem "webmock"                 # nenhum pedido HTTP real nos testes
+  gem "simplecov", require: false
 end
 
 group :development do

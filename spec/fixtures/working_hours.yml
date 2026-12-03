@@ -1,0 +1,8 @@
+# Terça (2) a sábado (6), das 9h às 21h, para os dois colaboradores.
+<% %w[cintia colaborador].each do |user| %><% (2..6).each do |wday| %>
+<%= user %>_<%= wday %>:
+  user: <%= user %>
+  wday: <%= wday %>
+  starts_minute: 540
+  ends_minute: 1260
+<% end %><% end %>

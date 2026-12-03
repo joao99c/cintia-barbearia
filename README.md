@@ -38,15 +38,25 @@ Comandos úteis:
 ```bash
 docker compose exec web bin/rails db:seed      # repor dados iniciais (idempotente)
 docker compose exec web bin/rails console
-docker compose exec web bin/rails test
-docker compose exec web ruby -Itest test/services/availability/calculator_test.rb   # sem base de dados
+docker compose exec web bundle exec rspec
 ```
 
 O primeiro `bundle install` gera o `Gemfile.lock`. Faça commit dele.
 
+### Testes
+
+RSpec, fixtures e E2E com Capybara: estratégia completa em [`docs/testes.md`](docs/testes.md).
+
+```bash
+docker compose exec web bundle exec rspec              # tudo (o E2E usa o Chromium da imagem)
+docker compose exec web bundle exec rspec spec/system  # só E2E
+```
+
+Sem abrir um terminal no contentor: com `RUN_CHECKS=watch` no `.env`, `echo spec/services > tmp/run-checks` corre esses specs e escreve o resultado em `log/checks.log` (ver `bin/checks-watch`).
+
 ### Verificações e CI
 
-- `docker compose exec web bin/checks`: RuboCop, Brakeman, `importmap audit`, chaves i18n em falta e testes, os mesmos passos do GitHub Actions (`.github/workflows/ci.yml`). `bin/checks --fix` corrige primeiro o estilo.
+- `docker compose exec web bin/checks`: RuboCop, Brakeman, `importmap audit`, chaves i18n em falta e RSpec, os mesmos passos do GitHub Actions (`.github/workflows/ci.yml`). `bin/checks --fix` corrige primeiro o estilo.
 - Com `RUN_CHECKS=1` (ou `fix`) no `.env`, as verificações correm no arranque do Docker e o resultado fica no log.
 
 ### Desempenho
