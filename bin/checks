@@ -14,7 +14,8 @@ if [ "${1:-}" = "--fix" ]; then
 else
   step bin/rubocop
 fi
-step bin/brakeman --quiet --no-pager --no-summary
+# Relatório completo (com as "fingerprints" para config/brakeman.ignore) em tmp/brakeman.json.
+step bin/brakeman --quiet --no-pager --no-summary -o /dev/stdout -o tmp/brakeman.json
 step bin/importmap audit
 step bundle exec i18n-tasks missing
 step env RAILS_ENV=test bin/rails db:prepare

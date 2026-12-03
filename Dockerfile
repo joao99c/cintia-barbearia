@@ -3,7 +3,7 @@
 #   docker build -t barbearia .
 #   docker run -p 80:80 -e RAILS_MASTER_KEY=... -e DATABASE_URL=... barbearia
 
-ARG RUBY_VERSION=3.3.6
+ARG RUBY_VERSION=3.3.14
 FROM ruby:$RUBY_VERSION-slim AS base
 
 WORKDIR /rails
