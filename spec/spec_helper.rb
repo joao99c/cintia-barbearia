@@ -9,6 +9,9 @@ unless ENV["COVERAGE"] == "false"
   end
 end
 
+# Coverage guard: the full suite must cover at least this share of lines, or rspec fails.
+MINIMUM_LINE_COVERAGE = 90
+
 RSpec.configure do |config|
   config.expect_with :rspec do |expectations|
     expectations.include_chain_clauses_in_custom_matcher_descriptions = true
@@ -25,4 +28,16 @@ RSpec.configure do |config|
   config.default_formatter = "doc" if config.files_to_run.one?
   config.order = :random
   Kernel.srand config.seed
+
+  # The guard only applies to a full run (every spec file, no filters): a single folder
+  # or example covers less code on purpose.
+  config.before(:suite) do
+    next unless defined?(SimpleCov)
+
+    world = RSpec.world
+    every_file = config.files_to_run.size == Dir[File.join(__dir__, "**/*_spec.rb")].size
+    every_example = world.example_count(world.example_groups) ==
+                    world.example_groups.sum { |group| group.descendants.sum { |child| child.examples.size } }
+    SimpleCov.minimum_coverage(line: MINIMUM_LINE_COVERAGE) if every_file && every_example
+  end
 end

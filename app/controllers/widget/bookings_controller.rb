@@ -52,7 +52,7 @@ module Widget
 
       booking = result.value
       if booking.confirmed?
-        redirect_to manage_booking_path(booking.token, nova: 1)
+        redirect_to manage_booking_path(booking.token, booked: 1)
       else
         redirect_to widget_verification_path(booking.token)
       end

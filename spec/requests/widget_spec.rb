@@ -24,7 +24,7 @@ RSpec.describe "Booking widget" do
     expect(response).to redirect_to(widget_verification_path(booking.token))
 
     post widget_verification_path(booking.token), params: { code: last_sms_code }
-    expect(response).to redirect_to(manage_booking_path(booking.token, nova: 1))
+    expect(response).to redirect_to(manage_booking_path(booking.token, booked: 1))
     expect(booking.reload).to be_confirmed
   end
 

@@ -25,7 +25,7 @@ module Calendars
         .select { |interval| interval.starts_at < range.ends_at && interval.ends_at > range.starts_at }
     rescue Google::Apis::Error, Signet::AuthorizationError, Timeout::Error => error # timeouts arrive as Google::Apis::TransmissionError
       # If Google fails, the agenda keeps working with the app's own data.
-      Rails.logger.warn("[GoogleCalendar] freebusy falhou (#{@connection.user_id}): #{error.message}")
+      Rails.logger.warn("[GoogleCalendar] freebusy failed (#{@connection.user_id}): #{error.message}")
       []
     end
 
@@ -79,7 +79,7 @@ module Calendars
     end
 
     def build_event(booking)
-      zone = Business.current.time_zone
+      zone = Business.current.zone.tzinfo.name # IANA name (e.g. "Europe/Lisbon"), as Google expects
       Api::Event.new(
         summary: I18n.t("calendars.event.summary", service: booking.service.name, client: booking.client.first_name),
         description: I18n.t("calendars.event.description", token: booking.token, phone: booking.client.phone_display),

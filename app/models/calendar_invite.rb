@@ -7,7 +7,7 @@ class CalendarInvite
 
   def to_ics
     [
-      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//#{escape(@business.name)}//Marcacoes//PT", "METHOD:PUBLISH",
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//#{escape(@business.name)}//Bookings//PT", "METHOD:PUBLISH",
       "BEGIN:VEVENT",
       "UID:#{@booking.token}@barbershop",
       "DTSTAMP:#{utc(Time.current)}",

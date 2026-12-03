@@ -35,7 +35,7 @@ module Messaging
 
     private
 
-    # Textos em config/locales/messages.pt-PT.yml (messaging.sms.*).
+    # Texts in config/locales/messages.pt-PT.yml (messaging.sms.*).
     def sms(key, **values)
       body = I18n.t("messaging.sms.#{key}", business: @business.name, **values)
       SmsProviders.build.deliver(to: @booking.client.phone, body: body)

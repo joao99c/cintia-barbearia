@@ -51,7 +51,7 @@ Controllers are tested through request specs, not controller specs (current RSpe
 - **Query count:** a limit on the times page, so the optimization (18 → 11 queries) doesn't regress.
 - **Fixed bug = spec first:** reproduce the bug in a failing spec, then fix it. New features: specs first for the business logic.
 - **Everything in English:** descriptions, comments and file names, e.g. `it "does not allow booking the same time twice"`.
-- **Coverage:** SimpleCov report in `coverage/`. An indicator, not a gate: aim for over 90 % in `app/services` and `app/models`.
+- **Coverage guard:** a full `rspec` run fails if line coverage drops below 90 % (`MINIMUM_LINE_COVERAGE` in `spec/spec_helper.rb`). Runs of a single folder, file or example are not checked. Branch coverage is reported but not enforced. SimpleCov report in `coverage/`.
 
 ## Outside automated tests
 
@@ -76,3 +76,5 @@ docker compose exec web bin/checks                                              
 
 - **Specs and translations** job: every spec except `spec/system`, plus `i18n-tasks missing`.
 - **E2E** job: `spec/system` with Chrome (adds 1–2 minutes per push). On failure, it uploads the screenshots from `tmp/capybara` as an artifact.
+- Each CI job runs only part of the suite, so the coverage guard applies to `bin/checks` (and any full local run), not to CI.
+- The workflow is currently **disabled** on GitHub (`gh workflow enable ci.yml` to turn it back on).

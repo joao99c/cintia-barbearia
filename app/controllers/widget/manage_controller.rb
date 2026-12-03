@@ -4,7 +4,7 @@ module Widget
     before_action :find_booking!
 
     def show
-      @just_booked = params[:nova].present?
+      @just_booked = params[:booked].present?
     end
 
     def destroy

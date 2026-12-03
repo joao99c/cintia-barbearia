@@ -18,7 +18,7 @@ module BookingEvents
       subscriber.constantize.new.call(event, booking)
     rescue StandardError => error
       # A failing subscriber never blocks the booking.
-      Rails.logger.error("[BookingEvents] #{subscriber} falhou em #{event}: #{error.class}: #{error.message}")
+      Rails.logger.error("[BookingEvents] #{subscriber} failed on #{event}: #{error.class}: #{error.message}")
     end
   end
 end

@@ -13,7 +13,7 @@ module Widget
     def create
       result = Verification::Check.call(booking: @booking, code: params[:code])
       if result.success?
-        redirect_to manage_booking_path(@booking.token, nova: 1)
+        redirect_to manage_booking_path(@booking.token, booked: 1)
       else
         flash.now[:alert] = result.error
         render :new, status: :unprocessable_content

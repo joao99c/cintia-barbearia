@@ -22,7 +22,7 @@ module Admin
       Calendars::GoogleOAuth.connect!(user: current_user, code: params[:code], redirect_uri: callback_admin_google_calendar_url)
       redirect_to admin_google_calendar_path, notice: t(".connected")
     rescue Signet::AuthorizationError => error
-      Rails.logger.warn("[GoogleCalendar] OAuth falhou: #{error.message}")
+      Rails.logger.warn("[GoogleCalendar] OAuth failed: #{error.message}")
       redirect_to admin_google_calendar_path, alert: t(".failed")
     end
 

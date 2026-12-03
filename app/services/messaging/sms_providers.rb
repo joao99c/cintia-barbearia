@@ -13,7 +13,7 @@ module Messaging
     class DeliveryError < StandardError; end
 
     def self.build(name = ENV.fetch("SMS_PROVIDER", "log"))
-      PROVIDERS.fetch(name.to_s) { raise ArgumentError, "Fornecedor de SMS desconhecido: #{name}" }.new
+      PROVIDERS.fetch(name.to_s) { raise ArgumentError, "Unknown SMS provider: #{name}" }.new
     end
 
     # Common interface (Template Method: #deliver validates and logs; #transmit is the variable step).

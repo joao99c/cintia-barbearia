@@ -64,7 +64,7 @@ docker compose exec -e RAILS_ENV=test web bundle exec rspec spec/system   # E2E 
   - responsive WebP images (`responsive_image_tag`);
   - the Archivo font served locally.
   - A spec caps the times page at 12 queries.
-- **Commits:** author "João Carvalho <joao99c@icloud.com>", messages in English. Repository: https://github.com/joao99c/cintia-barbearia. CI (GitHub Actions) has four jobs: style, security, specs and translations, E2E.
+- **Commits:** author "João Carvalho <joao99c@icloud.com>", messages in English. Repository: https://github.com/joao99c/cintia-barbearia. CI (GitHub Actions) has four jobs: style, security, specs and translations, E2E (workflow currently disabled).
 
 ## Tests
 
@@ -76,18 +76,19 @@ The strategy is in `docs/testing.md`.
   - Fixtures in `spec/fixtures`: `users(:cintia)` (owner), `users(:rui)` (barber), services (`haircut`, `hair_designs`, `beard`, `hot_towel_shave`), schedules, clients (`joana`, `blocked`) and bookings (`confirmed`, `pending`, `cancelled`).
   - Helpers in `spec/support`: `book`, `reserve_online`, `last_sms_code`, `count_queries`, `sign_in_as` (E2E).
 - **Specs written:**
-  - models: `booking`, `phone_number`;
-  - services: `availability`, `reserve`, `transition`, `verification`;
-  - job: reminders;
-  - requests: the widget, backoffice permissions (`spec/requests/admin/permissions_spec.rb`);
+  - models: `booking`, `phone_number`, `weekly_schedule`;
+  - services: `availability`, `reserve`, `transition`, `verification`, adapters with WebMock (Google Calendar, Google OAuth, Twilio);
+  - mailers: booking and passwords;
+  - jobs: reminders, booking messages, calendar sync;
+  - requests: the widget, the booking link (.ics), password reset, backoffice permissions, services and categories, clients, schedules, settings, Google Calendar;
   - E2E: phone booking with a wrong code then the right one; the client cancels from the link (and cannot with less than 24 h); a barber completes a booking from the agenda; the owner creates a walk-in booking for another member.
-- Status (3/12/2026): 97 examples passing locally and in all four CI jobs. Line coverage: about 83%.
+- **Coverage guard:** a full `rspec` run (so `bin/checks` too) fails below 90% line coverage (`MINIMUM_LINE_COVERAGE` in `spec/spec_helper.rb`). Partial runs aren't checked.
+- Status (3/12/2026): 168 examples passing. Line coverage 97.15%, branch coverage 76.40%.
+- The GitHub Actions workflow is **disabled** for now (`gh workflow enable ci.yml` to turn it back on). Run `bin/checks` before pushing.
 
 ## Status and next steps
 
-1. Missing tests, per `docs/testing.md`:
-   - component and mailer specs;
-   - adapters (Twilio, Google) with WebMock.
+1. Missing tests, per `docs/testing.md`: component specs.
 2. Before opening to the public:
    - a real SMS provider;
    - Google OAuth in production;

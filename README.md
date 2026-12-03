@@ -9,7 +9,7 @@ A Ruby on Rails app built for **a single barbershop**:
   - bookings show up in their personal calendar;
   - personal appointments block times on the site.
 
-> **Status:** runs in Docker; `bin/checks` and all CI jobs pass (RuboCop, Brakeman, i18n-tasks, RSpec and E2E).
+> **Status:** runs in Docker; `bin/checks` passes (RuboCop, Brakeman, i18n-tasks, RSpec and E2E, with line coverage at 97%). The GitHub Actions workflow is disabled for now.
 > Not yet open to the public: see "Suggested next steps".
 
 All code, comments, docs and file names are in English. The only Portuguese in the codebase is the user-facing content: the translation files in `config/locales/` and the shop's seed content (service names, descriptions, bios).
@@ -53,6 +53,8 @@ docker compose exec -e RAILS_ENV=test web bundle exec rspec spec/system  # E2E o
 ### Checks and CI
 
 - `docker compose exec web bin/checks`: RuboCop, Brakeman, `importmap audit`, missing i18n keys and RSpec, the same steps as GitHub Actions (`.github/workflows/ci.yml`). `bin/checks --fix` autocorrects style first.
+- **Coverage guard:** a full spec run fails if line coverage drops below 90% (`spec/spec_helper.rb`).
+- The GitHub Actions workflow is disabled for now; turn it back on with `gh workflow enable ci.yml`.
 - With `RUN_CHECKS=1` (or `fix`) in `.env`, the checks run when Docker starts and the result goes to the log.
 
 ### Performance
@@ -227,7 +229,7 @@ Create a class in `app/services/messaging/sms_providers.rb` that inherits from `
 
 ## Suggested next steps
 
-1. Remaining tests from `docs/testing.md`: components, mailers and the external adapters (Twilio, Google) with WebMock.
+1. Remaining tests from `docs/testing.md`: component specs.
 2. **Solid Queue** in production (day-before reminders and expiring holds: see `config/recurring.yml`).
 3. Rescheduling a booking (client and team) and a waiting list.
 4. Team and gallery photos with Active Storage, instead of `photo_path`.
