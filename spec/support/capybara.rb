@@ -17,6 +17,6 @@ CUPRITE_OPTIONS = {
 RSpec.configure do |config|
   config.before(type: :system) do |example|
     screen = example.metadata[:desktop] ? [ 1280, 800 ] : [ 390, 844 ]
-    driven_by :cuprite, screen_size: screen, options: CUPRITE_OPTIONS
+    driven_by :cuprite, screen_size: screen, options: CUPRITE_OPTIONS.deep_dup # o Cuprite altera o hash
   end
 end

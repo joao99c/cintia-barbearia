@@ -16,7 +16,7 @@ module Admin
       if @service.save
         redirect_to admin_services_path, notice: t(".created")
       else
-        render :new, status: :unprocessable_entity
+        render :new, status: :unprocessable_content
       end
     end
 
@@ -26,7 +26,7 @@ module Admin
       if @service.update(service_params)
         redirect_to admin_services_path, notice: t(".updated")
       else
-        render :edit, status: :unprocessable_entity
+        render :edit, status: :unprocessable_content
       end
     end
 

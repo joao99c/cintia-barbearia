@@ -3,9 +3,9 @@ unless ENV["COVERAGE"] == "false"
   require "simplecov"
   SimpleCov.start "rails" do
     enable_coverage :branch
-    add_group "Serviços", "app/services"
-    add_group "Componentes", "app/components"
-    add_filter "/spec/"
+    group "Serviços", "app/services"
+    group "Componentes", "app/components"
+    skip "/spec/"
   end
 end
 

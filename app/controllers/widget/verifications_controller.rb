@@ -16,14 +16,14 @@ module Widget
         redirect_to manage_booking_path(@booking.token, nova: 1)
       else
         flash.now[:alert] = result.error
-        render :new, status: :unprocessable_entity
+        render :new, status: :unprocessable_content
       end
     end
 
     def resend
       result = Verification::Issue.call(booking: @booking)
       flash.now[result.success? ? :notice : :alert] = result.success? ? t(".sent") : result.error
-      render :new, status: (result.success? ? :ok : :unprocessable_entity)
+      render :new, status: (result.success? ? :ok : :unprocessable_content)
     end
   end
 end

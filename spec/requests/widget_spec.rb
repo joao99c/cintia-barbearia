@@ -35,6 +35,6 @@ RSpec.describe "Widget de marcação" do
         client: { name: "Ana Silva", phone: "913 000 111" }
       }
     }.not_to change(Booking, :count)
-    expect(response).to have_http_status(:unprocessable_entity)
+    expect(response).to have_http_status(:unprocessable_content)
   end
 end

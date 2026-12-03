@@ -22,7 +22,7 @@ module Admin
       if @time_off.save
         redirect_to admin_team_member_time_offs_path(@member), notice: t(".created")
       else
-        render :new, status: :unprocessable_entity
+        render :new, status: :unprocessable_content
       end
     end
 

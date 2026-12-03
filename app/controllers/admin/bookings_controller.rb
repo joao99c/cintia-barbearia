@@ -46,7 +46,7 @@ module Admin
       if @booking.update(params.require(:booking).permit(:notes))
         redirect_to admin_booking_path(@booking), notice: t(".updated")
       else
-        render :edit, status: :unprocessable_entity
+        render :edit, status: :unprocessable_content
       end
     end
 

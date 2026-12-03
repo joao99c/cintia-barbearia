@@ -18,6 +18,7 @@ RSpec.describe Verification::Issue do
   end
 
   it "com verificação por email mas sem email do cliente, usa o SMS" do
+    booking # cria a marcação (e o 1.º SMS) antes de limpar
     Business.current.update!(verification_channel: "email")
     sent_sms.clear
     described_class.call(booking: booking)

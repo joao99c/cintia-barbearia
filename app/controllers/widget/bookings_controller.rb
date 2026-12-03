@@ -37,7 +37,7 @@ module Widget
 
       unless params[:consent] == "1"
         flash.now[:alert] = t(".consent_required")
-        return render(:details, status: :unprocessable_entity)
+        return render(:details, status: :unprocessable_content)
       end
 
       result = Bookings::Reserve.call(
@@ -47,7 +47,7 @@ module Widget
 
       if result.failure?
         flash.now[:alert] = result.error
-        return render(:details, status: :unprocessable_entity)
+        return render(:details, status: :unprocessable_content)
       end
 
       booking = result.value

@@ -20,7 +20,7 @@ module Admin
         PasswordsMailer.invite(@member).deliver_later
         redirect_to edit_admin_team_member_schedule_path(@member), notice: t(".created", name: @member.first_name)
       else
-        render :new, status: :unprocessable_entity
+        render :new, status: :unprocessable_content
       end
     end
 
@@ -30,7 +30,7 @@ module Admin
       if @member.update(member_params)
         redirect_to admin_team_members_path, notice: t(".updated")
       else
-        render :edit, status: :unprocessable_entity
+        render :edit, status: :unprocessable_content
       end
     end
 
