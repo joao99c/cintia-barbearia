@@ -55,6 +55,15 @@ docker compose exec -e RAILS_ENV=test web bundle exec rspec spec/system  # E2E o
 - `docker compose exec web bin/checks`: RuboCop, Brakeman, `importmap audit`, missing i18n keys and RSpec, the same steps as GitHub Actions (`.github/workflows/ci.yml`). `bin/checks --fix` autocorrects style first.
 - **Coverage guard:** a full spec run fails if line coverage drops below 90% (`spec/spec_helper.rb`).
 - The GitHub Actions workflow is disabled for now; turn it back on with `gh workflow enable ci.yml`.
+- **Git hooks ([overcommit](https://github.com/sds/overcommit))** run the same pipeline automatically, inside the `web` container (Docker must be up):
+  - pre-commit: RuboCop, when Ruby files are staged;
+  - pre-push: RuboCop, Brakeman, `importmap audit`, `i18n-tasks missing` and every spec (E2E and the coverage guard included).
+
+  Set up once per clone, on the Mac (any Ruby works, since it only runs the hooks):
+  ```bash
+  gem install overcommit && overcommit --install
+  ```
+  After changing `.overcommit.yml`, run `overcommit --sign`. To skip the hooks in an emergency: `OVERCOMMIT_DISABLE=1 git push`.
 - With `RUN_CHECKS=1` (or `fix`) in `.env`, the checks run when Docker starts and the result goes to the log.
 
 ### Performance

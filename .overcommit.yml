@@ -1,0 +1,58 @@
+# Git hooks (https://github.com/sds/overcommit) that run the CI pipeline locally
+# while the GitHub Actions workflow is disabled.
+#
+# Overcommit runs on the Mac (where git runs); every check runs inside the `web`
+# container, so Docker must be up (`docker compose up -d`).
+#
+#   gem install overcommit && overcommit --install   # once per clone
+#   overcommit --sign                                 # after changing this file
+#   OVERCOMMIT_DISABLE=1 git push                     # skip the hooks (emergencies only)
+#
+# - pre-commit: RuboCop, when Ruby files are staged (a few seconds).
+# - pre-push: the same steps as .github/workflows/ci.yml and bin/checks.
+
+PreCommit:
+  RuboCopInDocker:
+    enabled: true
+    description: "RuboCop (style)"
+    required_executable: docker
+    command: ["docker", "compose", "exec", "-T", "web", "bin/rubocop"]
+    include:
+      - "**/*.rb"
+      - "**/*.rake"
+      - "Gemfile"
+      - "config.ru"
+      - "bin/*"
+
+PrePush:
+  ALL:
+    required_executable: docker
+
+  StyleRuboCop:
+    enabled: true
+    description: "Style (RuboCop)"
+    command: ["docker", "compose", "exec", "-T", "web", "bin/rubocop"]
+
+  SecurityBrakeman:
+    enabled: true
+    description: "Security (Brakeman)"
+    command: ["docker", "compose", "exec", "-T", "web", "bin/brakeman", "--quiet", "--no-pager", "--no-summary"]
+
+  SecurityImportmap:
+    enabled: true
+    description: "Security (importmap audit)"
+    command: ["docker", "compose", "exec", "-T", "web", "bin/importmap", "audit"]
+
+  Translations:
+    enabled: true
+    description: "Translations (i18n-tasks missing)"
+    command: ["docker", "compose", "exec", "-T", "web", "bundle", "exec", "i18n-tasks", "missing"]
+
+  # Every spec, E2E included, plus the 90% line coverage guard (spec/spec_helper.rb).
+  # Runs alone so the browser specs don't compete for CPU with the other checks.
+  Specs:
+    enabled: true
+    description: "Specs and E2E (RSpec)"
+    parallelize: false
+    command: ["docker", "compose", "exec", "-T", "-e", "RAILS_ENV=test", "web",
+              "sh", "-c", "bin/rails db:prepare >/dev/null && bundle exec rspec"]

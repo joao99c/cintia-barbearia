@@ -84,7 +84,7 @@ The strategy is in `docs/testing.md`.
   - E2E: phone booking with a wrong code then the right one; the client cancels from the link (and cannot with less than 24 h); a barber completes a booking from the agenda; the owner creates a walk-in booking for another member.
 - **Coverage guard:** a full `rspec` run (so `bin/checks` too) fails below 90% line coverage (`MINIMUM_LINE_COVERAGE` in `spec/spec_helper.rb`). Partial runs aren't checked.
 - Status (3/12/2026): 168 examples passing. Line coverage 97.15%, branch coverage 76.40%.
-- The GitHub Actions workflow is **disabled** for now (`gh workflow enable ci.yml` to turn it back on). Run `bin/checks` before pushing.
+- The GitHub Actions workflow is **disabled** for now (`gh workflow enable ci.yml` to turn it back on). Instead, overcommit git hooks (`.overcommit.yml`) run the pipeline locally inside the `web` container: RuboCop on pre-commit, the full pipeline (same as `bin/checks`) on pre-push. Docker must be up. Never bypass them (`OVERCOMMIT_DISABLE=1`, `--no-verify`) unless João asks; after editing `.overcommit.yml`, run `overcommit --sign`.
 
 ## Status and next steps
 

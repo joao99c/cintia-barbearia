@@ -77,4 +77,4 @@ docker compose exec web bin/checks                                              
 - **Specs and translations** job: every spec except `spec/system`, plus `i18n-tasks missing`.
 - **E2E** job: `spec/system` with Chrome (adds 1–2 minutes per push). On failure, it uploads the screenshots from `tmp/capybara` as an artifact.
 - Each CI job runs only part of the suite, so the coverage guard applies to `bin/checks` (and any full local run), not to CI.
-- The workflow is currently **disabled** on GitHub (`gh workflow enable ci.yml` to turn it back on).
+- The workflow is currently **disabled** on GitHub (`gh workflow enable ci.yml` to turn it back on). Meanwhile, the overcommit pre-push hook (`.overcommit.yml`) runs the whole pipeline locally, coverage guard included, before every push.
